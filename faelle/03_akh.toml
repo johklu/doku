@@ -5,6 +5,7 @@ nummer = 3
 titel = "Schmierereien im AKH"
 ort = "AKH, Wien"
 schwierigkeit = "mittel"
+kleidung = "kittel"           # alle im weißen Laborkittel
 seed = 1
 
 frage = "Wer hat das Objektiv verunstaltet?"

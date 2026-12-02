@@ -69,34 +69,42 @@ G = { name = "Untermatt-Station", praep = "an der Untermatt-Station", farbe = "#
 [[personen]]
 name = "Calzi"
 bereich = "D"
+aussehen = { oberteil = "jacke", oberteil_farbe = "schwarz", helm = "schwarz", helm2 = "weiss" }
 
 [[personen]]
 name = "Hosen"
 bereich = "E"
+aussehen = { oberteil = "jacke", oberteil_farbe = "schwarz", helm = "schwarz" }
 
 [[personen]]
 name = "Pete"
 bereich = "C"
+aussehen = { oberteil = "jacke", oberteil_farbe = "weiss", helm = "silber" }
 
 [[personen]]
 name = "Leah"
 bereich = "C"
+aussehen = { oberteil = "jacke", oberteil_farbe = "lachs", helm = "weiss" }
 
 [[personen]]
 name = "Johann"
 bereich = "A"
+aussehen = { oberteil = "jacke", oberteil_farbe = "rot", helm = "bronze" }
 
 [[personen]]
 name = "Equi"
 bereich = "B"
+aussehen = { oberteil = "jacke", oberteil_farbe = "rot", oberteil_farbe2 = "blau", helm = "schwarz" }
 
 [[personen]]
 name = "Trilling"
 bereich = "B"
+aussehen = { oberteil = "jacke", oberteil_farbe = "orange", helm = "schwarz", helm2 = "weiss" }
 
 [[personen]]
 name = "Ranges"
 bereich = "F"
+aussehen = { oberteil = "jacke", oberteil_farbe = "türkis", helm = "grau" }
 
 [opfer]
 name = "Ovomaltine"

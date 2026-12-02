@@ -15,6 +15,7 @@ nummer = 1
 titel = "Abpfiff in Müngersdorf"
 ort = "RheinEnergieStadion, Köln"
 schwierigkeit = "mittel"   # leicht | mittel | schwer
+kleidung = "trikot"          # rot-weiß gestreifte Trikots
 seed = 11                  # anderer Wert = anderes Rätsel mit gleichem Plan
 
 frage = "Wer hat Okon-Engstler mit Kölsch beworfen?"
@@ -77,10 +78,12 @@ bereich = "T"
 [[personen]]
 name = "Thomas"
 bereich = "V"
+aussehen = { oberteil = "anzug" }
 
 [[personen]]
 name = "René"
 bereich = "K"
+aussehen = { oberteil = "shirt" }
 
 [[personen]]
 name = "Ragnar"
@@ -89,6 +92,7 @@ bereich = "F"
 [[personen]]
 name = "Timo"
 bereich = "V"
+aussehen = { oberteil = "shirt" }
 
 [opfer]
 name = "Okon-Engstler"

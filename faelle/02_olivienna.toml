@@ -5,6 +5,7 @@ nummer = 2
 titel = "Olivienna"
 ort = "Castigasse, Wien"
 schwierigkeit = "leicht"
+kleidung = "bunt"             # alle in unterschiedlich bunten Oberteilen
 seed = 1
 
 frage = "Wer hat die Oliven gegessen?"

@@ -247,11 +247,24 @@ def lade_fall(pfad: str | Path) -> Fall:
     alle = list(daten["personen"]) + [o]
     kuerzel = _kuerzel([p["name"] for p in alle], {p["name"]: p["kurz"] for p in alle if "kurz" in p})
 
+    kleidung = daten.get("kleidung")            # trikot | anzug | kittel | jacke | bunt
+    ski = daten.get("portraets") == "ski"         # Helme und Skibrillen statt Frisuren
+    bunt_nr = [0]
+
     def aussehen(p: dict, opfer: bool) -> dict:
+        from .portraets import BUNT
         a = dict(bibliothek.get(p["name"], {}))
-        a.update(p.get("aussehen", {}))
-        if daten.get("portraets") == "ski" and not opfer:   # Helme und Skibrillen
-            a = {"haut": a.get("haut", "hell"), "helm": a.get("helm", "")}
+        eigen = p.get("aussehen", {})
+        mensch = "bild" not in a and "bild" not in eigen
+        if ski and not opfer:
+            a = {"haut": a.get("haut", "hell")}
+        if mensch and kleidung == "bunt":
+            a["oberteil"] = "shirt"
+            a["oberteil_farbe"] = BUNT[bunt_nr[0] % len(BUNT)]
+            bunt_nr[0] += 1
+        elif mensch and kleidung:
+            a["oberteil"] = kleidung
+        a.update(eigen)
         return a
 
     personen = []

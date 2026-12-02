@@ -3,17 +3,21 @@
 #
 #   haut     = hell | mittel | dunkel
 #   haare    = blond | dunkelblond | rotblond | rot | braun | dunkel | schwarz | grau | weiss
-#   frisur   = kurz | zopf | bob | lang | mittellang | mittelscheitel | locken | glatze | keine
+#   frisur   = kurz | pferdeschwanz | zopf | bob | lang | mittellang | mittelscheitel |
+#              locken | glatze | keine
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot"]
 #
-# Gegenstände als "Opfer":  bild = oliven | objektiv | dose  (bei dose: farbe = orange ...)
+# Kleidung steht in der Fall-Datei (kleidung = "trikot" | "anzug" | "kittel" | "bunt" ...),
+# einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
+#
+# Gegenstände als "Opfer":  bild = oliven | objektiv | ovomaltine | dose  (dose: farbe = ...)
 
 # --- Fall 1: Stadion ---
 [Leah]
 haut = "hell"
 haare = "blond"
-frisur = "zopf"
+frisur = "pferdeschwanz"
 
 [Carli]
 haut = "hell"
@@ -68,7 +72,7 @@ frisur = "kurz"
 [Lari]
 haut = "hell"
 haare = "braun"
-frisur = "zopf"
+frisur = "lang"
 
 [Johann]
 haut = "hell"
@@ -116,5 +120,4 @@ bild = "objektiv"
 
 # --- Fall 4: Piste (Helme und Skibrillen kommen über  portraets = "ski") ---
 [Ovomaltine]
-bild = "dose"
-farbe = "orange"
+bild = "ovomaltine"
