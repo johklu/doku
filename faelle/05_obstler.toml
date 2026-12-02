@@ -69,12 +69,12 @@ aussehen = { oberteil = "jacke", oberteil_farbe = "rot", helm = "bronze" }
 [[personen]]
 name = "Maxi"
 bereich = "G"
-aussehen = { oberteil = "jacke", oberteil_farbe = "dunkelblau", helm = "gelb" }
+aussehen = { oberteil = "jacke", oberteil_farbe = "schwarz", helm = "hellgrau" }
 
 [[personen]]
 name = "Moro"
 bereich = "F"
-aussehen = { oberteil = "jacke", oberteil_farbe = "gruen", helm = "schwarz" }
+aussehen = { oberteil = "jacke", oberteil_farbe = "schwarz", helm = "dunkelgrau" }
 
 [[personen]]
 name = "Lari"
@@ -84,12 +84,12 @@ aussehen = { oberteil = "jacke", oberteil_farbe = "lila", helm = "tuerkis" }
 [[personen]]
 name = "Marco"
 bereich = "B"
-aussehen = { oberteil = "jacke", oberteil_farbe = "gelb", helm = "blau" }
+aussehen = { oberteil = "jacke", oberteil_farbe = "schwarz", helm = "grau" }
 
 [[personen]]
 name = "Flo"
 bereich = "B"
-aussehen = { oberteil = "jacke", oberteil_farbe = "tuerkis", helm = "rot" }
+aussehen = { oberteil = "jacke", oberteil_farbe = "orange", helm = "schwarz" }
 
 [[personen]]
 name = "Seli"
@@ -99,7 +99,7 @@ aussehen = { oberteil = "jacke", oberteil_farbe = "pink", helm = "weiss", helm2 
 [[personen]]
 name = "Pierre"
 bereich = "C"
-aussehen = { oberteil = "jacke", oberteil_farbe = "schwarz", oberteil_farbe2 = "rot", helm = "silber" }
+aussehen = { oberteil = "jacke", oberteil_farbe = "schwarz", oberteil_farbe2 = "rot", helm = "schwarz" }
 
 [opfer]
 name = "Obstler"
@@ -107,6 +107,9 @@ bereich = "F"
 nominativ = "der Obstler"
 dativ = "dem Obstler"
 akkusativ = "den Obstler"
+
+[gegenstaende]
+"Kö" = { name = "Schirmbartheke", genus = "f" }    # Kölschstand heißt hier anders
 
 [stil]
 akzent = "#2f6b45"           # Tannengrün

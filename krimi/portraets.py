@@ -43,6 +43,7 @@ FARBEN = {
     "gelb": "#f2c230", "orange": "#ef8a22", "lila": "#7d4fc9", "pink": "#e0559a",
     "tuerkis": "#13a3a3", "türkis": "#13a3a3", "weiss": "#f4f4f4", "weiß": "#f4f4f4",
     "schwarz": "#2e3034", "grau": "#8b9097", "silber": "#c5cad0", "bronze": "#b07a3c",
+    "hellgrau": "#c2c6cb", "dunkelgrau": "#5a5e64",
     "lachs": "#f4a089", "dunkelblau": "#26386b", "navy": "#2c3a55",
 }
 # Oberteile für kleidung = "bunt" (der Reihe nach vergeben)

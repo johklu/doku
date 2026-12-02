@@ -98,7 +98,9 @@ Oder eine Datei in `faelle/` kopieren und von Hand anpassen:
 * `[opfer]` kann `nominativ`, `dativ`, `akkusativ`, `mehrzahl` haben, wenn das
   „Opfer“ keine Person ist („die Oliven“)
 * `[gegenstaende]` – eigene Gegenstände nur für diesen Fall
-  (`Kr = { name = "Krippe", genus = "f", besetzbar = true, verb = "lag in" }`)
+  (`Kr = { name = "Krippe", genus = "f", besetzbar = true, verb = "lag in" }`).
+  Ein Kürzel aus dem Katalog behält dort sein Icon und wird nur umbenannt:
+  `"Kö" = { name = "Schirmbartheke", genus = "f" }`
 
 Jede verdächtige Person bekommt **genau einen Hinweis**. Der Generator wählt
 eine Aufstellung, sammelt je Person alle wahren Aussagen und tauscht so lange

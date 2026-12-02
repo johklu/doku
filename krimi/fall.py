@@ -6,7 +6,7 @@ Wird aus einer TOML-Datei unter faelle/ geladen.
 from __future__ import annotations
 
 import tomllib
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from pathlib import Path
 
 from .katalog import KATALOG, Objekt, eigenes_objekt
@@ -180,8 +180,15 @@ def lade_fall(pfad: str | Path) -> Fall:
     # Gegenstände: fester Katalog + eigene Gegenstände dieses Falls
     katalog = dict(KATALOG)
     for k, v in daten.get("gegenstaende", {}).items():
-        katalog[k] = eigenes_objekt(k, v["name"], v.get("genus", "m"),
-                                    v.get("besetzbar", False), v.get("verb", "stand auf"))
+        # Ein Kürzel aus dem Katalog (oder wie = "Kö") behält sein Icon und bekommt
+        # nur für diesen Fall einen neuen Namen, z. B. Kölschstand -> Schirmbartheke.
+        basis = KATALOG.get(v.get("wie", k))
+        neu = eigenes_objekt(k, v["name"], v.get("genus", "m"),
+                             v.get("besetzbar", basis.besetzbar if basis else False),
+                             v.get("verb", "stand auf"))
+        if basis:
+            neu = replace(neu, icon=basis.icon, icon2=basis.icon2)
+        katalog[k] = neu
 
     # Schreibweise im Objekt-Raster:
     #   "Be"          Bett auf einem Feld
