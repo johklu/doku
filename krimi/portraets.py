@@ -403,7 +403,33 @@ def _bild_ovomaltine(uid: str) -> str:
               f'transform="rotate(-17 50 60)">OVOMALTINE</text>')
 
 
-BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine}
+def _bild_obstler(uid: str) -> str:
+    """Schnapsflasche mit Birne auf dem Etikett und ein gefülltes Stamperl."""
+    glas, schnaps = "#eef6f1", "#f5e7ad"
+    return (_pfad("M30 12.5L40 12.5L40 18.5L30 18.5Z", "#a8744a")
+            + _pfad("M30.5 18L39.5 18L39.5 31C39.5 35 49 37.5 49 46L49 84C49 88.5 46 90.5 42 90.5"
+                    "L28 90.5C24 90.5 21 88.5 21 84L21 46C21 37.5 30.5 35 30.5 31Z", glas)
+            + _pfad("M21.6 54L48.4 54L48.4 84C48.4 88 45.6 89.9 42 89.9L28 89.9C24.4 89.9 21.6 88 21.6 84Z",
+                    schnaps, linie=False)
+            + _pfad("M23.5 58.5L46.5 58.5L46.5 77.5L23.5 77.5Z", "#fffaf0")
+            + _pfad("M35 61.6C36.6 61.6 37.4 63.6 37.2 65.4C39.8 66.8 40.6 70.4 39 72.8"
+                    "C37.4 75 32.6 75 31 72.8C29.4 70.4 30.2 66.8 32.8 65.4C32.6 63.6 33.4 61.6 35 61.6Z",
+                    "#a9c23f")
+            + '<path d="M35 61.8L35.8 59.4M35.8 60.4C37.4 59.2 39.2 59.4 40 60.2" fill="none" '
+              'stroke="#4f7a2a" stroke-width="1.3" stroke-linecap="round"/>'
+            + '<path d="M25.4 42L25.4 51M25.4 81L25.4 86" stroke="#ffffff" stroke-width="2.6" '
+              'stroke-linecap="round" stroke-opacity=".9"/>'
+            # Stamperl
+            + _pfad("M56.5 60.5L80.5 60.5L77.2 90.5L59.8 90.5Z", glas)
+            + _pfad("M57.4 67.5L79.6 67.5L77.2 90L59.8 90Z", schnaps, linie=False)
+            + '<path d="M57.4 67.5L79.6 67.5" stroke="#d9c77e" stroke-width="1.2"/>'
+            + '<path d="M60.4 64L62.4 86" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" '
+              'stroke-opacity=".9"/>'
+            + _pfad("M56.5 60.5L80.5 60.5L77.2 90.5L59.8 90.5Z", "none"))
+
+
+BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
+          "obstler": _bild_obstler}
 
 
 # ---------------------------------------------------------------------------
