@@ -32,7 +32,7 @@
           "umgekehrt": true
         }
       ],
-      "text": "Ski-Gott Calzi saß im Lift, weiter rechts als Ranges."
+      "text": "Calzi saß im Lift, weiter rechts als Ranges."
     },
     {
       "typ": "Und",
@@ -53,7 +53,7 @@
           "umgekehrt": true
         }
       ],
-      "text": "Hosen saß (auf einem Sitz oder Stuhl) weiter rechts als Johann."
+      "text": "Hosen saß weiter rechts als Johann."
     },
     {
       "typ": "InZeile",
@@ -77,7 +77,7 @@
           "umgekehrt": false
         }
       ],
-      "text": "Leah kämpfte sich gerade über einen Buckel – weiter oben als Ski-Gott Calzi."
+      "text": "Leah kämpfte sich gerade über einen Buckel – weiter oben als Calzi."
     },
     {
       "typ": "Und",
@@ -124,7 +124,7 @@
           "q": "Ranges"
         }
       ],
-      "text": "Johann war auf der blauen Piste – als einzige der verdächtigen Personen."
+      "text": "Johann war ohne die anderen auf der blauen Piste."
     },
     {
       "typ": "AufObjekt",

@@ -18,20 +18,20 @@ VERDAECHTIGE = [p for p in range(len(f.personen)) if p != f.opfer_index]
 HINWEISE = [
     # 7. Calzi (Ski-Gott) sitzt im Lift und ist rechts von Ranges
     (H.Und([H.ImBereich(Ca, "D"), H.Links(Ra, Ca, umgekehrt=True)], Ca),
-     "Ski-Gott Calzi saß im Lift, weiter rechts als Ranges."),
+     "Calzi saß im Lift, weiter rechts als Ranges."),
     # 2. Hosen sitzt rechts von Johann  ("sitzt" = auf einem Sitz oder Stuhl)
     (H.Und([H.AufEinem(Ho, ["Si", "St"]), H.Links(Jo, Ho, umgekehrt=True)], Ho),
-     "Hosen saß (auf einem Sitz oder Stuhl) weiter rechts als Johann."),
+     "Hosen saß weiter rechts als Johann."),
     # 1. Pete ist in Zeile 8
     (H.InZeile(Pe, 7),
      "Pete befand sich in Zeile 8."),
     # 4. Leah fährt über eine Buckelpiste und befindet sich über Calzi (Ski-Gott)
     (H.Und([H.AufObjekt(Le, "Bk"), H.Oben(Le, Ca)], Le),
-     "Leah kämpfte sich gerade über einen Buckel – weiter oben als Ski-Gott Calzi."),
+     "Leah kämpfte sich gerade über einen Buckel – weiter oben als Calzi."),
     # 5. Johann ist alleine auf der blauen Piste (als einzige verdächtige Person)
     (H.Und([H.ImBereich(Jo, "A")] + [H.AndererBereich(Jo, q) for q in VERDAECHTIGE if q != Jo],
            Jo),
-     "Johann war auf der blauen Piste – als einzige der verdächtigen Personen."),
+     "Johann war ohne die anderen auf der blauen Piste."),
     # 8. Equi springt grade über eine Schanze
     (H.AufObjekt(Eq, "Sz"),
      "Equi sprang gerade über eine Schanze."),
