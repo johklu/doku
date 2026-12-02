@@ -263,9 +263,9 @@ def _seite_regeln(fall: Fall | None) -> str:
   </ol>
 
   <p class="aufbau">Jeder Fall steht auf einer Doppelseite. Links findest du die Geschichte,
-    alle Beteiligten mit ihrem Hinweis und die Legende. Rechts liegt die Karte, darunter
-    ein leeres Probierfeld für Bleistift-Notizen. Das Kürzel in Klammern hinter jedem
-    Namen kannst du in die Felder schreiben.</p>
+    alle Beteiligten mit ihrem Hinweis und die Gegenstände. Rechts liegt die Karte, darunter
+    ein leeres Probierfeld für Bleistift-Notizen und die Farben der Bereiche. Das Kürzel in
+    Klammern hinter jedem Namen kannst du in die Felder schreiben.</p>
 
   <h2>Kleines Wörterbuch</h2>
   <dl class="woerter">
@@ -298,11 +298,17 @@ def _seite_regeln(fall: Fall | None) -> str:
 </section>"""
 
 
-def _legende(f: Fall) -> str:
-    bereiche_html = "".join(
-        f'<li class="bereich"><span class="farbfeld" style="background:{b.farbe}"></span>'
+def _legende_bereiche(f: Fall) -> str:
+    """Bereiche mit ihren Farben: steht auf der rechten Seite neben der Karte."""
+    eintraege = "".join(
+        f'<li><span class="farbfeld" style="background:{b.farbe}"></span>'
         f'<span>{_e(b.name)}{" <i>(gesperrt)</i>" if b.gesperrt else ""}</span></li>'
         for b in f.bereiche.values())
+    return f'<div class="bereichsliste"><h3>Bereiche</h3><ul>{eintraege}</ul></div>'
+
+
+def _legende(f: Fall) -> str:
+    """Gegenstände mit ✓ / ✕: steht auf der linken Seite."""
     arten = []
     for z in f.zellen():
         o = f.objekt(z)
@@ -317,7 +323,7 @@ def _legende(f: Fall) -> str:
                 f'{"✓" if kat[k].besetzbar else "✕"}</span>')
     gegenstaende_html = "".join(
         f'<li>{icon_svg(kat[k])}<span>{_e(kat[k].name)}</span>{zeichen(k)}</li>' for k in arten)
-    return f'<ul class="legende">{bereiche_html}{gegenstaende_html}</ul>'
+    return f'<ul class="legende">{gegenstaende_html}</ul>'
 
 
 def _spalten(anzahl: int) -> int:
@@ -369,7 +375,7 @@ def _seite_links(r: Raetsel) -> str:
   <p class="frage">{_e(f.frage)}</p>
   <h2>Die Beteiligten</h2>
   {_karten(r)}
-  <h2>Bereiche und Gegenstände</h2>
+  <h2>Gegenstände</h2>
   {_legende(f)}
   <div class="urteil"><span>Wer war's?</span><span class="linie"></span></div>
 </section>"""
@@ -380,7 +386,10 @@ def _seite_rechts(r: Raetsel, feld_mm: float = FELD_MM, probier_mm: float = PROB
     return f"""
 <section class="seite fall rechts" {_stil_attr(f)}>
   <figure class="karte-gross">{plan_svg(f, feld_mm=feld_mm)}</figure>
-  <figure class="probier">{probier_svg(f, probier_mm)}</figure>
+  <div class="unten">
+    <figure class="probier">{probier_svg(f, probier_mm)}</figure>
+    {_legende_bereiche(f)}
+  </div>
 </section>"""
 
 
@@ -546,6 +555,12 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .rechts { display: flex; flex-direction: column; align-items: center; justify-content: center;
           gap: 14mm; }
 .rechts figure { margin: 0; }
+.rechts .unten { display: flex; align-items: center; justify-content: center; gap: 12mm; }
+.bereichsliste h3 { margin: 0 0 2mm; }
+.bereichsliste ul { list-style: none; padding: 0; margin: 0; font-size: 11pt; }
+.bereichsliste li { display: flex; align-items: center; gap: 2.6mm; margin-bottom: 1.8mm;
+                    line-height: 1.15; }
+.bereichsliste .farbfeld { width: 7.5mm; height: 5.2mm; flex: none; }
 
 /* dichter Satz für volle linke Seiten (setzt werkzeuge/pdf.cjs bei Bedarf) */
 .links.eng .intro { font-size: 11.3pt; line-height: 1.28; }
