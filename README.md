@@ -84,6 +84,13 @@ Lösungen abgedruckt wird. Fertige Rätsel landen in `.cache/` – ein erneuter
 Bau ist dann in einer Sekunde fertig, solange Fall-Datei und Generator gleich
 bleiben (reine Layout-Änderungen erzwingen keine Neuberechnung).
 
+## Schreibregeln für Texte im Buch
+
+- **Keine Gedankenstriche** (–) in Hinweisen, Lösungswegen, Einleitungen und auf der
+  Regelseite. Stattdessen Komma oder Punkt mit neuem Satzanfang.
+- Hinweise stehen in der Vergangenheit („Calzi saß im Lift …“).
+- Jede Person bekommt genau einen Hinweis; kein Hinweis kommt doppelt vor.
+
 ## Aufbau
 
 | Datei | Inhalt |

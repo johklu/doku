@@ -175,46 +175,46 @@ def _seite_regeln(fall: Fall | None) -> str:
 <section class="seite regeln" {_stil_attr(fall)}>
   <div class="kopf"><div class="akte">Vor dem ersten Fall</div>
   <h1>So wird ermittelt</h1></div>
-  <p class="intro">In jedem Fall ist einem „Opfer“ etwas zugestoßen – mal ein Becher
-  Kölsch, mal ein verschwundenes Plätzchen. Alle Beteiligten befanden sich in diesem
+  <p class="intro">In jedem Fall ist einem „Opfer“ etwas zugestoßen. Mal traf es einen
+  Becher Kölsch, mal ein verschwundenes Plätzchen. Alle Beteiligten befanden sich in diesem
   Moment irgendwo auf dem Plan. Deine Aufgabe: Setze jede Person an ihren Platz und
   entlarve so den Übeltäter.</p>
 
   <h2>Die Regeln</h2>
   <ol class="regelliste">
     <li><b>Eine Person pro Zeile und Spalte.</b> In jeder Zeile und in jeder Spalte
-        des Plans befindet sich genau eine Person – auch das „Opfer“.</li>
+        des Plans befindet sich genau eine Person, auch das „Opfer“.</li>
     <li><b>Wo man stehen kann.</b> Personen stehen auf freien Feldern oder auf
         Gegenständen mit <span class="ok">✓</span> (z.&nbsp;B. Sitz, Sessel, Bank). Felder mit
         Gegenständen mit <span class="nein">✕</span> (z.&nbsp;B. Tisch, Spind, Tor) sind blockiert.
         Die Legende auf jeder Fallseite zeigt, was was ist.</li>
     <li><b>Bereiche.</b> Dicke Linien teilen den Plan in Bereiche. Ein Bereich zählt
-        als ein Raum – egal wie groß er ist. Schraffierte Bereiche sind <i>gesperrt</i>
+        als ein Raum, egal wie groß er ist. Schraffierte Bereiche sind <i>gesperrt</i>
         und gehören nicht zum Fall: Dort war niemand.</li>
     <li><b>Der Übeltäter.</b> Es war die <i>einzige</i> Person, die sich mit dem
         „Opfer“ im selben Bereich befand. Im Bereich des „Opfers“ ist also genau eine
         weitere Person.</li>
     <li><b>Ein Hinweis pro Person.</b> Zu jeder verdächtigen Person gibt es genau
-        einen Hinweis – in großen Fällen manchmal auch einen zum „Opfer“ –, und kein
-        Hinweis kommt doppelt vor. Alle Hinweise sind wahr.
+        einen Hinweis. In großen Fällen gibt es manchmal auch einen zum „Opfer“.
+        Kein Hinweis kommt doppelt vor. Alle Hinweise sind wahr.
         Jeder Fall hat genau eine Lösung, und sie lässt sich ohne Raten finden.</li>
   </ol>
 
   <h2>Kleines Wörterbuch</h2>
   <dl class="woerter">
-    <dt>direkt neben</dt><dd>auf einem Nachbarfeld links, rechts, darüber oder darunter
-      – nicht schräg – und <i>im selben Bereich</i>. Bereichsgrenzen sind Wände:
+    <dt>direkt neben</dt><dd>auf einem Nachbarfeld links, rechts, darüber oder darunter,
+      nicht schräg, und <i>im selben Bereich</i>. Bereichsgrenzen sind Wände:
       Wer auf der Tribüne steht, ist nie „neben dem Tor“.</dd>
     <dt>schräg nebeneinander</dt><dd>zwei Personen auf diagonal benachbarten Feldern im
       selben Bereich.</dd>
     <dt>weiter links / oben …</dt><dd>in irgendeiner Spalte weiter links bzw. Zeile weiter
-      oben – nicht unbedingt direkt daneben.</dd>
+      oben, nicht unbedingt direkt daneben.</dd>
     <dt>genau zwei Zeilen über …</dt><dd>zählt nur die Zeilen: Zeile 3 liegt genau zwei Zeilen
-      über Zeile 5 – die Spalte ist egal.</dd>
+      über Zeile 5. Die Spalte ist egal.</dd>
     <dt>in derselben Zeile wie …</dt><dd>irgendwo in dieser Zeile des Plans, auch in einem
       anderen Bereich (Spalte genauso).</dd>
     <dt>äußerer Rand</dt><dd>die äußerste Zeile oder Spalte des Plans.</dd>
-    <dt>allein im Bereich</dt><dd>sonst niemand – auch nicht das „Opfer“ – war in diesem Bereich.</dd>
+    <dt>allein im Bereich</dt><dd>sonst niemand war in diesem Bereich, auch nicht das „Opfer“.</dd>
   </dl>
 
   <h2>Tipps</h2>
@@ -300,7 +300,7 @@ def _block_loesung(r: Raetsel) -> str:
     return f"""
   <div class="loesungsblock" {_stil_attr(f)}>
     <h2>Fall {f.nummer:02d} · {_e(f.titel)}</h2>
-    <div class="aufloesung"><b>{_e(t.name)}</b> {_e(f.tat)} – als einzige Person mit
+    <div class="aufloesung"><b>{_e(t.name)}</b> {_e(f.tat)}, als einzige Person mit
       {_e(o.dat)} {_e(bereich.praep)}.</div>
     <div class="loesung-inhalt">
       <figure class="klein">{plan_svg(f, r.loesung)}</figure>

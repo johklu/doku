@@ -24,22 +24,22 @@
     ],
     "proben": 1,
     "loesungsweg": [
-      "Thomas befand sich direkt neben einem Sessel – das geht nur auf D3 oder E3.",
-      "René saß auf einer Bank – das geht nur auf B6 oder B7.",
+      "Thomas befand sich direkt neben einem Sessel. Das geht nur auf D3 oder E3.",
+      "René saß auf einer Bank. Das geht nur auf B6 oder B7.",
       "Da Thomas sicher in Zeile 3 steht, ist Zeile 3 für alle anderen tabu.",
-      "Timo kommt nur noch in Zeile 2 in Frage (C2 oder F2) – für alle anderen ist Zeile 2 damit tabu.",
+      "Timo kommt nur noch in Zeile 2 in Frage (C2 oder F2). Für alle anderen ist Zeile 2 damit tabu.",
       "Da René sicher in Spalte B steht, ist Spalte B für alle anderen tabu.",
-      "René saß auf einer Bank – von den passenden Feldern ist nur noch B6 frei.",
-      "Angenommen, Leah stünde auf H1. Daraus folgt Stephan auf G8 – und dann bliebe für Carli kein Feld mehr übrig. Also scheidet H1 für Leah aus.",
+      "René saß auf einer Bank. Von den passenden Feldern ist nur noch B6 frei.",
+      "Angenommen, Leah stünde auf H1. Daraus folgt Stephan auf G8. Dann bliebe für Carli kein Feld mehr übrig. Also scheidet H1 für Leah aus.",
       "Damit bleibt für Leah nur noch H4.",
-      "Ragnar kommt nur noch in Zeile 5 in Frage (D5 oder E5) – für alle anderen ist Zeile 5 damit tabu.",
-      "Thomas (D3 oder E3) und Ragnar (D5 oder E5) passen zusammen nur in die Spalten D und E – diese sind damit für alle anderen gesperrt.",
-      "Stephan befand sich direkt neben einer Kamera – da Spalte D und Spalte E gesperrt sind, bleibt nur G8.",
-      "Carli befand sich weiter links als Leah – von den passenden Feldern ist nur noch F1 frei.",
-      "Timo und Thomas befanden sich schräg nebeneinander – von den passenden Feldern ist nur noch C2 frei.",
-      "Timo und Thomas befanden sich schräg nebeneinander – da Timo schon feststeht, bleibt für Thomas nur D3.",
-      "Ragnar hatte den ganzen Bereich für sich allein – von den passenden Feldern ist nur noch E5 frei.",
-      "Übrig bleibt A7: Dort war Okon-Engstler. In der Kabine war sonst nur René – also: René hat Okon-Engstler mit Kölsch beworfen!"
+      "Ragnar kommt nur noch in Zeile 5 in Frage (D5 oder E5). Für alle anderen ist Zeile 5 damit tabu.",
+      "Thomas (D3 oder E3) und Ragnar (D5 oder E5) passen zusammen nur in die Spalten D und E. Diese sind damit für alle anderen gesperrt.",
+      "Stephan befand sich direkt neben einer Kamera. Da Spalte D und Spalte E gesperrt sind, bleibt nur G8.",
+      "Carli befand sich weiter links als Leah. Von den passenden Feldern ist nur noch F1 frei.",
+      "Timo und Thomas befanden sich schräg nebeneinander. Von den passenden Feldern ist nur noch C2 frei.",
+      "Timo und Thomas befanden sich schräg nebeneinander. Da Timo schon feststeht, bleibt für Thomas nur D3.",
+      "Ragnar hatte den ganzen Bereich für sich allein. Von den passenden Feldern ist nur noch E5 frei.",
+      "Übrig bleibt A7: Dort war Okon-Engstler. In der Kabine war sonst nur René. Also: René hat Okon-Engstler mit Kölsch beworfen!"
     ]
   },
   {
@@ -63,13 +63,13 @@
     ],
     "proben": 0,
     "loesungsweg": [
-      "Moro befand sich direkt neben dem Bett – das geht nur auf D1, E2 oder F2.",
-      "Lari war in der Flur-Küche, am äußeren Rand des Plans – das ist nur auf D6 möglich.",
-      "In Zeile 4 kann nur noch Leah stehen – also auf A4.",
-      "Leah und Maxi waren im selben Bereich – da Leah schon feststeht, bleibt für Maxi nur B1.",
-      "Johann hatte den ganzen Bereich für sich allein – von den passenden Feldern ist nur noch E5 frei.",
-      "Moro befand sich direkt neben dem Bett – von den passenden Feldern ist nur noch F2 frei.",
-      "Übrig bleibt C3: Dort waren die Oliven. In der Flur-Küche war sonst nur Lari – also: Lari hat die Oliven vernichtet!"
+      "Moro befand sich direkt neben dem Bett. Das geht nur auf D1, E2 oder F2.",
+      "Lari war in der Flur-Küche, am äußeren Rand des Plans. Das ist nur auf D6 möglich.",
+      "In Zeile 4 kann nur noch Leah stehen, also auf A4.",
+      "Leah und Maxi waren im selben Bereich. Da Leah schon feststeht, bleibt für Maxi nur B1.",
+      "Johann hatte den ganzen Bereich für sich allein. Von den passenden Feldern ist nur noch E5 frei.",
+      "Moro befand sich direkt neben dem Bett. Von den passenden Feldern ist nur noch F2 frei.",
+      "Übrig bleibt C3: Dort waren die Oliven. In der Flur-Küche war sonst nur Lari. Also: Lari hat die Oliven vernichtet!"
     ]
   },
   {
@@ -97,19 +97,19 @@
     ],
     "proben": 1,
     "loesungsweg": [
-      "Kathi befand sich direkt neben einem Mikroskop – das geht nur auf G4 oder H4.",
-      "Sibylle saß auf einem Stuhl, am äußeren Rand des Plans – das geht nur auf H4, A6 oder B8.",
+      "Kathi befand sich direkt neben einem Mikroskop. Das geht nur auf G4 oder H4.",
+      "Sibylle saß auf einem Stuhl, am äußeren Rand des Plans. Das geht nur auf H4, A6 oder B8.",
       "Da Kathi sicher in Zeile 4 steht, ist Zeile 4 für alle anderen tabu.",
-      "Johannes (B5, D5 oder A6), Dani (B5 oder C7), Alex und Sibylle (A6 oder B8) passen zusammen nur in die Zeilen 5, 6, 7 und 8 – diese sind damit für alle anderen gesperrt.",
-      "Angenommen, Dani stünde auf B5. Daraus folgt: Sibylle auf A6 – und dann bliebe für Johannes kein Feld mehr übrig. Also scheidet B5 für Dani aus.",
+      "Johannes (B5, D5 oder A6), Dani (B5 oder C7), Alex und Sibylle (A6 oder B8) passen zusammen nur in die Zeilen 5, 6, 7 und 8. Diese sind damit für alle anderen gesperrt.",
+      "Angenommen, Dani stünde auf B5. Daraus folgt: Sibylle auf A6. Dann bliebe für Johannes kein Feld mehr übrig. Also scheidet B5 für Dani aus.",
       "Damit bleibt für Dani nur noch C7.",
-      "Dani und Sibylle befanden sich schräg nebeneinander – da Dani schon feststeht, bleibt für Sibylle nur B8.",
-      "In Spalte A kann nur noch Johannes stehen – also auf A6.",
-      "Leah hatte den ganzen Bereich für sich allein – also steht Leah auf D2.",
-      "Marius befand sich weiter links als Alex – von den passenden Feldern ist nur noch E1 frei.",
-      "Alex befand sich weiter unten als Kathi – von den passenden Feldern ist nur noch F5 frei.",
-      "Kathi befand sich direkt neben einem Mikroskop – von den passenden Feldern ist nur noch H4 frei.",
-      "Übrig bleibt G3: Dort war das Objektiv. Im Bestrahlungsraum war sonst nur Kathi – also: Kathi hat das Objektiv beschmiert!"
+      "Dani und Sibylle befanden sich schräg nebeneinander. Da Dani schon feststeht, bleibt für Sibylle nur B8.",
+      "In Spalte A kann nur noch Johannes stehen, also auf A6.",
+      "Leah hatte den ganzen Bereich für sich allein, also steht Leah auf D2.",
+      "Marius befand sich weiter links als Alex. Von den passenden Feldern ist nur noch E1 frei.",
+      "Alex befand sich weiter unten als Kathi. Von den passenden Feldern ist nur noch F5 frei.",
+      "Kathi befand sich direkt neben einem Mikroskop. Von den passenden Feldern ist nur noch H4 frei.",
+      "Übrig bleibt G3: Dort war das Objektiv. Im Bestrahlungsraum war sonst nur Kathi. Also: Kathi hat das Objektiv beschmiert!"
     ]
   },
   {
@@ -117,37 +117,36 @@
     "titel": "Puder auf der Piste",
     "taeter": "Johann",
     "positionen": {
-      "Calzi": "A5",
-      "Hosen": "C8",
-      "Pete": "H7",
-      "Leah": "I2",
-      "Johann": "D3",
-      "Equi": "F6",
-      "Trilling": "G4",
-      "Ranges": "B1",
+      "Calzi": "B6",
+      "Hosen": "D7",
+      "Pete": "I8",
+      "Leah": "H4",
+      "Johann": "C2",
+      "Equi": "G3",
+      "Trilling": "F5",
+      "Ranges": "A1",
       "Ovomaltine": "E9"
     },
     "hinweise": [
-      "Calzi saß im Lift, ganz außen am Rand des Plans – und in seiner Zeile stand auch eine Schneekanone.",
-      "Hosen saß im Rufalipark auf einem Sitz, aber nicht direkt neben dem Kamin.",
-      "Pete stand auf einem Buckel – allerdings nicht auf der roten Piste.",
-      "Leah stand im Tiefschnee, genau fünf Zeilen über Pete.",
-      "Johann stand im Schnee, weiter oben als Trilling, aber weiter rechts als Hosen.",
-      "Auch Equi war auf der roten Piste – genau zwei Zeilen unter Trilling.",
-      "Trilling stand im Schnee, direkt neben einem Felsen.",
-      "Ranges saß auf dem Stein – aber nicht im Schnee.",
-      "Die Ovomaltine lag im Schnee, in derselben Zeile wie ein Schneemann."
+      "Calzi saß im Lift, weiter rechts als Ranges.",
+      "Hosen saß weiter rechts als Johann.",
+      "Pete befand sich in Zeile 8.",
+      "Leah kämpfte sich gerade über einen Buckel, weiter oben als Calzi.",
+      "Johann war ohne die anderen auf der blauen Piste.",
+      "Equi sprang gerade über eine Schanze.",
+      "Trilling stand direkt neben einer Schneekanone.",
+      "Ranges war auf dem Stein."
     ],
     "proben": 0,
     "loesungsweg": [
-      "Tiefschnee gibt es nur in Spalte I – dort steht Leah. Pete steht auf einem Buckel, aber nicht auf der roten Piste, also irgendwo auf H3 bis H7. Weil Leah genau fünf Zeilen über Pete steht, kommt für Pete nur Zeile 6 oder 7 infrage (H6 oder H7) und für Leah I1 oder I2.",
-      "Calzi sitzt im Lift. Schneekanonen gibt es nur in Zeile 1 und Zeile 5 – im Lift bleibt damit nur Zeile 5. Ganz außen am Rand ist dort nur A5: Calzi sitzt auf A5.",
-      "Der Stein liegt ganz in Zeile 1. Ranges sitzt dort nicht im Schnee, also auf A1, B1 oder C1 – Spalte A gehört schon Calzi, bleibt B1 oder C1. Jedenfalls ist Zeile 1 vergeben: Leah steht auf I2, und Pete genau fünf Zeilen tiefer auf H7.",
-      "Hosen sitzt auf einem Sitz im Rufalipark: D7, C8 oder C9. C9 liegt direkt neben dem Kamin, D7 in Petes Zeile 7 – also sitzt Hosen auf C8. Damit ist Spalte C belegt, und Ranges sitzt auf B1.",
-      "Trilling steht im Schnee direkt neben einem Felsen. Neben dem Felsen auf der schwarzen Piste (I6) liegt kein Schnee; neben dem Felsen F4 zählen nur F3, G4 und F5 (E4 gehört zur blauen Piste). Equi steht zwei Zeilen tiefer, ebenfalls auf der roten Piste. Trilling auf F3? Dann müsste Equi in Zeile 5 stehen – F5 ist Trillings Spalte, G5 die Schneekanone. Trilling auf F5? Dann müsste Equi in Zeile 7 stehen – dort steht schon Pete. Also steht Trilling auf G4 und Equi auf F6 (G6 wäre wieder Trillings Spalte).",
-      "Schneemänner stehen in Zeile 1 und Zeile 9. Zeile 1 ist vergeben, also lag die Ovomaltine in Zeile 9 im Schnee: E9, F9 oder G9. Die Spalten F und G sind schon belegt – die Ovomaltine lag auf E9.",
-      "Übrig sind nur noch Zeile 3 und Spalte D: Johann stand auf D3 – im Schnee, weiter oben als Trilling und weiter rechts als Hosen, genau wie sein Hinweis sagt.",
-      "Die Ovomaltine lag auf der blauen Piste, und dort war sonst nur Johann. Also: Johann hat die Ovomaltine geklaut!"
+      "Calzi saß im Lift, also in Spalte A oder B. Außerdem saß er weiter rechts als Ranges. In Spalte A kann er deshalb nicht sitzen: Calzi saß in Spalte B, Ranges in Spalte A. Der Stein liegt in Zeile 1, also war Ranges auf A1.",
+      "Johann war auf der blauen Piste, und die beginnt frühestens in Spalte C. Hosen saß weiter rechts. Sitzen kann man nur auf Sitzen und Stühlen. Die Stühle stehen im Lift (Spalte A und B), die Sitze C8 und C9 liegen in Spalte C. Bleibt nur der Sitz D7: Hosen saß auf D7, und Johann stand in Spalte C (C2, C3 oder C6).",
+      "Pete war in Zeile 8. C8 liegt in Johanns Spalte, A8, B8 und D8 sind blockiert, und E8 bis H8 gehören zur blauen Piste, auf der außer Johann kein Verdächtiger war. Bleibt I8.",
+      "Equi sprang über eine Schanze: H2, G3 oder E7. E7 liegt auf der blauen Piste, also bleiben H2 oder G3. Trilling stand neben einer Schneekanone. Die Kanonen F1 und C5 stehen auf der blauen Piste, also kommt nur die Kanone G5 auf der roten Piste infrage: G4, G6 oder F5. Leah stand auf einem Buckel. Die gibt es nur in den Spalten G und H.",
+      "Wer kann in Spalte E stehen? Die Spalten A bis D und I sind vergeben, und Equi, Trilling und Leah passen nicht hinein. Spalte E gehört also der Ovomaltine. Für Spalte F bleibt damit nur Trilling: F5.",
+      "Calzi saß in Spalte B auf B2, B3 oder B6 (B5 liegt in Trillings Zeile). Leah war auf einem Buckel weiter oben als Calzi. Buckel gibt es aber erst ab Zeile 3. Also saß Calzi auf B6, und Leah stand auf H3 oder H4 (H5 ist Trillings Zeile).",
+      "Übrig sind die Zeilen 2, 3, 4 und 9. Sie verteilen sich auf Johann (C2 oder C3, C6 ist Calzis Zeile), Equi (H2 oder G3), Leah (H3 oder H4) und die Ovomaltine in Spalte E. Zeile 9 kann nur die Ovomaltine füllen: E9. Dann bleibt Zeile 4 für Leah: H4. Spalte H ist damit belegt, Equi sprang über die Schanze G3, und Johann stand auf C2.",
+      "Die Ovomaltine lag auf der blauen Piste, und dort war außer ihr nur Johann. Also: Johann hat die Ovomaltine geklaut!"
     ]
   }
 ]

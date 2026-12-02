@@ -260,7 +260,7 @@ class Logik:
             for p in range(self.P):
                 h = self.hinweis_von.get(p)
                 if p != self.v and h is not None and h.paar() is None and 2 <= len(self.D[p]) <= 3:
-                    self.schritte.append(f"{_ohne_punkt(h.text(self.fall))} – das geht nur auf "
+                    self.schritte.append(f"{_ohne_punkt(h.text(self.fall))}. Das geht nur auf "
                                          f"{self._felder(self.D[p])}.")
                     self.bekannt[p] = frozenset(self.D[p])
         try:
@@ -289,7 +289,7 @@ class Logik:
                               if q != p and len(versuch.D[q]) == 1 and len(self.D[q]) > 1]
                     self.max_kette = max(self.max_kette, len(folgen))
                     if self.protokoll:
-                        kette = (f"Daraus folgt: {_aufzaehlung(folgen)} – und dann {w.grund}"
+                        kette = (f"Daraus folgt: {_aufzaehlung(folgen)}. Dann {w.grund}"
                                  if folgen else f"Dann {w.grund}")
                         self.schritte.append(
                             f"Angenommen, {self.name(p)} {self.verb(p, 'stünde', 'stünden')} "
@@ -327,15 +327,15 @@ class Logik:
                 felder = (f" ({self._felder(self.D[p])})" if len(self.D[p]) <= 4 else "")
                 self.schritte.append(
                     f"{namen_l[0]} {self.verb(p, 'kommt', 'kommen')} nur noch in {art} {bez[0]} "
-                    f"in Frage{felder} – "
-                    f"für alle anderen ist {art} {bez[0]} damit tabu.")
+                    f"in Frage{felder}. "
+                    f"Für alle anderen ist {art} {bez[0]} damit tabu.")
             self.bekannt[p] = frozenset(self.D[p])
         else:
             mit_feldern = [f"{self.name(p)} ({self._felder(self.D[p])})"
                            if len(self.D[p]) <= 3 else self.name(p) for p in gruppe]
             self.schritte.append(
                 f"{_aufzaehlung(mit_feldern)} passen zusammen nur in die {art}n "
-                f"{_aufzaehlung(bez)} – diese sind damit für alle anderen gesperrt.")
+                f"{_aufzaehlung(bez)}. Diese sind damit für alle anderen gesperrt.")
 
     def _melde_gesetzte(self):
         if not self.protokoll:
@@ -357,30 +357,30 @@ class Logik:
         g = self.grund[p]
         art = g[0] if g else None
         if art is None:
-            return f"{eigen_txt} – das ist nur auf {feld} möglich."
+            return f"{eigen_txt}. Das ist nur auf {feld} möglich."
         if art == "linien":
             if eigen_txt:
-                return f"{eigen_txt} – von den passenden Feldern ist nur noch {feld} frei."
+                return f"{eigen_txt}. Von den passenden Feldern ist nur noch {feld} frei."
             return f"Für {name} ist nur noch {feld} frei."
         if art == "binaer":
             h, anderer = g[1], g[2]
             if anderer in self.gemeldet:
-                return (f"{_ohne_punkt(h.text(f))} – da {self.name(anderer)} schon feststeht, "
+                return (f"{_ohne_punkt(h.text(f))}. Da {self.name(anderer)} schon feststeht, "
                         f"bleibt für {name} nur {feld}.")
-            return f"{_ohne_punkt(h.text(f))} – damit bleibt für {name} nur {feld}."
+            return f"{_ohne_punkt(h.text(f))}. Damit bleibt für {name} nur {feld}."
         if art == "einzig":
-            return f"In {_linie(g[1], g[2])} kann nur noch {name} stehen – also auf {feld}."
+            return f"In {_linie(g[1], g[2])} kann nur noch {name} stehen, also auf {feld}."
         if art == "hall":
             linien = _aufzaehlung([_linie(g[2], i) for i in g[3]])
             gesperrt = "gesperrt ist" if len(g[3]) == 1 else "gesperrt sind"
             if eigen_txt:
-                return f"{eigen_txt} – da {linien} {gesperrt}, bleibt nur {feld}."
+                return f"{eigen_txt}. Da {linien} {gesperrt}, bleibt nur {feld}."
             return f"Da {linien} {gesperrt}, bleibt für {name} nur {feld}."
         if art == "allein":
-            return f"{_ohne_punkt(g[1].text(f))} – also steht {name} auf {feld}."
+            return f"{_ohne_punkt(g[1].text(f))}, also steht {name} auf {feld}."
         if art in ("opfer", "opfer_voll", "opfer_taeter"):
-            return (f"Im Bereich des Opfers muss genau eine weitere Person sein – "
-                    f"damit steht {name} auf {feld}.")
+            return (f"Im Bereich des Opfers muss genau eine weitere Person sein. "
+                    f"Damit steht {name} auf {feld}.")
         if art == "probe":
             return f"Damit bleibt für {name} nur noch {feld}."
         return f"{name} steht auf {feld}."
@@ -396,7 +396,7 @@ class Logik:
             f"Übrig bleibt {f.koordinate(zv)}: Dort {self.verb(self.v, 'war', 'waren')} "
             f"{self.name(self.v)}. "
             f"{f.bereiche[b].praep[0].upper()}{f.bereiche[b].praep[1:]} war sonst nur "
-            f"{self.name(taeter)} – also: {self.name(taeter)} {f.tat}!")
+            f"{self.name(taeter)}. Also: {self.name(taeter)} {f.tat}!")
 
 
 def loese_logisch(fall: Fall, hinweise: list[Hinweis], max_proben: int = 99,
