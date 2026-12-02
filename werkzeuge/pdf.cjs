@@ -19,7 +19,7 @@ const fs = require('fs');
       const u = s.querySelector('.urteil');
       const grenze = s.getBoundingClientRect().bottom - 12 * mm;
       let stufe = 0;
-      for (const klasse of ['eng', 'enger']) {
+      for (const klasse of ['eng', 'enger', 'engste']) {
         if (u.getBoundingClientRect().bottom <= grenze) break;
         s.classList.add(klasse); stufe++;
       }

@@ -15,8 +15,12 @@ Nur für den privaten Gebrauch.
   Gegenstände, unten „Wer war's?“.
 * **Rechts:** nur die Karte und darunter ein kleineres, weißes Probierraster
   (Bereichsgrenzen, keine Gegenstände).
-* Feste Feldgrößen in jedem Fall (`krimi/druck.py`): Karte 15 mm, Probierraster
-  9 mm, Lösungskarte 7,5 mm. Ein 6x6-Plan ist dadurch kleiner als ein 9x9-Plan.
+* Pläne von 5x5 bis 11x11. Jedes Feld ist im ganzen Buch gleich groß
+  (`feldgroessen` in `krimi/druck.py`): Karte 15 mm, Probierraster 9 mm,
+  Lösungskarte 7,5 mm. Ein 6x6-Plan ist dadurch kleiner als ein 9x9-Plan.
+  Enthält das Buch einen größeren Plan, werden alle Felder etwas kleiner, damit
+  Karte und Probierraster auf die rechte Seite passen (10x10: 14,5 mm,
+  11x11: 13,2 mm).
 * Kürzel: ein Buchstabe. Nur wenn zwei Personen mit demselben Buchstaben
   beginnen, bekommen beide zwei („Th“, „Ti“).
 

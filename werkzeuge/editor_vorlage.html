@@ -223,9 +223,10 @@ details.eigener .zeile { margin-top: 8px; }
 <script>
 const KATALOG = __KATALOG__;
 const BEISPIEL = __BEISPIEL__;
-const FARBEN = ["#f3d3cd", "#f0e0ae", "#d3e0ee", "#cde5bf", "#e2d4ef", "#f6dcc0", "#cfeae6", "#e9e2d2", "#f2cfe0"];
+const FARBEN = ["#f3d3cd", "#f0e0ae", "#d3e0ee", "#cde5bf", "#e2d4ef", "#f6dcc0", "#cfeae6", "#e9e2d2", "#f2cfe0",
+                "#dde8c4", "#d6d9f2"];
 const BUCHST = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-const SPALTEN = "ABCDEFGHI";
+const SPALTEN = "ABCDEFGHIJK";
 const ZELLE = 100, RAND = 56;
 const SPEICHER = "grundriss-werkstatt-v5";
 
@@ -546,7 +547,7 @@ FELDER.forEach((f) => ($(f).oninput = $(f).onchange = (e) => { S[f] = e.target.v
 
 // ---------- Größe ----------
 function zeichneGroesse() {
-  $("groesse").innerHTML = [5, 6, 7, 8, 9].map((n) => `<option value="${n}" ${n === S.n ? "selected" : ""}>${n} × ${n} (${n} Personen)</option>`).join("");
+  $("groesse").innerHTML = [5, 6, 7, 8, 9, 10, 11].map((n) => `<option value="${n}" ${n === S.n ? "selected" : ""}>${n} × ${n} (${n} Personen)</option>`).join("");
 }
 $("groesse").onchange = (e) => {
   const n = +e.target.value, alt = S;
@@ -574,24 +575,52 @@ function zusammenhaengend(k) {
   }
   return gesehen.size === zellen.length;
 }
-function zaehleAufstellungen(grenze) {
+function zaehleAufstellungen(grenze, budget = 1500000) {
+  // Zählt Aufstellungen (je Zeile und Spalte genau eine Person, jede Person in
+  // ihrem Bereich). Mit Vorausschau, damit auch große Pläne schnell gehen; nach
+  // `budget` Schritten wird abgebrochen (Ergebnis -1, wenn bis dahin keine gefunden).
   const n = S.n, rest = {};
   S.personen.concat([S.opfer]).forEach((p) => (rest[p.bereich] = (rest[p.bereich] || 0) + 1));
+  const felder = Array.from({length: n}, (_, r) => {
+    const z = [];
+    for (let c = 0; c < n; c++) if (besetzbar(r, c) && rest[S.plan[r][c]]) z.push([c, S.plan[r][c]]);
+    return z;
+  });
   const frei = Array(n).fill(true);
-  let anzahl = 0;
-  (function suche(r) {
-    if (anzahl >= grenze) return;
-    if (r === n) { anzahl++; return; }
-    for (let c = 0; c < n; c++) {
-      if (!frei[c] || !besetzbar(r, c)) continue;
-      const b = S.plan[r][c];
+  let anzahl = 0, schritte = 0, abgebrochen = false;
+  function reicht(ab) {
+    for (const b in rest) {                     // genug Zeilen und Spalten für jeden Bereich?
       if (!rest[b]) continue;
+      let zeilen = 0;
+      const spalten = new Set();
+      for (let r = ab; r < n; r++) {
+        let hier = false;
+        for (const [c, bb] of felder[r]) if (bb === b && frei[c]) { hier = true; spalten.add(c); }
+        if (hier) zeilen++;
+      }
+      if (zeilen < rest[b] || spalten.size < rest[b]) return false;
+    }
+    for (let c = 0; c < n; c++) {               // jede freie Spalte noch erreichbar?
+      if (!frei[c]) continue;
+      let geht = false;
+      for (let r = ab; r < n && !geht; r++) geht = felder[r].some(([cc, b]) => cc === c && rest[b]);
+      if (!geht) return false;
+    }
+    return true;
+  }
+  (function suche(r) {
+    if (anzahl >= grenze || abgebrochen) return;
+    if (++schritte > budget) { abgebrochen = true; return; }
+    if (r === n) { anzahl++; return; }
+    for (const [c, b] of felder[r]) {
+      if (!frei[c] || !rest[b]) continue;
       rest[b]--; frei[c] = false;
-      suche(r + 1);
+      if (reicht(r + 1)) suche(r + 1);
       rest[b]++; frei[c] = true;
+      if (anzahl >= grenze || abgebrochen) return;
     }
   })(0);
-  return anzahl;
+  return abgebrochen && anzahl === 0 ? -1 : anzahl;
 }
 function pruefe() {
   const m = [];
@@ -615,7 +644,8 @@ function pruefe() {
   if (imOpferBereich.length === 1) ok(`Übeltäter: ${imOpferBereich[0].name || "Person " + (S.personen.indexOf(imOpferBereich[0]) + 1)} – als einzige Person mit dem „Opfer“ ${bereichInfo(S.opfer.bereich)?.praep || ""}.`);
   else fehler(`Im Bereich des „Opfers“ (${ob}) muss genau eine weitere Person sein – im Moment sind es ${imOpferBereich.length}.`);
   const zahl = zaehleAufstellungen(50000);
-  if (zahl === 0) fehler("So geht es nicht auf: Mit diesen Bereichen und Gegenständen lässt sich keine Aufstellung finden, bei der in jeder Zeile und Spalte genau eine Person steht. Tipp: Bereiche über mehr Zeilen/Spalten ziehen oder Personen anders verteilen.");
+  if (zahl === -1) warn("Sehr großer Plan: Die Aufstellungen ließen sich nicht schnell genug zählen. Ich prüfe den Plan beim Bauen genau.");
+  else if (zahl === 0) fehler("So geht es nicht auf: Mit diesen Bereichen und Gegenständen lässt sich keine Aufstellung finden, bei der in jeder Zeile und Spalte genau eine Person steht. Tipp: Bereiche über mehr Zeilen/Spalten ziehen oder Personen anders verteilen.");
   else if (zahl < 4) warn(`Nur ${zahl} mögliche Aufstellung${zahl === 1 ? "" : "en"} – sehr eng, das Rätsel wird eher leicht.`);
   else ok(`${zahl >= 50000 ? "Über 50.000" : zahl.toLocaleString("de-DE")} mögliche Aufstellungen – passt.`);
   for (let r = 0; r < S.n; r++) for (let c = 0; c < S.n; c++) {
@@ -628,6 +658,7 @@ function pruefe() {
   }
   const blockiert = S.objekte.flat().filter((k) => k && !objektInfo(k)?.besetzbar).length;
   if (blockiert === 0) warn("Noch keine blockierten Gegenstände – sie machen das Rätsel interessanter.");
+  if (S.n >= 10) warn("Sehr großer Plan: Damit Karte und Probierfeld auf eine Seite passen, werden die Felder im ganzen Buch etwas kleiner (bei 11 × 11 etwa 13 statt 15 mm).");
   if (S.n >= 9 && !S.opfer_hinweis) warn("Großer Plan: Mit nur einem Hinweis pro Person wird es oft nicht eindeutig. Tipp: bei 3 Personen „Auch das ‚Opfer‘ darf einen Hinweis bekommen“ ankreuzen.");
   if (!S.frage.trim()) warn("Die Frage fehlt (z. B. „Wer hat … ?“). Ich kann auch eine vorschlagen.");
   $("pruefung").innerHTML = m.map(([art, z, t]) => `<li><span class="s-${art}">${z}</span><span>${esc(t)}</span></li>`).join("");

@@ -13,6 +13,7 @@ dass jedes Rätsel seinen eigenen Look haben kann.
 from __future__ import annotations
 
 import html
+import math
 from pathlib import Path
 
 from .fall import Fall
@@ -21,9 +22,20 @@ from .katalog import Objekt
 from .portraets import mische, portraet_svg
 
 ZELLE = 100
-FELD_MM = 15.0       # Kantenlänge eines Felds auf der Karte (rechte Seite)
+FELD_MM = 15.0       # Kantenlänge eines Felds auf der Karte (rechte Seite), höchstens
 PROBIER_MM = 9.0     # ... im Probierraster darunter
 LOESUNG_MM = 7.5     # ... auf den Lösungsseiten
+
+
+def feldgroessen(n_max: int) -> tuple[float, float, float]:
+    """(Karte, Probierraster, Lösungskarte) in mm. Gilt für das ganze Buch, damit
+    jedes Feld überall gleich groß ist. Bis 9x9 sind es 15 mm; bei größeren Plänen
+    wird es so viel kleiner, dass Karte und Probierraster auf die rechte Seite
+    passen (10x10: 14,5 mm, 11x11: 13,2 mm)."""
+    k = n_max + (RAND + 12) / ZELLE          # Plan plus Rand für die Koordinaten
+    feld = min(FELD_MM, 176 / k, 248 / (1.6 * k))
+    feld = math.floor(feld * 10) / 10
+    return feld, round(feld * 0.6, 2), round(feld * 0.5, 2)
 RAND = 56   # Platz für die Koordinaten A–H / 1–8
 SCHRIFT_ORDNER = Path(__file__).resolve().parent.parent / "schriften"
 
@@ -313,7 +325,9 @@ def _spalten(anzahl: int) -> int:
         return 3
     if anzahl <= 8:
         return 4
-    return 5
+    if anzahl <= 10:
+        return 5
+    return 4
 
 
 def _karten(r: Raetsel) -> str:
@@ -358,16 +372,16 @@ def _seite_links(r: Raetsel) -> str:
 </section>"""
 
 
-def _seite_rechts(r: Raetsel) -> str:
+def _seite_rechts(r: Raetsel, feld_mm: float = FELD_MM, probier_mm: float = PROBIER_MM) -> str:
     f = r.fall
     return f"""
 <section class="seite fall rechts" {_stil_attr(f)}>
-  <figure class="karte-gross">{plan_svg(f)}</figure>
-  <figure class="probier">{probier_svg(f)}</figure>
+  <figure class="karte-gross">{plan_svg(f, feld_mm=feld_mm)}</figure>
+  <figure class="probier">{probier_svg(f, probier_mm)}</figure>
 </section>"""
 
 
-def _block_loesung(r: Raetsel) -> str:
+def _block_loesung(r: Raetsel, loesung_mm: float = LOESUNG_MM) -> str:
     f = r.fall
     t = f.personen[r.taeter]
     o = f.personen[f.opfer_index]
@@ -379,7 +393,7 @@ def _block_loesung(r: Raetsel) -> str:
     <div class="aufloesung"><b>{_e(t.name)}</b> {_e(f.tat)}, als einzige Person mit
       {_e(o.dat)} {_e(bereich.praep)}.</div>
     <div class="loesung-inhalt">
-      <figure class="klein">{plan_svg(f, r.loesung, LOESUNG_MM)}</figure>
+      <figure class="klein">{plan_svg(f, r.loesung, loesung_mm)}</figure>
       <div><h3>Lösungsweg</h3><ol class="schritte">{schritte}</ol></div>
     </div>
   </div>"""
@@ -389,9 +403,9 @@ def _plan_mm(n: int, feld_mm: float) -> float:
     return (RAND + n * ZELLE + 12) / ZELLE * feld_mm
 
 
-def _hoehe_mm(r: Raetsel) -> float:
+def _hoehe_mm(r: Raetsel, loesung_mm: float = LOESUNG_MM) -> float:
     """Grobe Höhe eines Lösungsblocks: Kopf + max(Plan, Text)."""
-    plan = _plan_mm(r.fall.n, LOESUNG_MM)
+    plan = _plan_mm(r.fall.n, loesung_mm)
     zeichen = max(30, int((176 - plan - 6) * 0.56))        # Zeichen je Textzeile
     zeilen = sum(1 + len(s) // zeichen for s in r.schritte)
     text = 8 + zeilen * 4.75 + len(r.schritte) * 1.0
@@ -399,11 +413,11 @@ def _hoehe_mm(r: Raetsel) -> float:
     return kopf + max(plan + 4, text)
 
 
-def _seiten_loesungen(raetsel: list[Raetsel]) -> list[str]:
+def _seiten_loesungen(raetsel: list[Raetsel], loesung_mm: float = LOESUNG_MM) -> list[str]:
     seiten, aktuell, rest = [], [], 0.0
     nutzbar, kopf_hoehe = 266.0, 30.0
     for r in raetsel:
-        h = _hoehe_mm(r)
+        h = _hoehe_mm(r, loesung_mm)
         if aktuell and h > rest:
             seiten.append(aktuell)
             aktuell, rest = [], nutzbar
@@ -417,7 +431,7 @@ def _seiten_loesungen(raetsel: list[Raetsel]) -> list[str]:
     for i, gruppe in enumerate(seiten):
         kopf = ('<div class="kopf"><div class="akte">Akten geschlossen</div>'
                 '<h1>Lösungen</h1></div>') if i == 0 else ""
-        bloecke = "".join(_block_loesung(r) for r in gruppe)
+        bloecke = "".join(_block_loesung(r, loesung_mm) for r in gruppe)
         html_seiten.append(f'<section class="seite loesung" {_stil_attr(gruppe[0].fall)}>'
                            f'{kopf}{bloecke}</section>')
     return html_seiten
@@ -438,11 +452,12 @@ def buch_html(raetsel: list[Raetsel], mit_regeln: bool = True) -> str:
     seiten = []
     if mit_regeln:
         seiten.append(_seite_regeln(raetsel[0].fall if raetsel else None))
+    feld, probier, loesung = feldgroessen(max((r.fall.n for r in raetsel), default=5))
     for r in raetsel:
         if len(seiten) % 2 == 0:       # linke Seite muss eine gerade Seitenzahl haben
             seiten.append('<section class="seite leer"></section>')
-        seiten += [_seite_links(r), _seite_rechts(r)]
-    seiten += _seiten_loesungen(raetsel)
+        seiten += [_seite_links(r), _seite_rechts(r, feld, probier)]
+    seiten += _seiten_loesungen(raetsel, loesung)
     return f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>Rätselbuch</title>
 <style>
@@ -544,6 +559,16 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .links.enger .karte { padding: 1.8mm 1.6mm 2mm; }
 .links.enger .karte .portraet { width: 15mm; height: 15mm; margin-bottom: 1mm; }
 .links.enger .karte .hinweis { font-size: 9.6pt; }
+.links.engste .intro { font-size: 10pt; line-height: 1.24; }
+.links.engste h1 { font-size: 22pt; }
+.links.engste .kopf { margin-bottom: 3mm; }
+.links.engste h2 { margin: 2.4mm 0 1.2mm; font-size: 13pt; }
+.links.engste .karten { gap: 1.8mm 2.4mm; }
+.links.engste .karte { padding: 1.4mm 1.4mm 1.6mm; }
+.links.engste .karte .portraet { width: 13mm; height: 13mm; margin-bottom: .8mm; }
+.links.engste .karte .name { font-size: 10.5pt; }
+.links.engste .karte .hinweis { font-size: 9.2pt; line-height: 1.2; margin-top: .8mm; }
+.links.engste .legende { grid-template-columns: repeat(6, 1fr); font-size: 9.6pt; }
 .urteil { margin-top: 5mm; display: flex;
           gap: 3mm; align-items: baseline; font-family: var(--titel), monospace;
           font-size: 13pt; }

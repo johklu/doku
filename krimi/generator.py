@@ -86,6 +86,63 @@ def alle_aufstellungen(fall: Fall) -> list[dict[int, Zelle]]:
     return aufstellungen
 
 
+def zufaellige_aufstellung(fall: Fall, rng: random.Random, budget: int = 200_000):
+    """Eine zufällige gültige Aufstellung, ohne alle aufzuzählen (für große Pläne):
+    Zeile für Zeile, mit Vorausschau, ob jeder Bereich noch genug Zeilen und
+    Spalten hat und jede freie Spalte noch erreichbar ist. None, wenn keine gefunden."""
+    n = fall.n
+    soll = Counter(p.bereich for p in fall.personen)
+    felder = [[(c, fall.bereich((r, c))) for c in range(n)
+               if fall.besetzbar((r, c)) and soll[fall.bereich((r, c))]] for r in range(n)]
+    rest, frei, zellen, schritte = dict(soll), [True] * n, [None] * n, [0]
+
+    def reicht(ab: int) -> bool:
+        for b, k in rest.items():
+            if not k:
+                continue
+            zeilen, spalten = 0, set()
+            for r in range(ab, n):
+                hier = [c for c, bb in felder[r] if bb == b and frei[c]]
+                zeilen += bool(hier)
+                spalten.update(hier)
+            if zeilen < k or len(spalten) < k:
+                return False
+        return all(not frei[c] or any(cc == c and rest[b] for r in range(ab, n) for cc, b in felder[r])
+                   for c in range(n))
+
+    def suche(r: int) -> bool:
+        schritte[0] += 1
+        if schritte[0] > budget:
+            return False
+        if r == n:
+            return True
+        kand = felder[r][:]
+        rng.shuffle(kand)
+        for c, b in kand:
+            if not frei[c] or not rest[b]:
+                continue
+            rest[b] -= 1
+            frei[c] = False
+            zellen[r] = (r, c)
+            if reicht(r + 1) and suche(r + 1):
+                return True
+            rest[b] += 1
+            frei[c] = True
+        return False
+
+    if not suche(0):
+        return None
+    je_bereich: dict[str, list[Zelle]] = {}
+    for z in zellen:
+        je_bereich.setdefault(fall.bereich(z), []).append(z)
+    for zs in je_bereich.values():
+        rng.shuffle(zs)
+    pos = {}
+    for i, p in enumerate(fall.personen):
+        pos[i] = je_bereich[p.bereich].pop()
+    return pos
+
+
 def kandidaten(fall: Fall, pos: dict[int, Zelle], p: int) -> list[Hinweis]:
     """Alle wahren Aussagen, deren Satz mit Person p beginnt."""
     P = len(fall.personen)
@@ -322,11 +379,19 @@ def suche(fall: Fall, pos, rng: random.Random, ziel, schritte_max: int = 80):
 def erzeuge(fall: Fall, versuche: int = 12, log=print) -> Raetsel:
     ziel = ZIELE[fall.schwierigkeit]
     rng = random.Random(fall.seed)
-    aufstellungen = alle_aufstellungen(fall)
-    if not aufstellungen:
-        raise ValueError("Mit diesem Plan und diesen Bereichen gibt es keine gültige "
-                         "Aufstellung (jede Zeile/Spalte genau eine Person).")
-    log(f"  {len(aufstellungen)} mögliche Aufstellungen")
+    if fall.n >= 10:
+        # zu viele Möglichkeiten zum Aufzählen: zufällige Aufstellungen ziehen
+        aufstellungen = [a for a in (zufaellige_aufstellung(fall, rng) for _ in range(60)) if a]
+        if not aufstellungen:
+            raise ValueError("Mit diesem Plan und diesen Bereichen ließ sich keine gültige "
+                             "Aufstellung finden (jede Zeile/Spalte genau eine Person).")
+        log(f"  {len(aufstellungen)} zufällig gezogene Aufstellungen (großer Plan)")
+    else:
+        aufstellungen = alle_aufstellungen(fall)
+        if not aufstellungen:
+            raise ValueError("Mit diesem Plan und diesen Bereichen gibt es keine gültige "
+                             "Aufstellung (jede Zeile/Spalte genau eine Person).")
+        log(f"  {len(aufstellungen)} mögliche Aufstellungen")
     bestes = None
     if fall.n >= 9:
         versuche = min(versuche, 20)       # große Pläne: jeder Versuch dauert länger
