@@ -50,6 +50,7 @@ F = { name = "Toilette", praep = "in der Toilette", farbe = "#a1d5f6" }
 [[personen]]
 name = "Leah"
 bereich = "A"
+aussehen = { oberteil = "shirt", oberteil_farbe = "beige" }
 
 [[personen]]
 name = "Michi"
@@ -66,6 +67,7 @@ bereich = "B"
 [[personen]]
 name = "Leon"
 bereich = "E"
+aussehen = { oberteil = "shirt", oberteil_farbe = "schwarz" }
 
 [[personen]]
 name = "Jessica"
