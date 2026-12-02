@@ -3,7 +3,7 @@
 #
 #   haut     = hell | mittel | dunkel
 #   haare    = blond | dunkelblond | rotblond | rot | braun | dunkel | schwarz | grau | weiss
-#   frisur   = kurz | pferdeschwanz | zopf | bob | lang | mittellang | mittelscheitel |
+#   frisur   = kurz | dutt | pferdeschwanz | zopf | bob | lang | mittellang | mittelscheitel |
 #              locken | glatze | keine
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot"]
@@ -17,7 +17,7 @@
 [Leah]
 haut = "hell"
 haare = "blond"
-frisur = "pferdeschwanz"
+frisur = "dutt"
 
 [Carli]
 haut = "hell"

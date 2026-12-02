@@ -163,16 +163,14 @@ def _kopf(haut: str) -> str:
 
 def _haare_hinten(frisur: str, farbe: str) -> str:
     """Haare HINTER Kopf und Schultern (Volumen langer Frisuren)."""
-    if frisur == "lang":         # fällt hinter dem Kopf über beide Schultern
-        return _pfad("M26.5 93C23.5 72 24.5 40 50 25.4C75.5 40 76.5 72 73.5 93"
-                     "C69.5 95 64.6 93 62.6 87C61.4 80 61 70 61 62L39 62C39 70 38.6 80 37.4 87"
-                     "C35.4 93 30.5 95 26.5 93Z", farbe)
+    if frisur == "lang":         # eine Fläche hinter Kopf und Hals, läuft hinter den Schultern weiter
+        return _pfad("M25.5 104C22.5 76 23.5 40 50 25.4C76.5 40 77.5 76 74.5 104Z", farbe)
     if frisur == "bob":
         return _pfad("M29.5 66.5C26 52 27.5 31 50 25C72.5 31 74 52 70.5 66.5"
                      "C66 69 62.5 67 62 63L38 63C37.5 67 34 69 29.5 66.5Z", farbe)
-    if frisur == "mittellang":
-        return _pfad("M29.5 76C26 57 27.5 32 50 25.5C72.5 32 74 57 70.5 76"
-                     "C67 78 63.4 76 62.4 71.5L61.6 62L38.4 62L37.6 71.5C36.6 76 33 78 29.5 76Z", farbe)
+    if frisur == "mittellang":   # endet knapp über den Schultern, auch hinter dem Hals
+        return _pfad("M29.2 75.5C25.8 57 27.4 32 50 25.5C72.6 32 74.2 57 70.8 75.5"
+                     "C63.5 78.8 36.5 78.8 29.2 75.5Z", farbe)
     if frisur == "mittelscheitel":
         return _pfad("M31 60C28.5 47 30 32 50 26C70 32 71.5 47 69 60"
                      "C66 61.5 63.5 60 63 57L37 57C36.5 60 34 61.5 31 60Z", farbe)
@@ -197,7 +195,7 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
                  "C65.5 43.5 63 39.5 58.5 38C53 36.4 47 36.4 41.5 38C37 39.5 34.5 43.5 33.2 50Z")
             strich = "M43 30.5C46.5 28.5 53.5 28.5 57 30.5"
         return _pfad(d, farbe) + f'<path d="{strich}" fill="none" stroke="{dunkler}" stroke-width="1.4" stroke-linecap="round"/>'
-    if frisur in ("zopf", "pferdeschwanz"):
+    if frisur in ("zopf", "pferdeschwanz", "dutt"):
         return (_pfad("M33.2 49C31 35 38 26.3 50 26.3C62 26.3 69 35 66.8 49"
                       "C65 41.5 59.5 36.8 50 36.4C40.5 36.8 35 41.5 33.2 49Z", farbe)
                 + f'<path d="M50 26.8C49 30 48.4 33 48.3 36.3" fill="none" stroke="{dunkler}" '
@@ -238,14 +236,24 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
 
 
 def _pferdeschwanz(farbe: str) -> str:
-    """Pferdeschwanz, der hinter dem Kopf zur Seite schwingt."""
+    """Kurzer, voller Pferdeschwanz, der hinten seitlich aus dem Kopf schaut."""
     dunkler = mische(farbe, "#000000", 0.22)
-    return (_pfad("M59.5 31.5C70.5 30 78.5 38.5 78 51C77.5 62 73.5 71 68.6 77.5"
-                  "C70 69 69.6 61 67.2 54C65.6 48.2 63.2 42.6 59.5 38.5Z", farbe)
-            + f'<path d="M67.4 37.5C72.6 42.5 74 52 72 64" fill="none" stroke="{dunkler}" '
+    return (_pfad("M61 31.5C67.5 27.6 75.6 30 78.2 37.4C80.6 44.6 77.6 52.4 71.6 56.6"
+                  "C73.2 50.6 72.4 45.2 68.8 41.6C66.6 39.4 63.6 38 61 37.4Z", farbe)
+            + f'<path d="M69.4 34.2C74 37 75.8 42.4 74.4 48.4" fill="none" stroke="{dunkler}" '
               f'stroke-width="1.3" stroke-linecap="round"/>'
-            + '<rect x="62.6" y="31.8" width="4.8" height="7" rx="1.8" fill="#d7322b" class="l" '
-              'transform="rotate(-28 65 35.3)"/>')
+            + '<rect x="62.4" y="30.4" width="4.6" height="7.6" rx="1.8" fill="#d7322b" class="l" '
+              'transform="rotate(-30 64.7 34.2)"/>')
+
+
+def _dutt(farbe: str) -> str:
+    """Dutt oben auf dem Kopf (wird vor dem Haaransatz gezeichnet)."""
+    dunkler = mische(farbe, "#000000", 0.22)
+    return (f'<circle cx="50" cy="25.4" r="6.9" fill="{farbe}" class="l"/>'
+            + f'<path d="M44.6 24.4C46.7 21.2 52.2 20.5 55.2 23M45.4 28.2C48.4 29.8 52.8 29.3 55.4 27" '
+              f'fill="none" stroke="{dunkler}" stroke-width="1.3" stroke-linecap="round"/>'
+            + '<path d="M44.8 29.4C47.9 31 52.1 31 55.2 29.4L54.7 31.9C51.9 33.2 48.1 33.2 45.3 31.9Z" '
+              'fill="#d7322b" class="l"/>')
 
 
 def _zopf(farbe: str) -> str:
@@ -380,20 +388,19 @@ def _bild_dose(farbe: str, uid: str) -> str:
 
 
 def _bild_ovomaltine(uid: str) -> str:
-    """Orange Ovomaltine-Dose mit weißem Deckel und Schriftzug."""
+    """Orange Ovomaltine-Dose mit weißem Deckel und schrägem blauem Schriftzug."""
     orange, dunkel, hell, blau = "#f39219", "#c96f0c", "#fbb25a", "#1f4e9c"
-    return (_pfad("M25 33L25 83C25 90 75 90 75 83L75 33Z", orange)
-            + f'<path d="M29.5 38L29.5 82" stroke="{hell}" stroke-width="3.4" stroke-linecap="round"/>'
-            + f'<path d="M70.5 37L70.5 83" stroke="{dunkel}" stroke-width="3" stroke-linecap="round" '
+    return (_pfad("M23 29L23 78C23 86 77 86 77 78L77 29Z", orange)
+            + f'<path d="M27.8 34L27.8 78.5" stroke="{hell}" stroke-width="3.6" stroke-linecap="round"/>'
+            + f'<path d="M72.6 33L72.6 79.5" stroke="{dunkel}" stroke-width="3.2" stroke-linecap="round" '
               f'stroke-opacity=".6"/>'
-            + _pfad("M25 33L25 38C25 44.5 75 44.5 75 38L75 33Z", "#fbfaf6")
-            + '<ellipse cx="50" cy="33" rx="25" ry="6.8" fill="#ffffff" class="l"/>'
-            + '<ellipse cx="50" cy="32.6" rx="19.5" ry="4.4" fill="#eceae4"/>'
-            + f'<text x="50" y="66" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" '
-              f'font-weight="900" font-size="19" fill="#ffffff" stroke="{blau}" stroke-width="2.6" '
-              f'paint-order="stroke" letter-spacing="-.5">OVO</text>'
-            + f'<text x="50" y="76.5" text-anchor="middle" font-family="Arial, sans-serif" '
-              f'font-weight="700" font-size="7.4" fill="{blau}" letter-spacing=".4">MALTINE</text>')
+            + _pfad("M23 29L23 34.5C23 41.5 77 41.5 77 34.5L77 29Z", "#fbfaf6")
+            + '<ellipse cx="50" cy="29" rx="27" ry="7.2" fill="#ffffff" class="l"/>'
+            + '<ellipse cx="50" cy="28.6" rx="21.4" ry="4.7" fill="#eceae4"/>'
+            + f'<text x="50" y="63.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" '
+              f'font-weight="900" font-style="italic" font-size="10.5" fill="{blau}" stroke="#ffffff" '
+              f'stroke-width="1.4" paint-order="stroke" textLength="49" lengthAdjust="spacingAndGlyphs" '
+              f'transform="rotate(-17 50 60)">OVOMALTINE</text>')
 
 
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine}
@@ -426,16 +433,13 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
                                 _farbe(aussehen.get("oberteil_farbe2"), FARBEN, None), uid)
         teile.append('<g transform="translate(-4 -10.8) scale(1.08)">')   # Kopf und Oberkörper
         if not helm:
-            if frisur in ("bob", "mittelscheitel"):
-                teile.append(_haare_hinten(frisur, haar))
+            if frisur in ("bob", "mittelscheitel", "lang", "mittellang"):
+                teile.append(_haare_hinten(frisur, haar))   # hinter Hals und Schultern
             if frisur == "pferdeschwanz":
                 teile.append(_pferdeschwanz(haar))
         teile.append(unten)
-        if not helm:
-            if frisur in ("lang", "mittellang"):        # über die Schultern
-                teile.append(_haare_hinten(frisur, haar))
-            if frisur == "zopf":
-                teile.append(_zopf(haar))
+        if not helm and frisur == "zopf":
+            teile.append(_zopf(haar))
         teile.append(_hals(schatten))
         teile.append(oben)
         teile.append(_kopf(haut))
@@ -445,6 +449,8 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
             teile.append(_helm(_farbe(helm, FARBEN, HELMFARBEN[0]), uid,
                                _farbe(aussehen.get("helm2"), FARBEN, None)))
         else:
+            if frisur == "dutt" and not any(str(e).startswith("cap") for e in extras):
+                teile.append(_dutt(haar))
             if not any(str(e).startswith("cap") for e in extras):
                 teile.append(_haare_vorne(frisur, haar, name))
             for e in extras:

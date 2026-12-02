@@ -28,7 +28,9 @@ Haarfarbe, wenn nötig Bart oder ein Accessoire. Das Aussehen steht in
 Eine Fall-Datei kann es pro Person überschreiben:
 `aussehen = { haut = "hell", haare = "braun", frisur = "lang" }`.
 Mit `portraets = "ski"` in der Fall-Datei tragen alle Verdächtigen bunte Helme
-und Skibrillen. Ist das „Opfer“ ein Gegenstand, zeigt die Karte ein Bild davon
+und Skibrillen. Kleidung gilt pro Fall: `kleidung = "trikot" | "anzug" | "kittel" |
+"jacke" | "bunt"` in der Fall-Datei, einzelne Personen mit
+`aussehen = { oberteil = "jacke", oberteil_farbe = "rot", helm = "schwarz", helm2 = "weiss" }`. Ist das „Opfer“ ein Gegenstand, zeigt die Karte ein Bild davon
 (`bild = "oliven" | "objektiv" | "dose"`); für neue Gegenstände kommt eine neue
 Zeichnung in `portraets.py` dazu.
 
