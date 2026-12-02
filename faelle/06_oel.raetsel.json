@@ -1,0 +1,126 @@
+{
+  "fall": "06_oel.toml",
+  "titel": "Zu viel Öl im Getriebe",
+  "gespeichert": "2026-12-02",
+  "uebeltaeter": "Anna",
+  "loesung": {
+    "Leah": "B7",
+    "Michi": "A5",
+    "Stefan": "D1",
+    "Anna": "G2",
+    "Marie": "C4",
+    "Jessica": "F6",
+    "Öl": "E3"
+  },
+  "proben": 0,
+  "hinweise": [
+    {
+      "typ": "Und",
+      "subjekt": "Leah",
+      "teile": [
+        {
+          "typ": "AufObjekt",
+          "p": "Leah",
+          "k": "Fa"
+        },
+        {
+          "typ": "Links",
+          "p": "Leah",
+          "q": "Marie",
+          "umgekehrt": false
+        },
+        {
+          "typ": "Links",
+          "p": "Michi",
+          "q": "Leah",
+          "umgekehrt": true
+        }
+      ],
+      "text": "Leah saß auf einem Fahrrad, weiter links als Marie, aber weiter rechts als Michi."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Michi",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Michi",
+          "b": "A"
+        },
+        {
+          "typ": "Abstand",
+          "p": "Michi",
+          "q": "Leah",
+          "achse": "z",
+          "d": 2,
+          "betrag": false
+        }
+      ],
+      "text": "Michi war im Studio 1, genau zwei Zeilen über Leah."
+    },
+    {
+      "typ": "AufObjekt",
+      "p": "Stefan",
+      "k": "Du",
+      "text": "Stefan stand unter einer Dusche."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Anna",
+      "teile": [
+        {
+          "typ": "AufObjekt",
+          "p": "Anna",
+          "k": "Fa"
+        },
+        {
+          "typ": "InLinieMit",
+          "p": "Anna",
+          "k": "Ba",
+          "achse": "z",
+          "anzahl": null
+        },
+        {
+          "typ": "Links",
+          "p": "Jessica",
+          "q": "Anna",
+          "umgekehrt": true
+        }
+      ],
+      "text": "Anna saß auf einem Fahrrad in derselben Zeile wie eine Bank, weiter rechts als Jessica."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Marie",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Marie",
+          "b": "E"
+        },
+        {
+          "typ": "Abstand",
+          "p": "Marie",
+          "q": "Stefan",
+          "achse": "s",
+          "d": 1,
+          "betrag": false
+        }
+      ],
+      "text": "Marie war in der Lobby, genau eine Spalte links von Stefan."
+    },
+    {
+      "typ": "NebenObjekt",
+      "p": "Jessica",
+      "k": "Th",
+      "text": "Jessica stand direkt neben der Theke."
+    }
+  ],
+  "loesungsweg": [
+    "Stefan stand unter einer Dusche, also auf B1 oder D1. Marie war genau eine Spalte links von ihm in der Lobby. Von B1 aus wäre das Spalte A, dort gibt es aber keine Lobby. Also stand Stefan auf D1 und Marie in Spalte C auf C4, dem einzigen Lobby-Feld in dieser Spalte.",
+    "Bänke gibt es nur in Zeile 2, und dort stehen die Fahrräder E2 und G2: Anna saß auf einem davon. Jessica stand neben der Theke, auf F6 oder G5. Anna war weiter rechts als Jessica. Stünde Jessica auf G5, wäre rechts von ihr kein Platz mehr. Also stand Jessica auf F6 und Anna saß auf G2.",
+    "Leah war weiter links als Marie und weiter rechts als Michi. Spalte A geht für sie nicht, sonst hätte Michi links von ihr keinen Platz. Also saß Leah in Spalte B auf einem Fahrrad: B5 oder B7. Michi stand genau zwei Zeilen höher im Studio 1. Von B5 aus wäre das Zeile 3, die nicht zum Studio 1 gehört. Also saß Leah auf B7, und Michi stand in Zeile 5 links von ihr auf A5.",
+    "Übrig sind nur noch Zeile 3 und Spalte E: Das Öl war auf E3, im Studio 2.",
+    "Im Studio 2 war außer dem Öl nur Anna. Also: Anna hat das Öl verschüttet!"
+  ]
+}

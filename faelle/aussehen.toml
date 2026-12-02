@@ -11,7 +11,7 @@
 # Kleidung steht in der Fall-Datei (kleidung = "trikot" | "anzug" | "kittel" | "bunt" ...),
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
 #
-# Gegenstände als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | dose  (dose: farbe = ...)
+# Gegenstände als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -125,3 +125,7 @@ bild = "ovomaltine"
 # --- Fall 5: Obertauern (Ski: Helme und Jacken stehen in der Fall-Datei) ---
 [Obstler]
 bild = "obstler"
+
+# --- Fall 6: Supercycle ---
+["Öl"]
+bild = "oel"

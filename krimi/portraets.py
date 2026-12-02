@@ -429,8 +429,29 @@ def _bild_obstler(uid: str) -> str:
             + _pfad("M56.5 60.5L80.5 60.5L77.2 90.5L59.8 90.5Z", "none"))
 
 
+def _bild_oel(uid: str) -> str:
+    """Rotes Ölkännchen mit langer Tülle, Tropfen und Pfütze."""
+    rot, hell, amber = "#c9372c", "#e0574a", "#d89a1c"
+    return ('<g transform="translate(5 6) scale(0.88)">'
+            '<ellipse cx="68" cy="88.5" rx="14" ry="4" fill="#d89a1c" fill-opacity=".55"/>'
+            + '<path d="M26 61C13 61 13 81 26 81" fill="none" stroke="#3a3a3a" stroke-width="4.2" '
+              'stroke-linecap="round"/>'
+            + _pfad("M47 47L84.5 18.5L87.6 22.2L52.4 51.6Z", "#cfd3d8")
+            + _pfad("M26 58L26 83C26 88.5 66 88.5 66 83L66 58Z", rot)
+            + _pfad("M26 58C26 51.5 35 46 46 46C57 46 66 51.5 66 58C66 61.5 26 61.5 26 58Z", hell)
+            + _pfad("M26 64.5L66 64.5L66 76.5L26 76.5Z", "#f2c14e")
+            + '<text x="46" y="74.4" text-anchor="middle" font-family="Arial, sans-serif" '
+              'font-weight="900" font-size="10.5" fill="#7a1f17">ÖL</text>'
+            + '<ellipse cx="46" cy="45.6" rx="6.4" ry="2.8" fill="#9aa0a6" class="l"/>'
+            + '<path d="M31 66L31 81" stroke="#ffffff" stroke-opacity=".45" stroke-width="2.6" '
+              'stroke-linecap="round" fill="none"/>'
+            + _pfad("M87.2 25.6C88.8 28.4 90.4 30.4 90.4 32.4C90.4 34.4 88.9 35.8 87.2 35.8"
+                    "C85.5 35.8 84 34.4 84 32.4C84 30.4 85.6 28.4 87.2 25.6Z", amber)
+            + '</g>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
-          "obstler": _bild_obstler}
+          "obstler": _bild_obstler, "oel": _bild_oel}
 
 
 # ---------------------------------------------------------------------------

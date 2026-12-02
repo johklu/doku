@@ -1,0 +1,85 @@
+# Fall 06: Zu viel Öl im Getriebe (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 6
+titel = "Zu viel Öl im Getriebe"
+ort = "Supercycle"
+schwierigkeit = "mittel"
+seed = 1
+kleidung = "bunt"          # bunte Sportshirts
+
+frage = "Wer hat das Öl verschüttet?"
+tat = "hat das Öl verschüttet"
+
+intro = """
+Feierabend im Supercycle. Der Spinning-Kurs war gnadenlos, die Beine brennen, und
+alle hängen noch ein bisschen herum. Plötzlich rutscht jemand in Studio 2 fast aus:
+Auf dem Boden glänzt eine riesige Ölpfütze, daneben liegt die leere Flasche
+Kettenöl. Wer war da so großzügig? Sechs Leute waren noch im Studio, und natürlich
+will es keiner gewesen sein.
+"""
+
+plan = """
+DDCCBBB
+DDCCBBB
+DFFCBBB
+DEEEEEE
+AAAAEEE
+AAAAEEE
+AAAAEEE
+"""
+
+objekte = """
+Sp Du Sp Du .. Fa Fa
+.. Ba Ba .. Fa .. Fa
+.. Wa Wc .. .. Fa Fa
+.. .. .. .. Se Rg Rg
+.. Fa .. .. .. .. ..
+Fa .. .. Fa .. .. Th
+Fa Fa Fa Fa Km .. Kü
+"""
+
+[bereiche]
+A = { name = "Studio 1", praep = "im Studio 1", farbe = "#98abab" }
+B = { name = "Studio 2", praep = "im Studio 2", farbe = "#e2e7ec" }
+C = { name = "Umkleide Männer", praep = "in der Umkleide für Männer", farbe = "#eec0c8" }
+D = { name = "Umkleide Frauen", praep = "in der Umkleide für Frauen", farbe = "#cde5bf" }
+E = { name = "Lobby", praep = "in der Lobby", farbe = "#e2d4ef" }
+F = { name = "Toilette", praep = "in der Toilette", farbe = "#a1d5f6" }
+
+[[personen]]
+name = "Leah"
+bereich = "A"
+
+[[personen]]
+name = "Michi"
+bereich = "A"
+
+[[personen]]
+name = "Stefan"
+bereich = "C"
+
+[[personen]]
+name = "Anna"
+bereich = "B"
+
+[[personen]]
+name = "Marie"
+bereich = "E"
+
+[[personen]]
+name = "Jessica"
+bereich = "E"
+
+[opfer]
+name = "Öl"
+bereich = "B"
+nominativ = "das Öl"
+dativ = "dem Öl"
+akkusativ = "das Öl"
+
+[stil]
+akzent = "#d2561d"           # Sport-Orange
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
