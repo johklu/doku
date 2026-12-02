@@ -10,29 +10,30 @@ const fs = require('fs');
   const page = await browser.newPage();
   await page.goto('file://' + path.resolve(html), { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  // Rätselseiten: Plan so groß wie möglich, aber "Wer war's?" muss mit 12 mm
-  // Abstand zum unteren Rand auf die Seite passen.
+  // Linke Rätselseiten: "Wer war's?" muss mit 12 mm Abstand zum unteren Rand auf
+  // die Seite passen. Sonst wird stufenweise dichter gesetzt (lange Einleitung,
+  // viele Personen, viele Gegenstände).
   const breiten = await page.evaluate(() => {
     const mm = 96 / 25.4, ergebnis = [];
-    for (const s of document.querySelectorAll('section.seite.fall')) {
-      const fig = s.querySelector('.haupt figure'), u = s.querySelector('.urteil');
-      if (!fig || !u) continue;
+    for (const s of document.querySelectorAll('section.seite.links')) {
+      const u = s.querySelector('.urteil');
       const grenze = s.getBoundingClientRect().bottom - 12 * mm;
-      // Reicht die kleinste Planbreite nicht, wird die Seite stufenweise
-      // dichter gesetzt (lange Einleitung, viele Gegenstände).
-      let w = 102, stufe = 0;
-      for (const klasse of ['', 'eng', 'enger']) {
-        if (klasse) { s.classList.add(klasse); stufe++; }
-        w = 102;
-        fig.style.width = w + 'mm';
-        while (u.getBoundingClientRect().bottom > grenze && w > 70) { w -= 1; fig.style.width = w + 'mm'; }
+      let stufe = 0;
+      for (const klasse of ['eng', 'enger']) {
         if (u.getBoundingClientRect().bottom <= grenze) break;
+        s.classList.add(klasse); stufe++;
       }
-      ergebnis.push(stufe ? `${w} (dicht ${stufe})` : w);
+      const passt = u.getBoundingClientRect().bottom <= grenze;
+      ergebnis.push(passt ? (stufe ? `dicht ${stufe}` : 'normal') : 'ZU VOLL');
     }
     return ergebnis;
   });
-  console.log('Planbreiten (mm):', breiten.join(', '));
+  console.log('Linke Seiten:', breiten.join(', '));
+  // Warnung, wenn auf irgendeiner Seite etwas über den Rand hinausläuft
+  const voll = await page.evaluate(() => [...document.querySelectorAll('section.seite')]
+    .map((s, i) => [i + 1, s.scrollHeight - s.clientHeight]).filter(([, d]) => d > 1)
+    .map(([i]) => i));
+  if (voll.length) console.log('ACHTUNG, Seite läuft über:', voll.join(', '));
   await page.pdf({ path: pdf, preferCSSPageSize: true, printBackground: true });
   if (vorschau) {
     fs.mkdirSync(vorschau, { recursive: true });

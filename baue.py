@@ -100,7 +100,25 @@ def main():
     if args.vorschau:
         cmd.append(str(ausgabe.parent / (ausgabe.stem + "_vorschau")))
     subprocess.run(cmd, check=True)
+    if args.vorschau:
+        doppelseiten(ausgabe.parent / (ausgabe.stem + "_vorschau"))
     print(f"Fertig: {ausgabe}")
+
+
+def doppelseiten(ordner: Path):
+    """Vorschau wie im aufgeschlagenen Buch: Seite 2+3, 4+5, ... nebeneinander."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return
+    seiten = sorted(ordner.glob("seite-*.png"))
+    for nr, i in enumerate(range(1, len(seiten) - 1, 2), 1):
+        links, rechts = Image.open(seiten[i]), Image.open(seiten[i + 1])
+        b, h = links.size
+        bild = Image.new("RGB", (2 * b + 6, h), "#8a8a8a")
+        bild.paste(links, (0, 0))
+        bild.paste(rechts, (b + 6, 0))
+        bild.save(ordner / f"doppelseite-{nr:02d}.png")
 
 
 if __name__ == "__main__":

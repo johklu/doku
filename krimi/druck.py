@@ -1,6 +1,10 @@
 """Setzt Rätsel als druckfertige HTML-Seiten (A4) – daraus wird das PDF.
 
-Seiten:  Spielregeln · je Fall eine Rätselseite · Lösungen (mit Lösungsweg).
+Seiten:  Spielregeln · je Fall eine Doppelseite · Lösungen (mit Lösungsweg).
+
+Doppelseite: links Einleitung, Personen (Portrait, Name, Kürzel, Hinweis) und
+Legende; rechts nur die Karte und darunter ein leeres Probierraster. Ein Feld ist
+in jedem Fall gleich groß (FELD_MM), ein 6x6-Plan ist also kleiner als ein 9x9-Plan.
 
 Farben und Schriften kommen aus der Tabelle [stil] des jeweiligen Falls, so
 dass jedes Rätsel seinen eigenen Look haben kann.
@@ -14,8 +18,12 @@ from pathlib import Path
 from .fall import Fall
 from .generator import Raetsel
 from .katalog import Objekt
+from .portraets import mische, portraet_svg
 
 ZELLE = 100
+FELD_MM = 15.0       # Kantenlänge eines Felds auf der Karte (rechte Seite)
+PROBIER_MM = 9.0     # ... im Probierraster darunter
+LOESUNG_MM = 7.5     # ... auf den Lösungsseiten
 RAND = 56   # Platz für die Koordinaten A–H / 1–8
 SCHRIFT_ORDNER = Path(__file__).resolve().parent.parent / "schriften"
 
@@ -56,11 +64,16 @@ def _stil_attr(fall: Fall | None) -> str:
 # Plan als SVG
 # ---------------------------------------------------------------------------
 
-def plan_svg(fall: Fall, loesung: dict | None = None) -> str:
+def _svg_kopf(klasse: str, breite: float, feld_mm: float) -> str:
+    mm = breite / ZELLE * feld_mm
+    return (f'<svg class="{klasse}" viewBox="0 0 {breite} {breite}" '
+            f'style="width:{mm:.2f}mm;height:{mm:.2f}mm" xmlns="http://www.w3.org/2000/svg">')
+
+
+def plan_svg(fall: Fall, loesung: dict | None = None, feld_mm: float = FELD_MM) -> str:
     n = fall.n
     breite = RAND + n * ZELLE + 12
-    teile = [f'<svg class="plan" viewBox="0 0 {breite} {breite}" '
-             f'xmlns="http://www.w3.org/2000/svg">']
+    teile = [_svg_kopf("plan", breite, feld_mm)]
 
     for r in range(n):
         for c in range(n):
@@ -114,6 +127,43 @@ def plan_svg(fall: Fall, loesung: dict | None = None) -> str:
             teile.append(f'<circle cx="{cx}" cy="{cy}" r="34" class="{klasse}"/>')
             teile.append(f'<text x="{cx}" y="{cy + 11}" class="marke">{_e(person.kurz)}</text>')
 
+    teile.append("</svg>")
+    return "".join(teile)
+
+
+def probier_svg(fall: Fall, feld_mm: float = PROBIER_MM) -> str:
+    """Leeres, weißes Raster mit Bereichsgrenzen und Koordinaten zum Ausprobieren,
+    ohne Farben und ohne Gegenstände."""
+    n = fall.n
+    breite = RAND + n * ZELLE + 12
+    teile = [_svg_kopf("plan probier", breite, feld_mm),
+             f'<rect x="{RAND}" y="{RAND}" width="{n * ZELLE}" height="{n * ZELLE}" fill="#fff"/>']
+    for r in range(n):
+        for c in range(n):
+            if fall.bereiche[fall.plan[r][c]].gesperrt:
+                x, y = RAND + c * ZELLE, RAND + r * ZELLE
+                teile.append(f'<path d="{_schraffur(x, y)}" stroke="#231d17" stroke-opacity="0.18" '
+                             f'stroke-width="4" fill="none"/>')
+    for i in range(1, n):
+        p = RAND + i * ZELLE
+        teile.append(f'<line x1="{p}" y1="{RAND}" x2="{p}" y2="{RAND + n * ZELLE}" class="raster"/>')
+        teile.append(f'<line x1="{RAND}" y1="{p}" x2="{RAND + n * ZELLE}" y2="{p}" class="raster"/>')
+    for r in range(n):
+        for c in range(n):
+            x, y = RAND + c * ZELLE, RAND + r * ZELLE
+            if c + 1 < n and fall.plan[r][c] != fall.plan[r][c + 1]:
+                teile.append(f'<line x1="{x + ZELLE}" y1="{y}" x2="{x + ZELLE}" '
+                             f'y2="{y + ZELLE}" class="grenze"/>')
+            if r + 1 < n and fall.plan[r][c] != fall.plan[r + 1][c]:
+                teile.append(f'<line x1="{x}" y1="{y + ZELLE}" x2="{x + ZELLE}" '
+                             f'y2="{y + ZELLE}" class="grenze"/>')
+    teile.append(f'<rect x="{RAND}" y="{RAND}" width="{n * ZELLE}" height="{n * ZELLE}" '
+                 f'class="aussen"/>')
+    for i in range(n):
+        teile.append(f'<text x="{RAND + i * ZELLE + ZELLE / 2}" y="{RAND - 14}" '
+                     f'class="koord">{"ABCDEFGHIJKL"[i]}</text>')
+        teile.append(f'<text x="{RAND - 26}" y="{RAND + i * ZELLE + ZELLE / 2 + 15}" '
+                     f'class="koord">{i + 1}</text>')
     teile.append("</svg>")
     return "".join(teile)
 
@@ -187,7 +237,7 @@ def _seite_regeln(fall: Fall | None) -> str:
     <li><b>Wo man stehen kann.</b> Personen stehen auf freien Feldern oder auf
         Gegenständen mit <span class="ok">✓</span> (z.&nbsp;B. Sitz, Sessel, Bank). Felder mit
         Gegenständen mit <span class="nein">✕</span> (z.&nbsp;B. Tisch, Spind, Tor) sind blockiert.
-        Die Legende auf jeder Fallseite zeigt, was was ist.</li>
+        Die Legende auf der linken Seite zeigt, was was ist.</li>
     <li><b>Bereiche.</b> Dicke Linien teilen den Plan in Bereiche. Ein Bereich zählt
         als ein Raum, egal wie groß er ist. Schraffierte Bereiche sind <i>gesperrt</i>
         und gehören nicht zum Fall: Dort war niemand.</li>
@@ -199,6 +249,11 @@ def _seite_regeln(fall: Fall | None) -> str:
         Kein Hinweis kommt doppelt vor. Alle Hinweise sind wahr.
         Jeder Fall hat genau eine Lösung, und sie lässt sich ohne Raten finden.</li>
   </ol>
+
+  <p class="aufbau">Jeder Fall steht auf einer Doppelseite. Links findest du die Geschichte,
+    alle Beteiligten mit ihrem Hinweis und die Legende. Rechts liegt die Karte, darunter
+    ein leeres Probierfeld für Bleistift-Notizen. Das Kürzel in Klammern hinter jedem
+    Namen kannst du in die Felder schreiben.</p>
 
   <h2>Kleines Wörterbuch</h2>
   <dl class="woerter">
@@ -219,9 +274,8 @@ def _seite_regeln(fall: Fall | None) -> str:
 
   <h2>Tipps</h2>
   <ul class="tipps">
-    <li>Schreib die Kürzel der Personen mit Bleistift in die Felder und streiche
-        Felder durch, die nicht in Frage kommen.</li>
-    <li>Ist eine Person gesetzt, sind ihre ganze Zeile und Spalte für alle anderen tabu.</li>
+    <li>Schreib die Kürzel mit Bleistift ins Probierfeld und streiche Felder durch,
+        die nicht in Frage kommen.</li>
     <li>Schau dir die Bereiche an: Zwei Personen, die beide in einen Bereich über
         nur zwei Zeilen müssen, belegen genau diese beiden Zeilen.</li>
     <li>Hat das „Opfer“ keinen eigenen Hinweis, steht es am Ende auf dem einzigen
@@ -232,26 +286,11 @@ def _seite_regeln(fall: Fall | None) -> str:
 </section>"""
 
 
-def _dichte_legende(anzahl_legende: int) -> bool:
-    """Lange Legenden (> 20 Einträge) fünf- statt vierspaltig setzen. Die
-    Planbreite passt werkzeuge/pdf.cjs danach im Browser genau an die Seite an."""
-    return anzahl_legende > 20
-
-
-def _seite_fall(r: Raetsel) -> str:
-    f = r.fall
-    verdaechtige = [p for p in f.personen if not p.opfer]
-    opfer = f.personen[f.opfer_index]
-
-    personen_html = "".join(f"<li>{_chip(p)}{_e(p.name)}</li>" for p in verdaechtige)
-    personen_html += (f'<li class="opfer">{_chip(opfer)}{_e(opfer.name)} '
-                      f'<small>(„Opfer“)</small></li>')
-
+def _legende(f: Fall) -> str:
     bereiche_html = "".join(
         f'<li class="bereich"><span class="farbfeld" style="background:{b.farbe}"></span>'
         f'<span>{_e(b.name)}{" <i>(gesperrt)</i>" if b.gesperrt else ""}</span></li>'
         for b in f.bereiche.values())
-
     arten = []
     for z in f.zellen():
         o = f.objekt(z)
@@ -259,18 +298,51 @@ def _seite_fall(r: Raetsel) -> str:
             arten.append(o.kuerzel)
     kat = f.katalog
     arten.sort(key=lambda k: (not kat[k].besetzbar, kat[k].name))
-    legende_html = "".join(
+    gegenstaende_html = "".join(
         f'<li>{icon_svg(kat[k])}<span>{_e(kat[k].name)}</span>'
         f'<span class="{"ok" if kat[k].besetzbar else "nein"}">'
         f'{"✓" if kat[k].besetzbar else "✕"}</span></li>' for k in arten)
+    return f'<ul class="legende">{bereiche_html}{gegenstaende_html}</ul>'
 
-    planbreite, dicht = 102, _dichte_legende(len(f.bereiche) + len(arten))
-    hinweise_html = "".join(
-        f"<li>{_chip(f.personen[h.subjekt])}<span>{_e(r.text(h))}</span></li>"
-        for h in sorted(r.hinweise, key=lambda h: h.subjekt))
 
+def _spalten(anzahl: int) -> int:
+    """Personenkarten: möglichst wenige Reihen, aber nicht zu schmal."""
+    if anzahl <= 4:
+        return anzahl
+    if anzahl <= 6:
+        return 3
+    if anzahl <= 8:
+        return 4
+    return 5
+
+
+def _karten(r: Raetsel) -> str:
+    f = r.fall
+    stil = stil_von(f)
+    hintergrund = mische(stil["akzent"], "#ffffff", 0.86)
+    hinweis_von: dict[int, list[str]] = {}
+    for h in r.hinweise:
+        hinweis_von.setdefault(h.subjekt, []).append(r.text(h))
+    reihenfolge = [p for p in range(len(f.personen)) if p != f.opfer_index] + [f.opfer_index]
+    karten = []
+    for i in reihenfolge:
+        p = f.personen[i]
+        bild = portraet_svg(p.aussehen, p.name, f"{f.nummer}-{i}", hintergrund,
+                            stil["akzent"] if p.opfer else stil["tinte"], opfer=p.opfer)
+        texte = "".join(f'<p class="hinweis">{_e(t)}</p>' for t in hinweis_von.get(i, []))
+        zusatz = ' <span class="rolle">(„Opfer“)</span>' if p.opfer else ""
+        karten.append(
+            f'<div class="karte{" opfer" if p.opfer else ""}">{bild}'
+            f'<div class="name">{_e(p.name)} <span class="kz">({_e(p.kurz)})</span>{zusatz}</div>'
+            f'{texte}</div>')
+    return (f'<div class="karten" style="grid-template-columns:repeat({_spalten(len(karten))},1fr)">'
+            f'{"".join(karten)}</div>')
+
+
+def _seite_links(r: Raetsel) -> str:
+    f = r.fall
     return f"""
-<section class="seite fall" {_stil_attr(f)}>
+<section class="seite fall links" {_stil_attr(f)}>
   <div class="kopf">
     <div class="akte">Fall {f.nummer:02d} · {_e(f.schwierigkeit)}</div>
     <h1>{_e(f.titel)}</h1>
@@ -278,16 +350,20 @@ def _seite_fall(r: Raetsel) -> str:
   </div>
   <p class="intro">{_e(f.intro)}</p>
   <p class="frage">{_e(f.frage)}</p>
-  <div class="haupt">
-    <figure style="width:{planbreite:.0f}mm">{plan_svg(f)}</figure>
-    <aside>
-      <h3>Personen</h3><ul class="personen">{personen_html}</ul>
-    </aside>
-  </div>
-  <ul class="legende{" dicht" if dicht else ""}">{bereiche_html}{legende_html}</ul>
-  <h2>Hinweise</h2>
-  <ul class="hinweise">{hinweise_html}</ul>
+  <h2>Die Beteiligten</h2>
+  {_karten(r)}
+  <h2>Bereiche und Gegenstände</h2>
+  {_legende(f)}
   <div class="urteil"><span>Wer war's?</span><span class="linie"></span></div>
+</section>"""
+
+
+def _seite_rechts(r: Raetsel) -> str:
+    f = r.fall
+    return f"""
+<section class="seite fall rechts" {_stil_attr(f)}>
+  <figure class="karte-gross">{plan_svg(f)}</figure>
+  <figure class="probier">{probier_svg(f)}</figure>
 </section>"""
 
 
@@ -303,16 +379,24 @@ def _block_loesung(r: Raetsel) -> str:
     <div class="aufloesung"><b>{_e(t.name)}</b> {_e(f.tat)}, als einzige Person mit
       {_e(o.dat)} {_e(bereich.praep)}.</div>
     <div class="loesung-inhalt">
-      <figure class="klein">{plan_svg(f, r.loesung)}</figure>
+      <figure class="klein">{plan_svg(f, r.loesung, LOESUNG_MM)}</figure>
       <div><h3>Lösungsweg</h3><ol class="schritte">{schritte}</ol></div>
     </div>
   </div>"""
 
 
+def _plan_mm(n: int, feld_mm: float) -> float:
+    return (RAND + n * ZELLE + 12) / ZELLE * feld_mm
+
+
 def _hoehe_mm(r: Raetsel) -> float:
     """Grobe Höhe eines Lösungsblocks: Kopf + max(Plan, Text)."""
-    zeilen = sum(1 + len(s) // 62 for s in r.schritte)
-    return 24 + max(76, 8 + zeilen * 4.9)
+    plan = _plan_mm(r.fall.n, LOESUNG_MM)
+    zeichen = max(30, int((176 - plan - 6) * 0.56))        # Zeichen je Textzeile
+    zeilen = sum(1 + len(s) // zeichen for s in r.schritte)
+    text = 8 + zeilen * 4.75 + len(r.schritte) * 1.0
+    kopf = 12 + 6 * (1 + len(r.fall.tat + r.fall.titel) // 60)
+    return kopf + max(plan + 4, text)
 
 
 def _seiten_loesungen(raetsel: list[Raetsel]) -> list[str]:
@@ -354,7 +438,10 @@ def buch_html(raetsel: list[Raetsel], mit_regeln: bool = True) -> str:
     seiten = []
     if mit_regeln:
         seiten.append(_seite_regeln(raetsel[0].fall if raetsel else None))
-    seiten += [_seite_fall(r) for r in raetsel]
+    for r in raetsel:
+        if len(seiten) % 2 == 0:       # linke Seite muss eine gerade Seitenzahl haben
+            seiten.append('<section class="seite leer"></section>')
+        seiten += [_seite_links(r), _seite_rechts(r)]
     seiten += _seiten_loesungen(raetsel)
     return f"""<!doctype html>
 <html lang="de"><head><meta charset="utf-8"><title>Rätselbuch</title>
@@ -389,15 +476,9 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .frage { font-family: var(--titel), monospace; color: var(--akzent); font-size: 13.5pt;
          margin: 0 0 4mm; }
 
-.haupt { display: flex; gap: 6mm; align-items: flex-start; }
-.haupt figure { margin: 0; width: 102mm; flex: none; }
-.legende.dicht { grid-template-columns: repeat(5, 1fr); font-size: 10.3pt; gap: .4mm 2.5mm; }
-.legende.dicht .icon { width: 6.3mm; height: 6.3mm; }
-.legende.dicht li { grid-template-columns: 6.3mm 1fr auto; gap: 1.2mm; }
-.legende.dicht li.bereich { grid-template-columns: 6.3mm 1fr; }
-.haupt aside { flex: 1; min-width: 0; }
-.haupt aside ul { list-style: none; padding: 0; margin: 0 0 4mm; }
-.plan { width: 100%; height: auto; display: block; }
+.plan { display: block; }
+.plan.probier .raster { stroke-opacity: .38; }
+.plan.probier .koord { font-size: 42px; }
 .plan .raster { stroke: var(--tinte); stroke-opacity: .22; stroke-width: 1.6; }
 .plan .grenze { stroke: var(--tinte); stroke-width: 7; stroke-linecap: round; }
 .plan .aussen { fill: none; stroke: var(--tinte); stroke-width: 9; }
@@ -414,13 +495,6 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .obj .w { stroke: #f4efe6; stroke-width: 4; fill: none; }
 .obj .n { stroke-width: 2.4; stroke-opacity: .8; }
 
-.personen li { display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1.3mm; }
-.personen li.opfer { color: var(--akzent); }
-.personen small { font-style: italic; }
-.chip { display: inline-flex; align-items: center; justify-content: center; width: 7.2mm;
-        height: 7.2mm; border-radius: 50%; background: var(--tinte); color: #fff; flex: none;
-        font-family: var(--titel), monospace; font-size: 9.5pt; }
-.chip.rot { background: var(--akzent); }
 .bereiche li { display: flex; align-items: center; gap: 2.2mm; margin-bottom: 1mm; }
 .farbfeld { width: 6mm; height: 4.2mm; border: 1.3px solid var(--tinte); display: inline-block; }
 .legende { list-style: none; padding: 0; margin: 3mm 0 0; display: grid;
@@ -434,21 +508,42 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .ok { color: #2f6b2f; font-weight: 600; }
 .nein { color: #b3261e; font-weight: 600; }   /* feste Signalfarbe, unabhängig vom Fall-Stil */
 
-/* dichter Satz für volle Seiten (setzt werkzeuge/pdf.cjs bei Bedarf) */
-.fall.eng .intro { font-size: 11.3pt; line-height: 1.3; }
-.fall.eng .legende { grid-template-columns: repeat(5, 1fr); font-size: 10.3pt; gap: .4mm 2.5mm; }
-.fall.eng .legende .icon { width: 6.3mm; height: 6.3mm; }
-.fall.eng .legende li { grid-template-columns: 6.3mm 1fr auto; gap: 1.2mm; }
-.fall.eng .legende li.bereich { grid-template-columns: 6.3mm 1fr; }
-.fall.eng .hinweise li { margin-bottom: .7mm; }
-.fall.eng .urteil { margin-top: 3mm; }
-.fall.eng .personen { columns: 2; column-gap: 3mm; }
-.fall.eng .personen li { break-inside: avoid; margin-bottom: 1mm; }
-.fall.enger .intro { font-size: 10.6pt; }
-.fall.enger .hinweise { font-size: 11.5pt; }
-.fall.enger .hinweise li { margin-bottom: .3mm; }
-.hinweise { list-style: none; margin: 0; padding: 0; }
-.hinweise li { display: flex; align-items: center; gap: 3mm; margin-bottom: 1.3mm; }
+/* Linke Seite: Personenkarten mit Portrait, Name (Kürzel) und Hinweis */
+.links h2 { margin: 4.5mm 0 2.2mm; }
+.karten { display: grid; gap: 3mm 3.5mm; }
+.karte { border: .3mm solid rgba(35, 29, 23, .22); border-radius: 2.5mm; background: #fff;
+         padding: 2.4mm 2mm 2.6mm; text-align: center; }
+.karte.opfer { border-color: var(--akzent); }
+.karte .portraet { width: 19mm; height: 19mm; display: block; margin: 0 auto 1.4mm; }
+.karte .name { font-weight: 600; font-size: 11.5pt; line-height: 1.15; }
+.karte .kz { font-weight: 400; }
+.karte.opfer .name { color: var(--akzent); }
+.karte .rolle { font-weight: 400; font-style: italic; font-size: 10pt; }
+.karte .hinweis { margin: 1.3mm 0 0; font-size: 10.5pt; line-height: 1.24; }
+.portraet .l { stroke: var(--tinte); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.portraet .brille rect, .portraet .brille path { stroke: #1d1d1d; stroke-width: 1.8; }
+
+/* Rechte Seite: nur Karte und Probierraster */
+.rechts { display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 14mm; }
+.rechts figure { margin: 0; }
+
+/* dichter Satz für volle linke Seiten (setzt werkzeuge/pdf.cjs bei Bedarf) */
+.links.eng .intro { font-size: 11.3pt; line-height: 1.28; }
+.links.eng h2 { margin: 3.2mm 0 1.6mm; }
+.links.eng .karten { gap: 2.4mm 3mm; }
+.links.eng .karte .portraet { width: 16.5mm; height: 16.5mm; }
+.links.eng .karte .hinweis { font-size: 10pt; }
+.links.eng .legende { grid-template-columns: repeat(5, 1fr); font-size: 10.3pt; gap: .4mm 2.5mm; }
+.links.eng .legende .icon { width: 6.3mm; height: 6.3mm; }
+.links.eng .legende li { grid-template-columns: 6.3mm 1fr auto; gap: 1.2mm; }
+.links.eng .legende li.bereich { grid-template-columns: 6.3mm 1fr; }
+.links.eng .urteil { margin-top: 3mm; }
+.links.enger .intro { font-size: 10.6pt; }
+.links.enger h1 { font-size: 24pt; }
+.links.enger .karte { padding: 1.8mm 1.6mm 2mm; }
+.links.enger .karte .portraet { width: 15mm; height: 15mm; margin-bottom: 1mm; }
+.links.enger .karte .hinweis { font-size: 9.6pt; }
 .urteil { margin-top: 5mm; display: flex;
           gap: 3mm; align-items: baseline; font-family: var(--titel), monospace;
           font-size: 13pt; }
@@ -457,7 +552,11 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .regelliste li, .tipps li { margin-bottom: 1.2mm; }
 .tipps { font-size: 11.5pt; }
 .regelliste { padding-left: 6mm; }
-.woerter { display: grid; grid-template-columns: 48mm 1fr; gap: .8mm 4mm; margin: 0; font-size: 11pt; }
+.aufbau { margin: 2mm 0 0; font-size: 11.5pt; }
+.regeln { font-size: 12pt; line-height: 1.28; }
+.regeln h2 { margin: 4mm 0 1.6mm; }
+.regeln .intro { font-size: 12pt; }
+.woerter { display: grid; grid-template-columns: 42mm 1fr; gap: .8mm 4mm; margin: 0; font-size: 11pt; }
 .woerter dt { font-weight: 600; }
 .woerter dd { margin: 0; }
 
@@ -466,7 +565,7 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .aufloesung { font-size: 13pt; margin: 0 0 3mm; }
 .aufloesung b { color: var(--akzent); }
 .loesung-inhalt { display: flex; gap: 6mm; align-items: flex-start; }
-.loesung-inhalt figure.klein { margin: 0; width: 72mm; flex: none; }
+.loesung-inhalt figure.klein { margin: 0; flex: none; }
 .schritte { margin: 0; padding-left: 5.5mm; font-size: 10.5pt; line-height: 1.28; }
 .schritte li { margin-bottom: 1mm; }
 .schritte li::marker { font-family: var(--titel), monospace; color: var(--akzent); }

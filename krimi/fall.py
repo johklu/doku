@@ -35,6 +35,7 @@ class Person:
     dativ: str = ""
     akkusativ: str = ""
     mehrzahl: bool = False
+    aussehen: dict = field(default_factory=dict)   # für das Portrait (siehe portraets.py)
 
     @property
     def nom(self) -> str:
@@ -122,6 +123,28 @@ class Fall:
     @staticmethod
     def koordinate(z: Zelle) -> str:
         return f"{'ABCDEFGHIJKL'[z[1]]}{z[0] + 1}"
+
+
+def _kuerzel(namen: list[str], fest: dict[str, str]) -> dict[str, str]:
+    """Kürzel für die Plan-Markierungen: ein Buchstabe (Anfangsbuchstabe). Nur wenn
+    zwei Personen mit demselben Buchstaben beginnen, bekommen beide zwei Buchstaben
+    ("Th"/"Ti"). In der Fall-Datei kann mit kurz = "..." ein Kürzel festgelegt werden."""
+    def erster(n):
+        return next(ch for ch in n if ch.isalpha()).upper()
+    anzahl: dict[str, int] = {}
+    for n in namen:
+        anzahl[erster(n)] = anzahl.get(erster(n), 0) + 1
+    vergeben = set(fest.values())
+    ergebnis = {}
+    for n in namen:
+        if n in fest:
+            ergebnis[n] = fest[n]
+        elif anzahl[erster(n)] == 1 and erster(n) not in vergeben:
+            ergebnis[n] = erster(n)
+        else:
+            ergebnis[n] = _kurzname(n, vergeben)
+        vergeben.add(ergebnis[n])
+    return ergebnis
 
 
 def _kurzname(name: str, vergeben: set[str]) -> str:
@@ -218,17 +241,31 @@ def lade_fall(pfad: str | Path) -> Fall:
             if tok != ".." and tok[-1] in "<^" and len(tok) == 3 and stueck_von[r][c] is None:
                 raise ValueError(f"Halbes Stück '{tok}' in {Fall.koordinate((r, c))} ohne Anfang.")
 
-    vergeben: set[str] = set()
+    from .portraets import lade_bibliothek
+    bibliothek = lade_bibliothek()
+    o = daten["opfer"]
+    alle = list(daten["personen"]) + [o]
+    kuerzel = _kuerzel([p["name"] for p in alle], {p["name"]: p["kurz"] for p in alle if "kurz" in p})
+
+    def aussehen(p: dict, opfer: bool) -> dict:
+        a = dict(bibliothek.get(p["name"], {}))
+        a.update(p.get("aussehen", {}))
+        if daten.get("portraets") == "ski" and not opfer:   # Helme und Skibrillen
+            a = {"haut": a.get("haut", "hell"), "helm": a.get("helm", "")}
+        return a
+
     personen = []
     for p in daten["personen"]:
-        kurz = p.get("kurz") or _kurzname(p["name"], vergeben)
-        vergeben.add(kurz)
-        personen.append(Person(p["name"], kurz, p["bereich"]))
-    o = daten["opfer"]
-    kurz = o.get("kurz") or _kurzname(o["name"], vergeben)
-    personen.append(Person(o["name"], kurz, o["bereich"], opfer=True,
+        personen.append(Person(p["name"], kuerzel[p["name"]], p["bereich"],
+                               aussehen=aussehen(p, False)))
+    personen.append(Person(o["name"], kuerzel[o["name"]], o["bereich"], opfer=True,
                            nominativ=o.get("nominativ", ""), dativ=o.get("dativ", ""),
-                           akkusativ=o.get("akkusativ", ""), mehrzahl=o.get("mehrzahl", False)))
+                           akkusativ=o.get("akkusativ", ""), mehrzahl=o.get("mehrzahl", False),
+                           aussehen=aussehen(o, True)))
+    if daten.get("portraets") == "ski":
+        from .portraets import HELMFARBEN
+        for i, p in enumerate(q for q in personen if not q.opfer):
+            p.aussehen["helm"] = p.aussehen.get("helm") or HELMFARBEN[i % len(HELMFARBEN)]
     for p in personen:
         if bereiche[p.bereich].gesperrt:
             raise ValueError(f"{p.name} steht im gesperrten Bereich "

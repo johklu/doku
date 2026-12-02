@@ -2,8 +2,35 @@
 
 Generator für eigene Logik-Rätsel auf einem Raster: Personen auf einen
 Grundriss setzen (eine pro Zeile und Spalte), Hinweise auswerten und den
-Übeltäter finden – wer hat dem „Opfer“ diesmal was angetan? Das Ergebnis ist ein druckfertiges PDF (A4) mit Spielregeln,
-Rätselseiten und Lösungen. Nur für den privaten Gebrauch.
+Übeltäter finden. Wer hat dem „Opfer“ diesmal was angetan? Das Ergebnis ist ein
+druckfertiges PDF (A4) mit Spielregeln, einer Doppelseite pro Fall und Lösungen.
+Nur für den privaten Gebrauch.
+
+## Seitenaufbau
+
+* Seite 1: Spielregeln. Danach jeder Fall auf einer **Doppelseite**, die linke
+  Seite hat immer eine gerade Seitenzahl (sonst wird eine Leerseite eingefügt).
+* **Links:** Einleitung, Frage, alle Beteiligten als Karte mit Portrait,
+  „Name (Kürzel)“ und ihrem Hinweis direkt darunter, dann Bereiche und
+  Gegenstände, unten „Wer war's?“.
+* **Rechts:** nur die Karte und darunter ein kleineres, weißes Probierraster
+  (Bereichsgrenzen, keine Gegenstände).
+* Feste Feldgrößen in jedem Fall (`krimi/druck.py`): Karte 15 mm, Probierraster
+  9 mm, Lösungskarte 7,5 mm. Ein 6x6-Plan ist dadurch kleiner als ein 9x9-Plan.
+* Kürzel: ein Buchstabe. Nur wenn zwei Personen mit demselben Buchstaben
+  beginnen, bekommen beide zwei („Th“, „Ti“).
+
+## Portraits
+
+Gezeichnet in `krimi/portraets.py`, bewusst ohne Gesicht: Hautfarbe, Frisur,
+Haarfarbe, wenn nötig Bart oder ein Accessoire. Das Aussehen steht in
+`faelle/aussehen.toml` und gilt für alle Fälle (Leah sieht überall gleich aus).
+Eine Fall-Datei kann es pro Person überschreiben:
+`aussehen = { haut = "hell", haare = "braun", frisur = "lang" }`.
+Mit `portraets = "ski"` in der Fall-Datei tragen alle Verdächtigen bunte Helme
+und Skibrillen. Ist das „Opfer“ ein Gegenstand, zeigt die Karte ein Bild davon
+(`bild = "oliven" | "objektiv" | "dose"`); für neue Gegenstände kommt eine neue
+Zeichnung in `portraets.py` dazu.
 
 ## Benutzung
 
@@ -12,7 +39,7 @@ python3 baue.py faelle/01_stadion.toml --vorschau
 ```
 
 Ergebnis: `ausgabe/01_stadion.pdf` (dazu ein `.json` mit Lösung und Hinweisen,
-mit `--vorschau` zusätzlich PNG-Bilder jeder Seite).
+mit `--vorschau` zusätzlich PNG-Bilder jeder Seite und jeder Doppelseite).
 
 Mehrere Fälle zu einem Buch:
 
@@ -102,5 +129,8 @@ bleiben (reine Layout-Änderungen erzwingen keine Neuberechnung).
 | `krimi/logik.py` | logischer Löser mit Lösungsweg-Protokoll |
 | `krimi/generator.py` | Rätsel erzeugen und bewerten |
 | `krimi/druck.py` | Seiten-Layout (HTML/SVG) |
+| `krimi/portraets.py` | Portraits und Bilder für die Personenkarten |
+| `faelle/aussehen.toml` | Aussehen aller Personen |
+| `entwuerfe/` | von Hand entworfene Rätsel (Hinweise + Lösungsweg) |
 | `werkzeuge/pdf.cjs` | HTML → PDF über Chromium |
 | `schriften/` | Special Elite (Apache 2.0), Crimson Pro (OFL) |

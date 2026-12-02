@@ -7,6 +7,7 @@ ort = "Obersaxen"
 schwierigkeit = "mittel"
 seed = 1
 opfer_hinweis = true       # großer, offener Plan: auch die Ovomaltine bekommt einen Hinweis
+portraets = "ski"          # alle Verdächtigen mit bunten Helmen und Skibrillen
 
 frage = "Wer hat die Ovomaltine geklaut?"
 tat = "hat die Ovomaltine geklaut"

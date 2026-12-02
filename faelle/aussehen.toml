@@ -1,0 +1,120 @@
+# Aussehen der Personen für die Portraits (gilt für alle Fälle).
+# Eine Fall-Datei kann das pro Person mit  aussehen = { ... }  überschreiben.
+#
+#   haut     = hell | mittel | dunkel
+#   haare    = blond | dunkelblond | rotblond | rot | braun | dunkel | schwarz | grau | weiss
+#   frisur   = kurz | zopf | bob | lang | mittellang | mittelscheitel | locken | glatze | keine
+#   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
+#   extras   = ["brille", "cap:rot"]
+#
+# Gegenstände als "Opfer":  bild = oliven | objektiv | dose  (bei dose: farbe = orange ...)
+
+# --- Fall 1: Stadion ---
+[Leah]
+haut = "hell"
+haare = "blond"
+frisur = "zopf"
+
+[Carli]
+haut = "hell"
+haare = "blond"
+frisur = "bob"
+
+[Stephan]
+haut = "hell"
+frisur = "keine"
+extras = ["cap:rot", "brille"]
+
+[Thomas]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+bart = "voll"
+
+["René"]
+haut = "hell"
+frisur = "glatze"
+bart = "voll"
+bartfarbe = "braun"
+
+[Ragnar]
+haut = "dunkel"
+haare = "blond"
+frisur = "locken"
+bart = "kinn_schnauz"
+
+[Timo]
+haut = "hell"
+haare = "blond"
+frisur = "kurz"
+
+[Okon-Engstler]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+
+# --- Fall 2: Olivienna ---
+[Maxi]
+haut = "hell"
+haare = "schwarz"
+frisur = "mittelscheitel"
+bart = "voll"
+
+[Moro]
+haut = "hell"
+haare = "schwarz"
+frisur = "kurz"
+
+[Lari]
+haut = "hell"
+haare = "braun"
+frisur = "zopf"
+
+[Johann]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+
+[Oliven]
+bild = "oliven"
+
+# --- Fall 3: AKH ---
+[Johannes]
+haut = "hell"
+haare = "dunkel"
+frisur = "kurz"
+bart = "voll"
+
+[Dani]
+haut = "hell"
+haare = "dunkelblond"
+frisur = "lang"
+
+[Kathi]
+haut = "hell"
+haare = "braun"
+frisur = "lang"
+
+[Alex]
+haut = "hell"
+haare = "blond"
+frisur = "mittellang"
+extras = ["brille"]
+
+[Marius]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+
+[Sibylle]
+haut = "hell"
+haare = "dunkel"
+frisur = "lang"
+
+[Objektiv]
+bild = "objektiv"
+
+# --- Fall 4: Piste (Helme und Skibrillen kommen über  portraets = "ski") ---
+[Ovomaltine]
+bild = "dose"
+farbe = "orange"
