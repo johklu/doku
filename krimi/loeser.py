@@ -37,7 +37,8 @@ def _vorbereiten(fall: Fall, hinweise: list[Hinweis]):
     dom = []
     for p in range(P):
         dom.append([z for z in fall.zellen()
-                    if fall.besetzbar(z) and all(h.erlaubt(fall, p, z) for h in unaer)])
+                    if fall.besetzbar(z) and fall.erlaubt_fuer(p, z)
+                    and all(h.erlaubt(fall, p, z) for h in unaer)])
     return P, dom, binaer, allein
 
 

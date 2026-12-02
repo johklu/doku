@@ -127,5 +127,32 @@ bild = "ovomaltine"
 bild = "obstler"
 
 # --- Fall 6: Supercycle ---
+[Michi]
+haut = "hell"
+haare = "schwarz"
+frisur = "kurz"
+bart = "voll"
+
+[Stefan]
+haut = "hell"
+haare = "blond"
+frisur = "kurz"
+bart = "voll"
+
+[Anna]
+haut = "hell"
+haare = "braun"
+frisur = "mittellang"
+
+[Leon]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+
+[Jessica]
+haut = "hell"
+haare = "schwarz"
+frisur = "lang"
+
 ["Öl"]
 bild = "oel"

@@ -101,6 +101,9 @@ Oder eine Datei in `faelle/` kopieren und von Hand anpassen:
   (`Kr = { name = "Krippe", genus = "f", besetzbar = true, verb = "lag in" }`).
   Ein Kürzel aus dem Katalog behält dort sein Icon und wird nur umbenannt:
   `"Kö" = { name = "Schirmbartheke", genus = "f" }`
+* `nur_fuer = { Tr = "Leon" }` – auf diesen Gegenstand (hier die Trainerräder) darf
+  nur die genannte Person. Die Legende zeigt dann „nur Leon“ statt Haken oder Kreuz,
+  und der Löser beachtet die Regel.
 
 Jede verdächtige Person bekommt **genau einen Hinweis**. Der Generator wählt
 eine Aufstellung, sammelt je Person alle wahren Aussagen und tauscht so lange

@@ -209,6 +209,12 @@ _FAHRRAD = """
 <path style="stroke:#c0392b" d="M24 66l18-30h30l6 30M42 36l14 30h22M56 66L36 26M30 26h14M72 36l-4-12h10"/>
 <circle class="k" cx="56" cy="66" r="4"/>"""
 
+_TRAINERRAD = """
+<circle cx="24" cy="66" r="18"/><circle cx="78" cy="66" r="18"/>
+<path style="stroke:#d49a12" d="M24 66l18-30h30l6 30M42 36l14 30h22M56 66L36 26M30 26h14M72 36l-4-12h10"/>
+<circle class="k" cx="56" cy="66" r="4"/>
+<path d="M37 26V8" style="stroke-width:3"/><path style="fill:#d2561d" d="M37 8l15 5-15 5z"/>"""
+
 _TOILETTE = """
 <rect class="f" x="60" y="8" width="26" height="34" rx="4"/>
 <path class="f" d="M14 42h72v8c0 18-14 28-34 28h-6C24 78 14 66 14 50z"/>
@@ -334,6 +340,9 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     # besetzbar (hier unten, damit die Reihenfolge oben stabil bleibt)
     _o("Fa", "Fahrrad", True, "einem Fahrrad", "dem Fahrrad",
        "saß auf einem Fahrrad", "saß auf dem Fahrrad", "Niemand saß auf einem Fahrrad.", _FAHRRAD),
+    _o("Tr", "Trainerrad", True, "einem Trainerrad", "dem Trainerrad",
+       "saß auf einem Trainerrad", "saß auf dem Trainerrad", "Niemand saß auf einem Trainerrad.",
+       _TRAINERRAD),
     _o("Wc", "Toilette", True, "einer Toilette", "der Toilette",
        "saß auf einer Toilette", "saß auf der Toilette", "Niemand saß auf einer Toilette.", _TOILETTE),
     # Skipiste

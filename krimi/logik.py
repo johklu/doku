@@ -54,7 +54,8 @@ class Logik:
             self.hinweis_von.setdefault(h.subjekt, h)
         self.D: list[set[Zelle]] = [
             {z for z in fall.zellen()
-             if fall.besetzbar(z) and all(h.erlaubt(fall, p, z) for h in unaer)}
+             if fall.besetzbar(z) and fall.erlaubt_fuer(p, z)
+             and all(h.erlaubt(fall, p, z) for h in unaer)}
             for p in range(self.P)]
         self.grund: list[tuple | None] = [None] * self.P
         self.gemeldet: set[int] = set()

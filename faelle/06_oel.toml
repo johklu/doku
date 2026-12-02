@@ -4,19 +4,19 @@
 nummer = 6
 titel = "Zu viel Öl im Getriebe"
 ort = "Supercycle"
-schwierigkeit = "mittel"
+schwierigkeit = "leicht"
 seed = 1
 kleidung = "bunt"          # bunte Sportshirts
+nur_fuer = { Tr = "Leon" }  # auf die Trainerräder darf nur Leon
 
 frage = "Wer hat das Öl verschüttet?"
 tat = "hat das Öl verschüttet"
 
 intro = """
-Feierabend im Supercycle. Der Spinning-Kurs war gnadenlos, die Beine brennen, und
-alle hängen noch ein bisschen herum. Plötzlich rutscht jemand in Studio 2 fast aus:
-Auf dem Boden glänzt eine riesige Ölpfütze, daneben liegt die leere Flasche
-Kettenöl. Wer war da so großzügig? Sechs Leute waren noch im Studio, und natürlich
-will es keiner gewesen sein.
+Feierabend im The Ring. Nach dem Fred Again Special von Leon brennen die Beine und
+der Magen knurrt. Doch plötzlich rutscht jemand aus. Auf dem Boden vor dem Eingang
+glänzt eine riesige Ölpfütze. Wer hat hier wohl das Öl verschüttet, statt es dem
+eigenen Rad zu gönnen?
 """
 
 plan = """
@@ -31,10 +31,10 @@ AAAAEEE
 
 objekte = """
 Sp Du Sp Du .. Fa Fa
-.. Ba Ba .. Fa .. Fa
+.. Ba Ba .. Tr .. Fa
 .. Wa Wc .. .. Fa Fa
 .. .. .. .. Se Rg Rg
-.. Fa .. .. .. .. ..
+.. Tr .. .. .. .. ..
 Fa .. .. Fa .. .. Th
 Fa Fa Fa Fa Km .. Kü
 """
@@ -64,7 +64,7 @@ name = "Anna"
 bereich = "B"
 
 [[personen]]
-name = "Marie"
+name = "Leon"
 bereich = "E"
 
 [[personen]]

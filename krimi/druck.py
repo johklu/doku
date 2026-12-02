@@ -310,10 +310,13 @@ def _legende(f: Fall) -> str:
             arten.append(o.kuerzel)
     kat = f.katalog
     arten.sort(key=lambda k: (not kat[k].besetzbar, kat[k].name))
+    def zeichen(k):
+        if k in f.nur_fuer:          # "nur Leon" statt Haken
+            return f'<span class="nur">nur {_e(f.nur_fuer[k])}</span>'
+        return (f'<span class="{"ok" if kat[k].besetzbar else "nein"}">'
+                f'{"✓" if kat[k].besetzbar else "✕"}</span>')
     gegenstaende_html = "".join(
-        f'<li>{icon_svg(kat[k])}<span>{_e(kat[k].name)}</span>'
-        f'<span class="{"ok" if kat[k].besetzbar else "nein"}">'
-        f'{"✓" if kat[k].besetzbar else "✕"}</span></li>' for k in arten)
+        f'<li>{icon_svg(kat[k])}<span>{_e(kat[k].name)}</span>{zeichen(k)}</li>' for k in arten)
     return f'<ul class="legende">{bereiche_html}{gegenstaende_html}</ul>'
 
 
@@ -521,7 +524,8 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .legende li.bereich .farbfeld { width: 7mm; height: 4.6mm; }
 .icon { width: 7mm; height: 7mm; }
 .ok { color: #2f6b2f; font-weight: 600; }
-.nein { color: #b3261e; font-weight: 600; }   /* feste Signalfarbe, unabhängig vom Fall-Stil */
+.nein { color: #b3261e; font-weight: 600; }
+.nur { color: var(--akzent); font-weight: 600; font-size: .85em; white-space: nowrap; }   /* feste Signalfarbe, unabhängig vom Fall-Stil */
 
 /* Linke Seite: Personenkarten mit Portrait, Name (Kürzel) und Hinweis */
 .links h2 { margin: 4.5mm 0 2.2mm; }

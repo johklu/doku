@@ -71,6 +71,7 @@ class Fall:
     stueck_von: list[list[int | None]] = field(default_factory=list)
     stuecke: list[tuple[str, list, str | None, int]] = field(default_factory=list)
     opfer_hinweis: bool = False   # darf auch das "Opfer" einen Hinweis bekommen?
+    nur_fuer: dict = field(default_factory=dict)   # Gegenstand -> einzige Person, die darauf darf
     frage: str = ""      # "Wer hat Okon-Engstler mit Kölsch beworfen?"
     tat: str = ""        # "hat Okon-Engstler mit Kölsch beworfen"
     katalog: dict[str, Objekt] = field(default_factory=dict)
@@ -94,6 +95,13 @@ class Fall:
             return False
         o = self.objekt(z)
         return o is None or o.besetzbar
+
+    def erlaubt_fuer(self, p: int, z: Zelle) -> bool:
+        """Darf Person p auf Feld z? (z. B. "auf das Trainerrad darf nur Leon")"""
+        o = self.objekt(z)
+        if o is None or o.kuerzel not in self.nur_fuer:
+            return True
+        return self.personen[p].name == self.nur_fuer[o.kuerzel]
 
     def nachbarn4(self, z: Zelle):
         r, c = z
@@ -290,6 +298,9 @@ def lade_fall(pfad: str | Path) -> Fall:
         if bereiche[p.bereich].gesperrt:
             raise ValueError(f"{p.name} steht im gesperrten Bereich "
                              f"„{bereiche[p.bereich].name}“ – dort darf niemand sein.")
+    for k, name in daten.get("nur_fuer", {}).items():
+        if name not in {p.name for p in personen}:
+            raise ValueError(f"nur_fuer: „{name}“ ist keine Person in diesem Fall.")
     if len(personen) != n:
         raise ValueError(f"Bei einem {n}x{n}-Plan braucht es genau {n} Personen "
                          f"(inkl. Opfer), gefunden: {len(personen)}.")
@@ -312,6 +323,7 @@ def lade_fall(pfad: str | Path) -> Fall:
         tat=daten.get("tat", "war es").strip().rstrip(".!").strip(),
         katalog=katalog,
         opfer_hinweis=daten.get("opfer_hinweis", False),
+        nur_fuer=dict(daten.get("nur_fuer", {})),
         stueck_von=stueck_von,
         stuecke=stuecke,
     )
