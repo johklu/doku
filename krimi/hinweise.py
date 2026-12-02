@@ -480,6 +480,32 @@ class NichtAufObjekt(Hinweis):
         return f"{_name(fall, self.p)} stand nicht auf: {fall.katalog[self.k].name}."
 
 
+class AufEinem(Hinweis):
+    """Person stand auf einem Gegenstand einer dieser Arten
+    (z. B. "saß" = auf einem Sitz oder Stuhl)."""
+    prio = 3
+
+    def __init__(self, p: int, ks: list[str]):
+        self.p, self.ks = p, list(ks)
+        self.personen = (p,)
+
+    def erlaubt(self, fall, p, z):
+        if p != self.p:
+            return True
+        o = fall.objekt(z)
+        return o is not None and o.kuerzel in self.ks
+
+    def gilt(self, fall, pos):
+        return self.erlaubt(fall, self.p, pos[self.p])
+
+    def schluessel(self):
+        return ("AufEinem", self.p, tuple(self.ks))
+
+    def _text(self, fall):
+        namen = " oder ".join(fall.katalog[k].name for k in self.ks)
+        return f"{_name(fall, self.p)} stand/saß auf: {namen}."
+
+
 class NebenAnzahl(Hinweis):
     """Genau n Stücke der Art k direkt neben der Person (im selben Bereich)."""
     prio = 4

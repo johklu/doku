@@ -26,7 +26,7 @@ ARGUMENTE = {
     "AmRand": ["p", "ja"], "Allein": ["p"],
     "GleicherBereich": ["p", "q"], "AndererBereich": ["p", "q"], "Schraeg": ["p", "q"],
     "InSpalte": ["p", "s"], "InZeile": ["p", "r"],
-    "NichtAufObjekt": ["p", "k"], "NebenAnzahl": ["p", "k", "n"],
+    "NichtAufObjekt": ["p", "k"], "AufEinem": ["p", "ks"], "NebenAnzahl": ["p", "k", "n"],
     "InLinieMit": ["p", "k", "achse", "anzahl"],
     "Abstand": ["p", "q", "achse", "d", "betrag"], "GleicherUntergrund": ["p", "q"],
     "Links": ["p", "q", "umgekehrt"], "Oben": ["p", "q", "umgekehrt"],
