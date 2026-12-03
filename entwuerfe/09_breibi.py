@@ -18,8 +18,8 @@ Br, St, Ca, Le, Bi, Pe, Me, Jo, Oz = range(9)
 HINWEISE = [
     (H.Und([H.ImBereich(Br, "G"), H.InLinieMit(Br, "Fe", "z")], Br),
      "Britta war im Wohnzimmer, in derselben Zeile wie der Fernseher."),
-    (H.AufObjekt(St, "Gi"),
-     "Stephan spielte auf einer Gitarre."),
+    (H.AufObjekt(St, "Bs"),
+     "Stephan spielte auf einem Bass."),
     (H.NebenObjekt(Ca, "Wa"),
      "Carli stand direkt neben einem Waschbecken."),
     (H.NebenObjekt(Le, "So"),
@@ -37,7 +37,7 @@ HINWEISE = [
 LOESUNGSWEG = [
     "Britta war in der Zeile des Fernsehers, also in Zeile 3. Damit scheidet G3 für "
     "Melina aus und F3 für Leah.",
-    "Angenommen, Stephan spielte auf der Gitarre auf B1. Dann wäre Zeile 1 belegt, und "
+    "Angenommen, Stephan spielte auf dem Bass auf B1. Dann wäre Zeile 1 belegt, und "
     "Biggi säße auf E2. Für Leah bliebe nur G4, denn Zeile 2 und Spalte B wären vergeben. "
     "Britta stünde weiter rechts als Biggi, aber nicht in Leahs Spalte, also auf F3. Dann "
     "fände Peter im Bad keinen Platz, denn Spalte E gehörte Biggi und Spalte F Britta. "

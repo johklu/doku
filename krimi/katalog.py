@@ -228,6 +228,34 @@ _GITARRE = """
 <path style="stroke:#f4ecd8;stroke-width:1.2" d="M48 10V74M50 10V74M52 10V74"/>
 </g>"""
 
+_BASS = """
+<g transform="rotate(-36 50 48)">
+<path class="f" style="fill:#c0392b;fill-opacity:1" d="M45.4 58C44 54 41.6 49.4 37.6 46.6C35 44.8 31.6 45 31.2 48.4C30.8 51.8 32.8 55.6 33 59.6C33.2 62.8 30.6 65.2 29 68.6C26.4 74.4 26.6 83 30.8 88.8C36.4 96.6 63.6 96.6 69.2 88.8C73.4 83 73.6 74.4 71 68.6C69.4 65.2 67.4 62.4 67.6 59.4C67.8 56.4 68.6 53.6 66.8 52C64.8 50.2 61.6 51.4 59.8 53C57.4 55 55.6 56.8 54.6 58Z"/>
+<path style="stroke-width:11" d="M50 63V11"/>
+<path style="stroke:#e0b16a;stroke-width:7" d="M50 63V11"/>
+<path style="stroke-width:1.2;stroke-opacity:.55" d="M46.6 20h6.8M46.6 28h6.8M46.6 35.5h6.8M46.6 42.5h6.8M46.6 49h6.8"/>
+<path class="f" style="fill:#e0b16a;fill-opacity:1;stroke-width:3" d="M46.2 12L45.4 1.6C45.3 -0.8 47 -2 50 -2C53 -2 54.7 -0.8 54.6 1.6L53.8 12Z"/>
+<path style="stroke-width:2.4" d="M45.6 2.4h-4.4M45.9 7.6h-4.4M54.4 2.4h4.4M54.1 7.6h4.4"/>
+<circle class="k" style="stroke-width:1.2" cx="40.4" cy="2.4" r="2.5"/><circle class="k" style="stroke-width:1.2" cx="40.7" cy="7.6" r="2.5"/>
+<circle class="k" style="stroke-width:1.2" cx="59.6" cy="2.4" r="2.5"/><circle class="k" style="stroke-width:1.2" cx="59.3" cy="7.6" r="2.5"/>
+<rect class="k" style="stroke-width:1.5" x="42" y="68.4" width="16" height="4.6" rx="2"/>
+<rect class="k" style="stroke-width:1.5" x="42" y="77.4" width="16" height="4.6" rx="2"/>
+<rect class="f" style="fill:#b9c1c9;fill-opacity:1;stroke-width:2" x="41.4" y="85.6" width="17.2" height="4.6" rx="1"/>
+<circle class="k" style="stroke-width:1.5" cx="64" cy="79" r="2.6"/><circle class="k" style="stroke-width:1.5" cx="62" cy="86.4" r="2.6"/>
+<path style="stroke:#f4ecd8;stroke-width:1" d="M48 12V87.6M49.35 12V87.6M50.65 12V87.6M52 12V87.6"/>
+</g>"""
+
+_BOILER = """
+<rect class="k" style="fill:#dbe2e7" x="25" y="4" width="50" height="76" rx="17"/>
+<path class="w" style="stroke:#ffffff;stroke-opacity:.8" d="M34 17v50"/>
+<rect class="f" style="fill:#aeb8c0;fill-opacity:1;stroke-width:3" x="41" y="16" width="18" height="7" rx="2"/>
+<circle class="f" style="fill-opacity:1" cx="50" cy="53" r="12.5"/>
+<path class="n" d="M50 43.5v3M40.5 53h3M59.5 53h-3"/>
+<path style="stroke:#d7322b;stroke-width:3.4" d="M50 53l6.4-6.4"/>
+<circle class="k" cx="50" cy="53" r="2.4"/>
+<rect class="f" style="fill:#3d8fd1;fill-opacity:1;stroke-width:3.4" x="35.6" y="80" width="9" height="15" rx="1.6"/>
+<rect class="f" style="fill:#d7322b;fill-opacity:1;stroke-width:3.4" x="55.4" y="80" width="9" height="15" rx="1.6"/>"""
+
 _SCHLAGZEUG = """
 <path d="M14 44V92M86 30V92M10 92h8M82 92h8" style="stroke-width:3.4"/>
 <ellipse class="f" style="fill:#e7b73c;fill-opacity:1" cx="14" cy="42" rx="12" ry="3.2"/>
@@ -438,6 +466,10 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
        "stand auf einem Buckel", "stand auf dem Buckel", "Niemand stand auf einem Buckel.", _BUCKEL),
     _o("Ts", "Tiefschnee", True, "Tiefschnee", "dem Tiefschnee",
        "stand im Tiefschnee", "stand im Tiefschnee", "Niemand stand im Tiefschnee.", _TIEFSCHNEE),
+    # Wohnung (Fall 9)
+    _o("Bs", "Bass", True, "einem Bass", "dem Bass",
+       "spielte auf einem Bass", "spielte auf dem Bass", "Niemand spielte Bass.", _BASS),
+    _o("Bo", "Boiler", False, "einem Boiler", "dem Boiler", icon=_BOILER),
 ]}
 
 # Diese Gegenstände dürfen 1 oder 2 Felder groß sein

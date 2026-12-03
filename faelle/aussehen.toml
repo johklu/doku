@@ -4,14 +4,15 @@
 #   haut     = hell | mittel | dunkel
 #   haare    = blond | dunkelblond | rotblond | rot | braun | dunkel | schwarz | grau | weiss
 #   frisur   = kurz | dutt | pferdeschwanz | zopf | bob | lang | mittellang | mittelscheitel |
-#              locken | glatze | keine
+#              locken | locken_mittel | locken_lang | struwwel | glatze | keine
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot"]
 #
 # Kleidung steht in der Fall-Datei (kleidung = "trikot" | "anzug" | "kittel" | "bunt" ...),
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
 #
-# Gegenstände als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose
+# Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
+#                                   ottakringer | hund
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -192,7 +193,7 @@ bild = "ottakringer"
 [Britta]
 haut = "hell"
 haare = "blond"
-frisur = "pferdeschwanz"
+frisur = "locken_mittel"
 extras = ["brille"]
 
 [Biggi]

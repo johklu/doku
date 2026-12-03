@@ -25,19 +25,19 @@ AAGGGGGFF
 AAGGGGGFF
 AAGGGGGFF
 CCCCCCCCC
-BBBCDIEEE
+BBBCDDEEE
 BBBCDDEEE
 BBBHDDEEE
 BBBHDDEEE
 """
 
 objekte = """
-Sd Gi St St .. .. Sr@1 .. Sr
+Sd Bs St St .. .. Sr@1 .. Sr
 Si .. Ti> Ti< St .. Sov Be>@2 Be<
 Rg .. Fe .. .. .. So^ Be>@2 Be<
-Gi .. Wb Km .. .. Se@1 .. ..
+Bs .. Wb Km .. .. Se@1 .. ..
 .. .. .. .. .. .. .. .. ..
-Sr .. .. .. Wa .. Kü .. Tiv
+Sr .. .. .. Wa Bo Kü .. Tiv
 Sov@2 .. Rg .. .. Rg He .. Ti^
 So^ .. Si Wa .. Bwv@2 Wa Bh ..
 Sr .. Sd Wc Du Bw^ .. Ti> Ti<
@@ -52,7 +52,6 @@ F = { name = "Schlafzimmer", praep = "im Schlafzimmer", farbe = "#f6dcc0" }
 G = { name = "Wohnzimmer", praep = "im Wohnzimmer", farbe = "#99eac2" }
 E = { name = "Küche", praep = "in der Küche", farbe = "#cfeae6" }
 H = { name = "Toilette", praep = "in der Toilette", farbe = "#80caff" }
-I = { name = "Abstellkammer", praep = "in der Abstellkammer", farbe = "#74b6e5", gesperrt = true }
 
 [[personen]]
 name = "Britta"

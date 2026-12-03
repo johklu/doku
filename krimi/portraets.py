@@ -239,6 +239,14 @@ def _haare_hinten(frisur: str, farbe: str) -> str:
         teile.append(_pfad("M28.6 77C26.4 58 27.6 34 50 27C72.4 34 73.6 58 71.4 77"
                            "C64 82 36 82 28.6 77Z", farbe, linie=False))
         return "".join(teile)
+    if frisur == "locken_mittel":  # Locken bis knapp unters Kinn, über den Schultern
+        rand = [(31, 72), (28.4, 65.4), (27.2, 58.2), (27.4, 50.8), (29, 43.6), (31.8, 37), (36, 31.4),
+                (69, 72), (71.6, 65.4), (72.8, 58.2), (72.6, 50.8), (71, 43.6), (68.2, 37), (64, 31.4),
+                (37.4, 74.4), (62.6, 74.4)]
+        teile = [f'<circle cx="{x}" cy="{y}" r="5.4" fill="{farbe}" class="l"/>' for x, y in rand]
+        teile.append(_pfad("M30.6 72C28.4 55 29.6 34 50 28C70.4 34 71.6 55 69.4 72"
+                           "C63.5 76.6 36.5 76.6 30.6 72Z", farbe, linie=False))
+        return "".join(teile)
     if frisur == "mittelscheitel":
         return _pfad("M31 60C28.5 47 30 32 50 26C70 32 71.5 47 69 60"
                      "C66 61.5 63.5 60 63 57L37 57C36.5 60 34 61.5 31 60Z", farbe)
@@ -288,7 +296,7 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
                         "C53.6 36.4 50.8 33 50 28.8Z", farbe)
                 + _pfad("M32.8 48C31.6 52.5 31.8 56.5 33 59.5L37 58.5C36 55.5 36 52 36.8 49Z", farbe)
                 + _pfad("M67.2 48C68.4 52.5 68.2 56.5 67 59.5L63 58.5C64 55.5 64 52 63.2 49Z", farbe))
-    if frisur in ("locken", "locken_lang"):
+    if frisur in ("locken", "locken_lang", "locken_mittel"):
         punkte = [(34.8, 44), (35.6, 37.2), (39.6, 31.4), (45, 27.8), (50.6, 26.6),
                   (56.2, 27.8), (61.2, 31.4), (64.6, 37.2), (65.4, 44)]
         teile = [_pfad("M34 47C33 34 40 27.5 50 27.5C60 27.5 67 34 66 47"
@@ -650,7 +658,8 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         bedeckt = any(k in extra for k in ("cap", "kopftuch", "zylinder"))
         teile.append('<g transform="translate(-4 -10.8) scale(1.08)">')   # Kopf und Oberkörper
         if not helm:
-            if frisur in ("bob", "mittelscheitel", "lang", "mittellang", "locken_lang"):
+            if frisur in ("bob", "mittelscheitel", "lang", "mittellang", "locken_lang",
+                          "locken_mittel"):
                 teile.append(_haare_hinten(frisur, haar))   # hinter Hals und Schultern
             if frisur == "pferdeschwanz":
                 teile.append(_pferdeschwanz(haar))
