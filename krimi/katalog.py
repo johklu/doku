@@ -214,8 +214,8 @@ _STEHTISCH = """
 _BARHOCKER = """
 <path style="stroke-width:5.5" d="M29 31L18 92M71 31L82 92M50 36V95"/>
 <path style="stroke:#8b949c;stroke-width:4.5" d="M20.5 67a29.5 7 0 1 0 59 0a29.5 7 0 1 0 -59 0z"/>
-<path class="f" style="fill:#a8402f;fill-opacity:1" d="M20 19v9a30 8 0 0 0 60 0v-9z"/>
-<path class="f" style="fill:#d9604c;fill-opacity:1" d="M20 19a30 8 0 1 0 60 0a30 8 0 1 0 -60 0z"/>"""
+<path class="f" style="fill:#2b2e33;fill-opacity:1" d="M20 19v9a30 8 0 0 0 60 0v-9z"/>
+<path class="f" style="fill:#4a4f57;fill-opacity:1" d="M20 19a30 8 0 1 0 60 0a30 8 0 1 0 -60 0z"/>"""
 
 _GITARRE = """
 <g transform="rotate(-28 50 52)">
