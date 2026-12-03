@@ -539,24 +539,23 @@ def _bild_oel(uid: str) -> str:
 
 
 def _bild_ottakringer(uid: str) -> str:
-    """Strohgelbe Ottakringer-Bierdose (16er Blech) mit großem O und Schriftzug."""
-    gelb, dunkel, hell, tinte = "#f3cd3c", "#cf9f16", "#fbe58a", "#1d1b18"
-    silber, silber_hell = "#c3c8ce", "#e6e9ec"
-    return (_pfad("M29 25L29 83C29 88.5 71 88.5 71 83L71 25Z", gelb)
-            + f'<path d="M33.6 29L33.6 82" stroke="{hell}" stroke-width="3.4" stroke-linecap="round"/>'
-            + f'<path d="M66.6 29L66.6 82.5" stroke="{dunkel}" stroke-width="3" stroke-linecap="round" '
-              f'stroke-opacity=".55"/>'
-            + _pfad("M29 81C29 86 71 86 71 81L71 83C71 88.5 29 88.5 29 83Z", silber)
-            + _pfad("M29 25C29 21 34 18.4 37 17.4L63 17.4C66 18.4 71 21 71 25C71 28 29 28 29 25Z", silber)
-            + f'<ellipse cx="50" cy="17.4" rx="13" ry="2.9" fill="{silber_hell}" class="l"/>'
-            + '<path d="M47 16.6L54.4 16.6" stroke="#8d939a" stroke-width="1.6" stroke-linecap="round"/>'
-            + f'<text x="50" y="41.5" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" '
-              f'font-weight="700" font-style="italic" font-size="8.6" fill="{tinte}" textLength="37" '
+    """Braune Ottakringer-Bierflasche mit gelbem Etikett, großem O und Schriftzug."""
+    glas, glanz, schatten = "#7b4a1c", "#b98245", "#4f2d0f"
+    gelb, tinte = "#f3cd3c", "#1d1b18"
+    return (_pfad("M44.6 14L55.4 14L55.4 33C55.4 40 66 43.5 66 52L66 86C66 89.4 63 91 59 91"
+                  "L41 91C37 91 34 89.4 34 86L34 52C34 43.5 44.6 40 44.6 33Z", glas)
+            + f'<path d="M38.2 50.5L38.2 53M38.2 84.5L38.2 87.5M47.6 15.8L47.6 18.6M47.6 30L47.6 36" '
+              f'stroke="{glanz}" stroke-width="2.6" stroke-linecap="round"/>'
+            + f'<path d="M62.4 50L62.4 53M62.4 84.5L62.4 87.5" stroke="{schatten}" stroke-width="2.2" '
+              f'stroke-linecap="round" stroke-opacity=".7"/>'
+            + _pfad("M44.6 20.5L55.4 20.5L55.4 27.5L44.6 27.5Z", gelb)
+            + _pfad("M43.4 9.6L56.6 9.6L56.6 14.6L43.4 14.6Z", "#c3c8ce")
+            + '<path d="M46 9.8L46 14.4M50 9.8L50 14.4M54 9.8L54 14.4" stroke="#8d939a" stroke-width="1.1"/>'
+            + _pfad("M34 55L66 55L66 82.5L34 82.5Z", gelb)
+            + f'<text x="50" y="62.8" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" '
+              f'font-weight="700" font-style="italic" font-size="6.6" fill="{tinte}" textLength="28.5" '
               f'lengthAdjust="spacingAndGlyphs">Ottakringer</text>'
-            + f'<circle cx="50" cy="59" r="11.2" fill="none" stroke="{tinte}" stroke-width="5"/>'
-            + f'<text x="50" y="79" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" '
-              f'font-weight="800" font-size="6.2" fill="{tinte}" textLength="22" '
-              f'lengthAdjust="spacingAndGlyphs">HELLES</text>')
+            + f'<circle cx="50" cy="72.2" r="5.9" fill="none" stroke="{tinte}" stroke-width="3.3"/>')
 
 
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,

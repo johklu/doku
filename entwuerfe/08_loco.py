@@ -26,8 +26,8 @@ HINWEISE = [
      "Leah saß auf einem Barhocker, direkt neben drei Stehtischen."),
     (H.Und([H.ImBereich(Bi, "C"), H.Abstand(Bi, Re, "z", 1)], Bi),
      "Bianca war im Club, genau eine Zeile über Rene."),
-    (H.Und([H.ImBereich(Ri, "A"), H.NichtAufObjekt(Ri, "Te")], Ri),
-     "Richter stand im Eingangsbereich, aber nicht auf dem Teppich."),
+    (H.Und([H.ImBereich(Ri, "A"), H.AufObjekt(Ri, "Te")], Ri),
+     "Richter stand im Eingangsbereich auf dem Teppich."),
     (H.AufObjekt(Ja, "Wc"),
      "Jakob saß auf einer Toilette."),
 ]
@@ -42,13 +42,12 @@ LOESUNGSWEG = [
     "bleiben D7 und F7. Rene war schräg neben Jessica, im selben Bereich. Dafür kommen "
     "nur C6, E6 und G6 in Frage, und die Spalten E und G sind vergeben. Also stand Rene "
     "auf C6 und Jessica auf D7.",
+    "Richter stand im Eingangsbereich auf dem Teppich: H7 oder H8. Zeile 7 gehört "
+    "Jessica, also stand Richter auf H8.",
     "Bianca war im Club, eine Zeile über Rene, also in Zeile 5. Die Spalten C, D und E "
     "sind vergeben, und G gehört Jakob. Also stand Bianca auf F5.",
-    "Robert stand neben einem Kühlschrank: B4, B6, B8, C7 oder G7. Davon sind nur noch "
-    "B4 und B8 frei. Auf B8 könnte Richter nicht weiter unten stehen als Robert, also "
-    "stand Robert auf B4.",
-    "Richter stand im Eingangsbereich, aber nicht auf dem Teppich: H3, H4, H5 oder H8. "
-    "Nur Zeile 8 ist noch frei, also stand Richter auf H8.",
+    "Robert stand neben einem Kühlschrank, weiter oben als Richter, also nicht in Zeile 8: "
+    "B4, B6, C7 oder G7. Frei ist davon nur noch B4, also stand Robert dort.",
     "Für das Ottakringer bleibt nur A2. Es stand an der Bar, und dort war außer ihm nur "
     "Robert. Also: Robert hat das Ottakringer bestellt!",
 ]

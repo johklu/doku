@@ -36,9 +36,9 @@ objekte = """
 Th .. Ba@3 Sh Bh Ba@1 Bh ..
 Kü .. .. Bh Sh Bh .. ..
 Th .. .. .. .. .. .. ..
-Kü .. .. .. .. .. .. Tev
-Th Sh .. .. .. .. .. Te^
-Kü Ba@2 Kü Th Th Th Kü ..
+Kü .. .. .. .. .. .. ..
+Th Sh .. .. .. .. .. Tev
+Kü Ba@2 Kü Th Th Th Kü Te^
 """
 
 [bereiche]
