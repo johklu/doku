@@ -364,8 +364,8 @@ _FELSEN = """
 <path class="w" d="M40 26l8 26M64 32l-8 24M48 52l-14 14"/>"""
 
 _SCHNEE = """
-<path style="stroke:#3f8fc4" d="M50 12v76M17 31l66 38M17 69l66-38"/>
-<path style="stroke:#3f8fc4" d="M42 18l8 8 8-8M42 82l8-8 8 8M17 42l11-3-3-11M83 58l-11 3 3 11M17 58l11 3-3 11M83 42l-11-3 3-11"/>"""
+<path style="stroke-width:8.4" d="M50 12v76M17 31l66 38M17 69l66-38M42 18l8 8 8-8M42 82l8-8 8 8M17 42l11-3-3-11M83 58l-11 3 3 11M17 58l11 3-3 11M83 42l-11-3 3-11"/>
+<path style="stroke:#ffffff;stroke-width:4.2" d="M50 12v76M17 31l66 38M17 69l66-38M42 18l8 8 8-8M42 82l8-8 8 8M17 42l11-3-3-11M83 58l-11 3 3 11M17 58l11 3-3 11M83 42l-11-3 3-11"/>"""
 
 _SCHANZE = """
 <path class="f" style="fill:#d6ecfa" d="M6 86h88V40C64 46 34 66 6 86z"/>
@@ -378,7 +378,8 @@ _BUCKEL = """
 _TIEFSCHNEE = """
 <path class="f" style="fill:#d6ecfa" d="M4 92V56c12-10 24-10 36 0s24 10 36 0 16-8 20-8v44z"/>
 <path d="M4 74c12-10 24-10 36 0s24 10 36 0 16-8 20-8"/>
-<path style="stroke:#3f8fc4" d="M22 18v16M14 26h16M16 20l12 12M28 20L16 32M66 12v14M59 19h14M61 14l10 10M71 14L61 24"/>"""
+<path style="stroke-width:7.2" d="M22 18v16M14 26h16M16 20l12 12M28 20L16 32M66 12v14M59 19h14M61 14l10 10M71 14L61 24"/>
+<path style="stroke:#ffffff;stroke-width:3.4" d="M22 18v16M14 26h16M16 20l12 12M28 20L16 32M66 12v14M59 19h14M61 14l10 10M71 14L61 24"/>"""
 
 
 KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
