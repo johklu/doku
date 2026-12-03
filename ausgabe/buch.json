@@ -217,5 +217,35 @@
       "Übrig sind die Zeilen 2 und 3 und die Spalten E und G. Anna saß in Spalte G, das Öl war also in Spalte E: auf E2 oder E3. E2 ist ein Trainerrad, darauf darf nur Leon. Also war das Öl auf E3, und Anna saß auf G2.",
       "Im Studio 2 war außer dem Öl nur Anna. Also: Anna hat das Öl verschüttet!"
     ]
+  },
+  {
+    "fall": 7,
+    "titel": "Ungerbotz-Alarm em Hänneschen",
+    "taeter": "Schäl",
+    "positionen": {
+      "Tünnes": "C5",
+      "Ralf": "F7",
+      "Leah": "A4",
+      "Hännesche": "B6",
+      "Bärbelchen": "D1",
+      "Schäl": "G2",
+      "OB": "E3"
+    },
+    "hinweise": [
+      "Tünnes stand direkt neben dem Kölschstand.",
+      "Ralf stand im Backstage, direkt neben einem Regal.",
+      "Leah saß auf einer Bank, genau drei Zeilen unter Bärbelchen.",
+      "Hännesche stand auf der Bühne, weiter links als Tünnes.",
+      "Bärbelchen war im Saal, aber nicht auf einer Bank.",
+      "Schäl stand im Foyer, direkt neben einem Weihnachtsbaum."
+    ],
+    "proben": 0,
+    "loesungsweg": [
+      "Tünnes stand neben dem Kölschstand: B6 oder C5. Hännesche war weiter links als Tünnes, ebenfalls auf der Bühne. Stünde Tünnes auf B6, bliebe für Hännesche nur Spalte A, und dort stehen auf der Bühne der Schneemann und der Weihnachtsbaum. Also stand Tünnes auf C5. Hännesche stand dann auf B5 oder B6, und B5 liegt in Tünnes' Zeile: Hännesche stand auf B6.",
+      "Bärbelchen war im Saal, aber nicht auf einer Bank, also in Spalte D: D1 bis D4. Leah saß genau drei Zeilen tiefer auf einer Bank. Das geht nur mit Bärbelchen in Zeile 1 und Leah in Zeile 4. Bärbelchen stand also auf D1. Von den Bänken in Zeile 4 liegen B4 und C4 in den Spalten von Hännesche und Tünnes, also saß Leah auf A4.",
+      "Schäl stand im Foyer neben einem Weihnachtsbaum: F1 oder G2. Zeile 1 gehört Bärbelchen, also stand Schäl auf G2.",
+      "Ralf stand im Backstage neben einem Regal: D6, G6, E7 oder F7. Die Zeilen 5 und 6 sind schon belegt, also war Ralf in Zeile 7. Für den OB bleiben Zeile 3 und die Spalten E und F. F3 ist ein Stehtisch, also stand der OB auf E3, und Ralf auf F7.",
+      "Der OB stand im Foyer, und dort war außer ihm nur der Schäl. Also: Schäl hätt däm OB de Ungerbotz huhjetrocke!"
+    ]
   }
 ]

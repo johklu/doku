@@ -89,7 +89,8 @@ def _pfad(d: str, fill: str, linie: bool = True, extra: str = "") -> str:
 SCHULTER = "M5 114C7 90 25 79.8 40 78.5L60 78.5C75 79.8 93 90 95 114Z"
 
 
-def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str) -> tuple[str, str]:
+def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
+              krawatte: str = "lang") -> tuple[str, str]:
     """Kleidung am Oberkörper. Liefert (unter dem Hals, über dem Hals): Kragen und
     Krawatte müssen nach dem Hals gezeichnet werden."""
     clip = f"ok{uid}"
@@ -112,11 +113,36 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str) -> tupl
                  + _pfad("M42.6 78.9L50 96.5L57.4 78.9Z", "#f8f8f6")
                  + _pfad("M42.4 78.9L37.6 85.6L41.8 87.6L39.2 90.4L49.2 99.2L50 96.5Z", revers)
                  + _pfad("M57.6 78.9L62.4 85.6L58.2 87.6L60.8 90.4L50.8 99.2L50 96.5Z", revers))
-        krawatte = farbe2 or "#b3262e"
+        binder = farbe2 or ("#1c1c1f" if krawatte == "fliege" else "#b3262e")
         oben = (_pfad("M43.3 78.4L49.4 82.4L44.6 85.4Z", "#f8f8f6")
-                + _pfad("M56.7 78.4L50.6 82.4L55.4 85.4Z", "#f8f8f6")
-                + _pfad("M48.9 85.3L51.1 85.3L52.4 95.4L50 98.6L47.6 95.4Z", krawatte)
-                + _pfad("M48.3 82.1L51.7 82.1L51.2 85.4L48.8 85.4Z", mische(krawatte, "#000000", 0.2)))
+                + _pfad("M56.7 78.4L50.6 82.4L55.4 85.4Z", "#f8f8f6"))
+        if krawatte == "fliege":
+            oben += (_pfad("M43.6 80.6L50 84L43.6 87.4Z", binder)
+                     + _pfad("M56.4 80.6L50 84L56.4 87.4Z", binder)
+                     + f'<circle cx="50" cy="84" r="1.9" fill="{binder}" class="l"/>')
+        else:
+            oben += (_pfad("M48.9 85.3L51.1 85.3L52.4 95.4L50 98.6L47.6 95.4Z", binder)
+                     + _pfad("M48.3 82.1L51.7 82.1L51.2 85.4L48.8 85.4Z", mische(binder, "#000000", 0.2)))
+        return unten, oben
+    if art == "weste":                   # weißes Hemd mit bunter Weste und Goldknöpfen
+        weste = farbe or "#c0392b"
+        knoepfe = "".join(f'<circle cx="{x}" cy="{y}" r="1.7" fill="#e7b73c" class="l"/>'
+                          for y in (95, 102, 109) for x in (44.2, 55.8))
+        unten = (_pfad(SCHULTER, farbe2 or "#fbfbf8")
+                 + _pfad("M24 84C30 81 36 79.6 41 79.2L46.8 95L46.8 114L26 114Z", weste)
+                 + _pfad("M76 84C70 81 64 79.6 59 79.2L53.2 95L53.2 114L74 114Z", weste)
+                 + knoepfe)
+        oben = (_pfad("M43.3 78.4L49.4 82.4L44.6 85.4Z", "#fbfbf8")
+                + _pfad("M56.7 78.4L50.6 82.4L55.4 85.4Z", "#fbfbf8"))
+        return unten, oben
+    if art == "mieder":                  # weiße Bluse mit schwarzem, rot geschnürtem Mieder
+        mieder = farbe or "#26262a"
+        unten = (_pfad(SCHULTER, farbe2 or "#fbfbf8")
+                 + _pfad("M35 88C40 90 60 90 65 88L67 114L33 114Z", mieder)
+                 + '<path d="M45 93L55 97L45 101L55 105L45 109L55 113" fill="none" '
+                   'stroke="#d7322b" stroke-width="1.5" stroke-linecap="round"/>')
+        oben = "".join(f'<circle cx="{x}" cy="81.6" r="3.1" fill="#ffffff" class="l"/>'
+                       for x in (41.5, 47.2, 52.8, 58.5))
         return unten, oben
     if art == "kittel":                  # weißer Laborkittel über hellblauem Hemd
         weiss = farbe or "#f7f7f4"
@@ -196,7 +222,7 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
                  "C65.5 43.5 63 39.5 58.5 38C53 36.4 47 36.4 41.5 38C37 39.5 34.5 43.5 33.2 50Z")
             strich = "M43 30.5C46.5 28.5 53.5 28.5 57 30.5"
         return _pfad(d, farbe) + f'<path d="{strich}" fill="none" stroke="{dunkler}" stroke-width="1.4" stroke-linecap="round"/>'
-    if frisur in ("zopf", "pferdeschwanz", "dutt"):
+    if frisur in ("zopf", "zoepfe", "pferdeschwanz", "dutt"):
         return (_pfad("M33.2 49C31 35 38 26.3 50 26.3C62 26.3 69 35 66.8 49"
                       "C65 41.5 59.5 36.8 50 36.4C40.5 36.8 35 41.5 33.2 49Z", farbe)
                 + f'<path d="M50 26.8C49 30 48.4 33 48.3 36.3" fill="none" stroke="{dunkler}" '
@@ -230,6 +256,12 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
         teile += [f'<circle cx="{x}" cy="{y + 4.2}" r="3.6" fill="{farbe}"/>'
                   for x, y in punkte[2:-2]]
         return "".join(teile)
+    if frisur == "struwwel":     # wilde, abstehende Haare
+        d = ("M33.2 50L28.6 44.6L31.4 39.4L25.6 34L32.8 31.4L30.4 24.2L38.6 25.8L39.4 17.8"
+             "L45.8 23.4L50 14.8L54.2 23.4L60.6 17.8L61.4 25.8L69.6 24.2L67.2 31.4L74.4 34"
+             "L68.6 39.4L71.4 44.6L66.8 50C65.6 44 62.8 40 58 38.2C53 36.6 47 36.6 42 38.2"
+             "C37.2 40 34.4 44 33.2 50Z")
+        return _pfad(d, farbe)
     if frisur == "glatze":
         return ('<ellipse cx="44.5" cy="33.5" rx="5.2" ry="2.4" fill="#ffffff" '
                 'fill-opacity=".55" transform="rotate(-22 44.5 33.5)"/>')
@@ -273,6 +305,50 @@ def _zopf(farbe: str) -> str:
     return "".join(teile)
 
 
+def _zoepfe(farbe: str) -> str:
+    """Zwei Zöpfe, die links und rechts über die Schultern fallen."""
+    rechts = _zopf(farbe)
+    links = f'<g transform="translate(100 0) scale(-1 1)">{rechts}</g>'
+    return links + rechts
+
+
+def _halstuch(farbe: str) -> str:
+    """Halstuch, vorne geknotet (wird über dem Hals gezeichnet)."""
+    dunkler = mische(farbe, "#000000", 0.25)
+    return (_pfad("M41.6 76.6Q50 82.6 58.4 76.6L59 81.4Q50 88 41 81.4Z", farbe)
+            + _pfad("M41.8 81.8L58.2 81.8L50 95Z", farbe)
+            + _pfad("M48.2 83.6L43.6 91.6L46.8 92.4Z", dunkler)
+            + _pfad("M51.8 83.6L56.4 91.6L53.2 92.4Z", dunkler)
+            + f'<circle cx="50" cy="83.6" r="2.6" fill="{dunkler}" class="l"/>')
+
+
+def _zipfelmuetze(farbe: str) -> str:
+    """Zipfelmütze mit weißem Rand, der Zipfel hängt zur Seite, mit Bommel."""
+    return (_pfad("M33.4 43C33 31 40.6 24.6 50 24.4C59 24.4 65.4 29 67.4 36.4C73.6 39.4 78 46 78.6 56"
+                  "L74.4 56.4C73.4 50 71 45.6 67 43Z", farbe)
+            + _pfad("M33.2 41.6C40 38.2 60 38.2 66.8 41.6L67 46C60 42.6 40 42.6 33 46Z", "#fbfbf8")
+            + '<circle cx="76.6" cy="59.4" r="4.4" fill="#fbfbf8" class="l"/>')
+
+
+def _kopftuch(farbe: str) -> str:
+    """Um den Kopf gewickeltes Tuch, hinten rechts geknotet, mit Pünktchen."""
+    punkte = "".join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="#ffffff" fill-opacity=".85"/>'
+                     for x, y in ((40, 33), (47, 29.5), (54, 29.5), (61, 33), (43.5, 38.4),
+                                  (50.5, 35), (57.5, 38.4)))
+    return (_pfad("M66.6 40.2L77 35.4L75.8 42.4Z", farbe)
+            + _pfad("M66.8 42L76 48.6L70.8 50.2Z", farbe)
+            + _pfad("M32.6 46.6C31.4 31 40 25.4 50 25.4C60 25.4 68.6 31 67.4 46.6"
+                    "C60.4 41.8 39.6 41.8 32.6 46.6Z", farbe)
+            + punkte)
+
+
+def _zylinder(farbe: str = "#1d1d21", band: str = "#8b1e2b") -> str:
+    """Zylinderhut."""
+    return (_pfad("M38.4 32L39.6 16.6C39.6 14.6 60.4 14.6 60.4 16.6L61.6 32Z", farbe)
+            + _pfad("M38.9 26.4L61.1 26.4L61.5 31.2L38.5 31.2Z", band)
+            + f'<ellipse cx="50" cy="32.4" rx="21" ry="4" fill="{farbe}" class="l"/>')
+
+
 def _bart(art: str, farbe: str) -> str:
     if art in ("voll", "bart", "ja", True):
         return (_pfad("M33.6 47.5C33 60.5 40.2 68.7 50 68.7C59.8 68.7 67 60.5 66.4 47.5"
@@ -287,10 +363,11 @@ def _bart(art: str, farbe: str) -> str:
     return ""
 
 
-def _brille() -> str:
+def _brille(glas: str | None = None) -> str:
+    fuellung = (f'fill="{glas}" fill-opacity=".62"' if glas else 'fill="#ffffff" fill-opacity=".4"')
     return ('<g class="brille">'
-            '<rect x="36.4" y="44.6" width="11.2" height="8.4" rx="2.8" fill="#ffffff" fill-opacity=".4"/>'
-            '<rect x="52.4" y="44.6" width="11.2" height="8.4" rx="2.8" fill="#ffffff" fill-opacity=".4"/>'
+            f'<rect x="36.4" y="44.6" width="11.2" height="8.4" rx="2.8" {fuellung}/>'
+            f'<rect x="52.4" y="44.6" width="11.2" height="8.4" rx="2.8" {fuellung}/>'
             '<path d="M47.6 47.6Q50 46 52.4 47.6M36.4 47.4L33.4 46.8M63.6 47.4L66.6 46.8" fill="none"/>'
             '</g>')
 
@@ -478,7 +555,13 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         helm = aussehen.get("helm")
         unten, oben = _oberteil(aussehen.get("oberteil", "shirt"),
                                 _farbe(aussehen.get("oberteil_farbe"), FARBEN, None),
-                                _farbe(aussehen.get("oberteil_farbe2"), FARBEN, None), uid)
+                                _farbe(aussehen.get("oberteil_farbe2"), FARBEN, None), uid,
+                                aussehen.get("krawatte", "lang"))
+        extra = {}                              # "brille:rot" -> {"brille": "rot"}
+        for e in extras:
+            k, _, v = str(e).partition(":")
+            extra[k] = v
+        bedeckt = any(k in extra for k in ("cap", "kopftuch", "zylinder"))
         teile.append('<g transform="translate(-4 -10.8) scale(1.08)">')   # Kopf und Oberkörper
         if not helm:
             if frisur in ("bob", "mittelscheitel", "lang", "mittellang"):
@@ -488,8 +571,12 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         teile.append(unten)
         if not helm and frisur == "zopf":
             teile.append(_zopf(haar))
+        if not helm and frisur == "zoepfe":
+            teile.append(_zoepfe(haar))
         teile.append(_hals(schatten))
         teile.append(oben)
+        if "halstuch" in extra:
+            teile.append(_halstuch(_farbe(extra["halstuch"] or "rot", FARBEN, FARBEN["rot"])))
         teile.append(_kopf(haut))
         if aussehen.get("bart"):
             teile.append(_bart(aussehen["bart"], bartfarbe))
@@ -497,16 +584,20 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
             teile.append(_helm(_farbe(helm, FARBEN, HELMFARBEN[0]), uid,
                                _farbe(aussehen.get("helm2"), FARBEN, None)))
         else:
-            if frisur == "dutt" and not any(str(e).startswith("cap") for e in extras):
+            if frisur == "dutt" and not bedeckt:
                 teile.append(_dutt(haar))
-            if not any(str(e).startswith("cap") for e in extras):
+            if not bedeckt:
                 teile.append(_haare_vorne(frisur, haar, name))
-            for e in extras:
-                e = str(e)
-                if e.startswith("cap"):
-                    teile.append(_cap(_farbe(e.partition(":")[2] or "rot", FARBEN, FARBEN["rot"])))
-            if "brille" in extras:
-                teile.append(_brille())
+            if "cap" in extra:
+                teile.append(_cap(_farbe(extra["cap"] or "rot", FARBEN, FARBEN["rot"])))
+            if "zipfelmuetze" in extra:
+                teile.append(_zipfelmuetze(_farbe(extra["zipfelmuetze"] or "rot", FARBEN, FARBEN["rot"])))
+            if "kopftuch" in extra:
+                teile.append(_kopftuch(_farbe(extra["kopftuch"] or "blau", FARBEN, FARBEN["blau"])))
+            if "zylinder" in extra:
+                teile.append(_zylinder())
+            if "brille" in extra:
+                teile.append(_brille(_farbe(extra["brille"], FARBEN, None) if extra["brille"] else None))
         teile.append("</g>")
     teile.append("</g>")
     teile.append(f'<circle cx="50" cy="50" r="47" fill="none" stroke="{rand}" '
