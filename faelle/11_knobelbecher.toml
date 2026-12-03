@@ -57,7 +57,7 @@ textschrift = "Crimson Pro"
 
 [bereiche]
 A = { name = "Theke", praep = "an der Theke", farbe = "#f3d3cd" }
-C = { name = "Hauptraum", praep = "im Hauptraum", farbe = "#d3e0ee" }
+C = { name = "Hauptraum", praep = "im Hauptraum", farbe = "#efe4cc" }
 D = { name = "Nebenbereich", praep = "im Nebenbereich", farbe = "#cde5bf" }
 E = { name = "Treppen", praep = "auf den Treppen", farbe = "#e2d4ef" }
 F = { name = "Eingang", praep = "im Eingang", farbe = "#f6dcc0", gesperrt = true }
@@ -70,7 +70,7 @@ aussehen = { oberteil = "blumen", oberteil_farbe = "#e0607e" }   # tiefer Aussch
 [[personen]]
 name = "Göpfert"
 bereich = "C"
-aussehen = { oberteil = "shirt", oberteil_farbe = "gruen", aufdruck = "KÖLN" }
+aussehen = { oberteil = "shirt", oberteil_farbe = "dunkelblau", aufdruck = "TOMMY", aufdruck_farbe = "bunt" }
 
 [[personen]]
 name = "Pete"

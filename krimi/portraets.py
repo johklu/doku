@@ -52,6 +52,8 @@ BUNT = ["#2a9d8f", "#e9a23b", "#8e5cc6", "#e4572e", "#3a86ff", "#ff6f91", "#43aa
 HELMFARBEN = ["#e63946", "#2468c9", "#f2c230", "#2f9a4f", "#7d4fc9", "#13a3a3",
               "#e0559a", "#f4f4f4", "#ef8a22", "#8d6e63"]
 KLEIDUNG = "#7b8594"
+# Buchstabenfarben für aufdruck_farbe = "bunt" (der Reihe nach)
+AUFDRUCK_BUNT = ["#ff5a4f", "#ffd23f", "#45d483", "#4cc9f0", "#ff9f1c", "#ff70a6"]
 
 
 def lade_bibliothek(pfad: Path = AUSSEHEN_DATEI) -> dict:
@@ -91,7 +93,7 @@ SCHULTER = "M5 114C7 90 25 79.8 40 78.5L60 78.5C75 79.8 93 90 95 114Z"
 
 def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
               krawatte: str = "lang", saum: str | None = None, haut: str | None = None,
-              aufdruck: str | None = None) -> tuple[str, str]:
+              aufdruck: str | None = None, aufdruck_farbe: str | None = None) -> tuple[str, str]:
     """Kleidung am Oberkörper. Liefert (unter dem Hals, über dem Hals): Kragen und
     Krawatte müssen nach dem Hals gezeichnet werden."""
     clip = f"ok{uid}"
@@ -242,12 +244,18 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
              + f'<path d="M41.5 79.2Q50 87.6 58.5 79.2" fill="none" '
                f'stroke="{mische(grund, "#000000", 0.3)}" stroke-width="1.6"/>')
     if aufdruck:                         # Buchstaben auf der Brust
-        hell = _helligkeit(grund) < 0.55
-        schrift = "#ffffff" if hell else "#1d1b18"
+        if aufdruck_farbe == "bunt":     # jeder Buchstabe in einer anderen Farbe
+            inhalt = "".join(f'<tspan fill="{AUFDRUCK_BUNT[i % len(AUFDRUCK_BUNT)]}">{b}</tspan>'
+                             for i, b in enumerate(aufdruck))
+            schrift = "#ffffff"
+        else:
+            hell = _helligkeit(grund) < 0.55
+            schrift = _farbe(aufdruck_farbe, FARBEN, "#ffffff" if hell else "#1d1b18")
+            inhalt = aufdruck
         shirt += (f'<text x="50" y="96.4" text-anchor="middle" font-family="Arial Black, Arial, '
                   f'Helvetica, sans-serif" font-weight="900" font-size="8.6" fill="{schrift}" '
                   f'textLength="{min(24, 6.2 * len(aufdruck)):.1f}" lengthAdjust="spacingAndGlyphs">'
-                  f'{aufdruck}</text>')
+                  f'{inhalt}</text>')
     return shirt, ""
 
 
@@ -352,6 +360,8 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
                       "L34.2 58.2L32.8 55.4Z", farbe)
                 + f'<path d="M40.4 36.8C43.4 33 47.6 30.4 52.6 29.2" fill="none" stroke="{dunkler}" '
                   f'stroke-width="1.3" stroke-linecap="round"/>')
+    if frisur == "locken_mann":  # mittellange Locken, über die Ohren, gewellter Rand
+        return _locken_mann(farbe)
     if frisur in ("locken", "locken_lang", "locken_mittel"):
         punkte = [(34.8, 44), (35.6, 37.2), (39.6, 31.4), (45, 27.8), (50.6, 26.6),
                   (56.2, 27.8), (61.2, 31.4), (64.6, 37.2), (65.4, 44)]
@@ -371,6 +381,42 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
         return ('<ellipse cx="44.5" cy="33.5" rx="5.2" ry="2.4" fill="#ffffff" '
                 'fill-opacity=".55" transform="rotate(-22 44.5 33.5)"/>')
     return ""
+
+
+def _welle(punkte: list[tuple[float, float]], mitte: tuple[float, float], b: float) -> str:
+    """Pfadstück durch die Punkte; jeder Abschnitt wölbt sich um b von der Mitte weg."""
+    d = ""
+    for (x1, y1), (x2, y2) in zip(punkte, punkte[1:]):
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        nx, ny = mx - mitte[0], my - mitte[1]
+        laenge = math.hypot(nx, ny) or 1
+        d += f"Q{mx + nx / laenge * b:.1f} {my + ny / laenge * b:.1f} {x2:.1f} {y2:.1f}"
+    return d
+
+
+def _locken_mann(farbe: str, unten: float = 55.0) -> str:
+    """Mittellange Locken für Männer: gewellte Außenkontur bis über die Ohren,
+    gewellter Pony, ein paar dunklere Lockenbögen."""
+    cx, cy, rx, ry, n = 50, 46.5, 19.0, 22.0, 13
+    t0 = math.pi - math.asin((unten - cy) / ry)
+    t1 = 2 * math.pi + math.asin((unten - cy) / ry)
+    aussen = [(cx + rx * math.cos(t0 + (t1 - t0) * i / n), cy + ry * math.sin(t0 + (t1 - t0) * i / n))
+              for i in range(n + 1)]
+    xr, xl = 63.8, 36.2
+    pony = [(xr - 0.6, 43.6), (58.6, 40.8), (53.6, 41.6), (48.4, 40.8), (43.2, 41.8), (xl + 0.6, 43.6)]
+    d = (f"M{aussen[0][0]:.1f} {aussen[0][1]:.1f}" + _welle(aussen, (cx, cy), 3.4)
+         + f"Q{xr + 2:.1f} {unten + 1.6:.1f} {xr:.1f} {unten - 0.6:.1f}"
+         + f"C{xr + 0.8:.1f} 51 {xr + 0.8:.1f} 47 {xr - 0.6:.1f} 43.6"
+         + _welle(pony, (50, 30), 2.4)
+         + f"C{xl - 0.8:.1f} 47 {xl - 0.8:.1f} 51 {xl:.1f} {unten - 0.6:.1f}"
+         + f"Q{xl - 2:.1f} {unten + 1.6:.1f} {aussen[0][0]:.1f} {aussen[0][1]:.1f}Z")
+    dunkler = mische(farbe, "#000000", 0.3)
+    boegen = "".join(
+        f'<path d="M{x} {y}c{1.6 * r} -2.2 {4.2 * r} -1.6 {4.4 * r} 0.6" fill="none" '
+        f'stroke="{dunkler}" stroke-width="1.2" stroke-linecap="round"/>'
+        for x, y, r in [(39.5, 33.5, 1), (47, 30.5, 1), (55, 31.2, 1), (60.5, 35.5, 1),
+                        (33.4, 41.5, 1), (66.6, 41.5, -1), (32.8, 49, 1), (67.2, 49, -1)])
+    return _pfad(d, farbe) + boegen
 
 
 def _pferdeschwanz(farbe: str) -> str:
@@ -790,7 +836,7 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
                                 _farbe(aussehen.get("oberteil_farbe2"), FARBEN, None), uid,
                                 aussehen.get("krawatte", "lang"),
                                 _farbe(aussehen.get("oberteil_saum"), FARBEN, None), haut,
-                                aussehen.get("aufdruck"))
+                                aussehen.get("aufdruck"), aussehen.get("aufdruck_farbe"))
         extra = {}                              # "brille:rot" -> {"brille": "rot"}
         for e in extras:
             k, _, v = str(e).partition(":")

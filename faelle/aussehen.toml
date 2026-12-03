@@ -5,7 +5,7 @@
 #   haare    = blond | dunkelblond | rotblond | rot | braun | dunkel | schwarz | grau | weiss
 #   frisur   = kurz | dutt | pferdeschwanz | zopf | bob | lang | mittellang | mittelscheitel |
 #              locken | locken_mittel | locken_lang | struwwel | glatze | keine |
-#              mittel_mann (mittellange Männerfrisur)
+#              mittel_mann (mittellange Männerfrisur) | locken_mann (mittellange Locken)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot"]
 #
@@ -13,7 +13,7 @@
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
 # Skijacke zweifarbig: oberteil_farbe2 = Schulterpasse und Kragen, oberteil_saum = Streifen unten.
 # Weitere Oberteile: oberteil = "blumen" (Blumenmuster, tiefer Ausschnitt); beim Shirt
-# druckt  aufdruck = "TEXT"  Buchstaben auf die Brust.
+# druckt  aufdruck = "TEXT"  Buchstaben auf die Brust (aufdruck_farbe = "bunt" oder eine Farbe).
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano | ouzo
@@ -237,7 +237,7 @@ frisur = "locken"
 [Pete]
 haut = "hell"
 haare = "dunkel"
-frisur = "mittel_mann"
+frisur = "locken_mann"
 
 [Isis]
 haut = "hell"

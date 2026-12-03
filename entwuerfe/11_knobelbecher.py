@@ -25,7 +25,7 @@ HINWEISE = [
     (H.AufObjekt(Pe, "Ba"),
      "Pete saß auf einer Bank."),
     (H.Und([H.NebenObjekt(Is, "Ti"), H.NebenObjekt(Is, "Sh")], Is),
-     "Isis saß direkt neben einem Tisch und direkt neben einem Stehtisch."),
+     "Isis saß zwischen einem Tisch und einem Stehtisch."),
     (H.Und([H.AmRand(Jo), H.Oben(Jo, Go)], Jo),
      "Joni stand am äußeren Rand des Plans, weiter oben als Göpfert."),
     (H.NebenObjekt(Jh, "Sa"),
@@ -40,7 +40,7 @@ LOESUNGSWEG = [
     "Johann befand sich direkt neben dem Spielautomaten, also auf E8 oder F9. Equi war im "
     "Nebenbereich und weiter rechts als Johann. Wäre Johann auf F9, bliebe für Equi nur G9, "
     "in derselben Zeile. Also war Johann auf E8, und Equi war auf F9 oder G9.",
-    "Neben einem Tisch und einem Stehtisch zugleich liegen nur H7 und I7. Isis saß also in "
+    "Zwischen einem Tisch und einem Stehtisch liegen nur H7 und I7. Isis saß also in "
     "Zeile 7. Die Barhocker direkt neben der Theke stehen auf E2, E3, E4, C5 und D5. Spalte E "
     "gehört Johann, also saß Leah auf C5 oder D5, in Zeile 5.",
     "Göpfert tanzte auf einem freien Feld im Hauptraum. Ohne die Zeilen 5 und 7 bleiben F3, "
