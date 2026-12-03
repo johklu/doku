@@ -211,6 +211,49 @@ _STEHTISCH = """
 <ellipse class="k" style="fill:#5b6670" cx="50" cy="86" rx="21" ry="5.5"/>
 <path class="f" style="fill:#f2c14e;fill-opacity:1" d="M58 8h12l-2 19h-8z"/>"""
 
+_GITARRE = """
+<g transform="rotate(-28 50 52)">
+<path style="stroke:#6b4226;stroke-width:7;fill:none" d="M50 33V8"/>
+<path class="k" style="fill:#4a2e1c" d="M44.5 -1h11l-1 11h-9z"/>
+<path d="M43 1.5h-4M43 6h-4M57 1.5h4M57 6h4" style="stroke-width:2.6"/>
+<path class="f" style="fill:#d8893a;fill-opacity:1" d="M50 30C59 30 65 36 65 44C65 49 62.5 52 61 55C68 58 71.5 64 71.5 71C71.5 82 62 89.5 50 89.5C38 89.5 28.5 82 28.5 71C28.5 64 32 58 39 55C37.5 52 35 49 35 44C35 36 41 30 50 30Z"/>
+<circle class="k" style="fill:#3a2418" cx="50" cy="55" r="6.5"/>
+<rect class="k" style="fill:#4a2e1c" x="42" y="73" width="16" height="4" rx="1.5"/>
+<path style="stroke:#f4ecd8;stroke-width:1.2" d="M48 10V74M50 10V74M52 10V74"/>
+</g>"""
+
+_SCHLAGZEUG = """
+<path d="M14 44V92M86 30V92M10 92h8M82 92h8" style="stroke-width:3.4"/>
+<ellipse class="f" style="fill:#e7b73c;fill-opacity:1" cx="14" cy="42" rx="12" ry="3.2"/>
+<ellipse class="f" style="fill:#e7b73c;fill-opacity:1" cx="86" cy="27" rx="13" ry="3.4"/>
+<path class="f" style="fill:#c0392b;fill-opacity:1" d="M24 40h20v13c0 3-20 3-20 0z"/>
+<ellipse class="f" style="fill:#ffffff;fill-opacity:1" cx="34" cy="40" rx="10" ry="3"/>
+<path class="f" style="fill:#c0392b;fill-opacity:1" d="M56 40h20v13c0 3-20 3-20 0z"/>
+<ellipse class="f" style="fill:#ffffff;fill-opacity:1" cx="66" cy="40" rx="10" ry="3"/>
+<circle class="f" style="fill:#c0392b;fill-opacity:1" cx="50" cy="70" r="22"/>
+<circle class="f" style="fill:#ffffff;fill-opacity:1" cx="50" cy="70" r="16"/>
+<path style="stroke:#c0392b;stroke-width:3.2" d="M41 70h18"/>"""
+
+_SPIELAUTOMAT = """
+<path class="f" style="fill:#f2c14e;fill-opacity:1" d="M22 22C22 9 70 9 70 22Z"/>
+<rect class="f" style="fill:#c0392b;fill-opacity:1" x="18" y="22" width="56" height="70" rx="5"/>
+<rect class="f" style="fill:#ffffff;fill-opacity:1" x="25" y="34" width="42" height="22" rx="2"/>
+<path d="M39 34v22M53 34v22" style="stroke-width:2.4"/>
+<text x="32" y="51.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="15" style="fill:#c0392b;stroke:none">7</text>
+<text x="46" y="51.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="15" style="fill:#c0392b;stroke:none">7</text>
+<text x="60" y="51.5" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="15" style="fill:#c0392b;stroke:none">7</text>
+<rect class="k" x="28" y="72" width="36" height="10" rx="2"/>
+<path d="M74 54h7V30" style="stroke-width:4.2"/>
+<circle class="f" style="fill:#e8473a;fill-opacity:1" cx="81" cy="26" r="6"/>"""
+
+_UMZUGSKARTON = """
+<path class="f" style="fill:#ddb57a;fill-opacity:1" d="M12 36L32 22H88L68 36Z"/>
+<path class="f" style="fill:#b08045;fill-opacity:1" d="M68 36L88 22V72L68 88Z"/>
+<rect class="f" style="fill:#c99a5b;fill-opacity:1" x="12" y="36" width="56" height="52"/>
+<path style="stroke:#efe0bf;stroke-width:6;stroke-linecap:butt" d="M50 22L30 36V52"/>
+<rect class="k" x="30" y="44" width="20" height="7" rx="3.5"/>
+<path d="M19 74h12M19 80h8" style="stroke-width:2.4"/>"""
+
 _FAHRRAD = """
 <circle cx="24" cy="66" r="18"/><circle cx="78" cy="66" r="18"/>
 <path style="stroke:#c0392b" d="M24 66l18-30h30l6 30M42 36l14 30h22M56 66L36 26M30 26h14M72 36l-4-12h10"/>
@@ -345,12 +388,22 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     _o("Mi", "Mikroskop", False, "einem Mikroskop", "dem Mikroskop", icon=_MIKROSKOP),
     _o("Th", "Theke", False, "einer Theke", "der Theke", icon=_THEKE),
     _o("Sh", "Stehtisch", False, "einem Stehtisch", "dem Stehtisch", icon=_STEHTISCH),
+    _o("Sa", "Spielautomat", False, "einem Spielautomaten", "dem Spielautomaten",
+       icon=_SPIELAUTOMAT),
+    _o("Uk", "Umzugskarton", False, "einem Umzugskarton", "dem Umzugskarton",
+       icon=_UMZUGSKARTON),
     # besetzbar (hier unten, damit die Reihenfolge oben stabil bleibt)
     _o("Fa", "Fahrrad", True, "einem Fahrrad", "dem Fahrrad",
        "saß auf einem Fahrrad", "saß auf dem Fahrrad", "Niemand saß auf einem Fahrrad.", _FAHRRAD),
     _o("Tr", "Trainerrad", True, "einem Trainerrad", "dem Trainerrad",
        "saß auf einem Trainerrad", "saß auf dem Trainerrad", "Niemand saß auf einem Trainerrad.",
        _TRAINERRAD),
+    _o("Gi", "Gitarre", True, "einer Gitarre", "der Gitarre",
+       "spielte auf einer Gitarre", "spielte auf der Gitarre", "Niemand spielte Gitarre.",
+       _GITARRE),
+    _o("Sg", "Schlagzeug", True, "einem Schlagzeug", "dem Schlagzeug",
+       "saß an einem Schlagzeug", "saß am Schlagzeug", "Niemand saß am Schlagzeug.",
+       _SCHLAGZEUG),
     _o("Wc", "Toilette", True, "einer Toilette", "der Toilette",
        "saß auf einer Toilette", "saß auf der Toilette", "Niemand saß auf einer Toilette.", _TOILETTE),
     # Skipiste
