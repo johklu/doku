@@ -54,7 +54,7 @@ A = { name = "Rote Piste", praep = "auf der Roten Piste", farbe = "#ec9ea2" }
 B = { name = "Schwarze Piste", praep = "auf der Schwarzen Piste", farbe = "#a3a4a4" }
 D = { name = "Lift", praep = "im Lift", farbe = "#8e93e3" }
 E = { name = "Laurins Lounge", praep = "in Laurins Lounge", farbe = "#a89885" }
-F = { name = "Abseits der Pisten", praep = "im Abseits der Pisten", farbe = "#ffffff" }
+F = { name = "Unpräparierter Bereich", praep = "im unpräparierten Bereich", farbe = "#ffffff" }
 
 [[personen]]
 name = "Rüdiger"
@@ -89,7 +89,7 @@ aussehen = { oberteil = "jacke", oberteil_farbe = "lachs", helm = "weiss" }
 [[personen]]
 name = "Carli"
 bereich = "E"
-aussehen = { oberteil = "jacke", oberteil_farbe = "gruen", helm = "schwarz" }
+aussehen = { oberteil = "jacke", oberteil_farbe = "#33907f", oberteil_saum = "dunkelgrau", helm = "schwarz" }   # gedecktes Türkisgrün, unten dunkelgrau
 
 [[personen]]
 name = "Ralf"

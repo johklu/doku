@@ -10,6 +10,7 @@
 #
 # Kleidung steht in der Fall-Datei (kleidung = "trikot" | "anzug" | "kittel" | "bunt" ...),
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
+# Skijacke zweifarbig: oberteil_farbe2 = Schulterpasse und Kragen, oberteil_saum = Streifen unten.
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano

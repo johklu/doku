@@ -21,7 +21,7 @@ HINWEISE = [
     (H.Schraeg(Da, Ra),
      "Daniela und Ralf befanden sich schräg nebeneinander."),
     (H.Und([H.ImBereich(Mo, "F"), H.Allein(Mo)], Mo),
-     "Moritz war im Abseits der Pisten und hatte den Bereich für sich allein."),
+     "Moritz war als Einziger im unpräparierten Bereich unterwegs."),
     (H.AufObjekt(Ju, "Ba"),
      "Jule saß auf einer Bank."),
     (H.NebenObjekt(Br, "Sk"),
@@ -35,20 +35,21 @@ HINWEISE = [
 ]
 
 LOESUNGSWEG = [
-    "Ralf stand auf einer Schanze, also auf A6 oder H8. A6 liegt im Abseits der Pisten, "
-    "das Moritz für sich allein hatte. Also stand Ralf auf H8.",
+    "Ralf stand auf einer Schanze, also auf A6 oder H8. A6 liegt im unpräparierten "
+    "Bereich, und dort war nur Moritz unterwegs. Also stand Ralf auf H8.",
     "Leah saß auf I7 oder I8. I8 liegt in Ralfs Zeile, also saß sie auf I7. Daniela stand "
     "schräg neben Ralf auf der Schwarzen Piste, auf G7 oder G9. Zeile 7 gehört Leah, also "
     "stand Daniela auf G9.",
-    "In Spalte A gibt es nur Felder im Abseits, und dort war nur Moritz. Er stand also auf "
-    "A5 oder A6, denn die Zeilen 7 und 8 sind belegt.",
+    "Spalte A gehört ganz zum unpräparierten Bereich. Dessen übrige Felder liegen in den "
+    "Zeilen 8 und 9 oder in den Spalten H und I, sind also nicht mehr frei. Moritz stand "
+    "also in Spalte A, auf A5 oder A6, und sonst war dort nichts, auch nicht der Oregano.",
     "Die Zeilen 1 und 2 gehören ganz zur Lounge. Dort waren Jule und Carli, und bei zwei "
     "Personen kann der Oregano nicht liegen. Jule saß also auf F1, D2 oder F2. Carli stand "
     "auf D1 oder C2, denn die Spalten G, H und I sind vergeben.",
     "Britta stand auf C3 oder B4, denn D8 und H9 liegen in Ralfs Zeile und Spalte. Rüdiger "
     "stand auf D4, E3 oder D5. E6 ist zu tief, weil Moritz höchstens in Zeile 6 stand.",
-    "Auf der Schwarzen Piste waren schon Ralf und Daniela, und das Abseits gehörte Moritz "
-    "allein. Der Oregano lag also auf der Roten Piste bei Britta oder im Lift bei Leah.",
+    "Auf der Schwarzen Piste waren schon Ralf und Daniela. Der Oregano lag also auf der "
+    "Roten Piste bei Britta oder im Lift bei Leah.",
     "Angenommen, Moritz stand auf A5. Dann stand Rüdiger weiter oben auf D4 oder E3, also "
     "mit Britta auf der Roten Piste, und der Oregano passte dort nicht mehr hin. Zeile 6 "
     "bliebe leer: Auf die Schwarze Piste passt nur Rüdiger, und G6, H6 und I6 liegen in den "

@@ -90,7 +90,7 @@ SCHULTER = "M5 114C7 90 25 79.8 40 78.5L60 78.5C75 79.8 93 90 95 114Z"
 
 
 def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
-              krawatte: str = "lang") -> tuple[str, str]:
+              krawatte: str = "lang", saum: str | None = None) -> tuple[str, str]:
     """Kleidung am Oberkörper. Liefert (unter dem Hals, über dem Hals): Kragen und
     Krawatte müssen nach dem Hals gezeichnet werden."""
     clip = f"ok{uid}"
@@ -164,6 +164,12 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                       f'C80 85.5 66 89 50 89C34 89 20 85.5 0 88.5Z" fill="{farbe2}"/></g>'
                       + _pfad(SCHULTER, "none")
                       + '<path d="M14 88.6C30 85.8 40 89 50 89C60 89 70 85.8 86 88.6" fill="none" class="l"/>')
+        if saum:                         # andersfarbiger Streifen am unteren Rand der Jacke
+            unten += (f'<defs><clipPath id="s{clip}"><path d="{SCHULTER}"/></clipPath></defs>'
+                      f'<g clip-path="url(#s{clip})"><path d="M0 91.8C20 89.2 35 90.6 50 90.6'
+                      f'C65 90.6 80 89.2 100 91.8L100 116L0 116Z" fill="{saum}"/>'
+                      '<path d="M0 91.8C20 89.2 35 90.6 50 90.6C65 90.6 80 89.2 100 91.8" fill="none" class="l"/>'
+                      '</g>' + _pfad(SCHULTER, "none"))
         unten += (f'<path d="M50 84L50 114" stroke="{naht}" stroke-width="1.6"/>'
                   f'<rect x="48.6" y="86.5" width="2.8" height="4.2" rx="1" fill="{naht}"/>')
         kragen = farbe2 or grund
@@ -695,7 +701,8 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         unten, oben = _oberteil(aussehen.get("oberteil", "shirt"),
                                 _farbe(aussehen.get("oberteil_farbe"), FARBEN, None),
                                 _farbe(aussehen.get("oberteil_farbe2"), FARBEN, None), uid,
-                                aussehen.get("krawatte", "lang"))
+                                aussehen.get("krawatte", "lang"),
+                                _farbe(aussehen.get("oberteil_saum"), FARBEN, None))
         extra = {}                              # "brille:rot" -> {"brille": "rot"}
         for e in extras:
             k, _, v = str(e).partition(":")
