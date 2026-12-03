@@ -211,6 +211,12 @@ _STEHTISCH = """
 <ellipse class="k" style="fill:#5b6670" cx="50" cy="86" rx="21" ry="5.5"/>
 <path class="f" style="fill:#f2c14e;fill-opacity:1" d="M58 8h12l-2 19h-8z"/>"""
 
+_BARHOCKER = """
+<path style="stroke-width:5.5" d="M29 31L18 92M71 31L82 92M50 36V95"/>
+<path style="stroke:#8b949c;stroke-width:4.5" d="M20.5 67a29.5 7 0 1 0 59 0a29.5 7 0 1 0 -59 0z"/>
+<path class="f" style="fill:#a8402f;fill-opacity:1" d="M20 19v9a30 8 0 0 0 60 0v-9z"/>
+<path class="f" style="fill:#d9604c;fill-opacity:1" d="M20 19a30 8 0 1 0 60 0a30 8 0 1 0 -60 0z"/>"""
+
 _GITARRE = """
 <g transform="rotate(-28 50 52)">
 <path style="stroke:#6b4226;stroke-width:7;fill:none" d="M50 33V8"/>
@@ -406,6 +412,9 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
        _SCHLAGZEUG),
     _o("Wc", "Toilette", True, "einer Toilette", "der Toilette",
        "saß auf einer Toilette", "saß auf der Toilette", "Niemand saß auf einer Toilette.", _TOILETTE),
+    _o("Bh", "Barhocker", True, "einem Barhocker", "dem Barhocker",
+       "saß auf einem Barhocker", "saß auf dem Barhocker", "Niemand saß auf einem Barhocker.",
+       _BARHOCKER),
     # Skipiste
     _o("Sk", "Schneekanone", False, "einer Schneekanone", "der Schneekanone", icon=_SCHNEEKANONE),
     _o("Sm", "Schneemann", False, "einem Schneemann", "dem Schneemann", icon=_SCHNEEMANN),
