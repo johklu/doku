@@ -187,3 +187,30 @@ bart = "voll"
 
 [Ottakringer]
 bild = "ottakringer"
+
+# --- Fall 9: Breibi ---
+[Britta]
+haut = "hell"
+haare = "blond"
+frisur = "pferdeschwanz"
+extras = ["brille"]
+
+[Biggi]
+haut = "hell"
+haare = "blond"
+frisur = "mittellang"
+extras = ["brille"]
+
+[Peter]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+extras = ["brille"]
+
+[Melina]
+haut = "hell"
+haare = "schwarz"
+frisur = "locken_lang"
+
+[Ozzy]
+bild = "hund"

@@ -182,6 +182,28 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
         oben = (_pfad("M42.4 77.2L49.6 83.4L44.6 88.6Z", grund)
                 + _pfad("M57.6 77.2L50.4 83.4L55.4 88.6Z", grund))
         return unten, oben
+    if art == "hemd_offen":              # offenes, buntes Hemd über weißem T-Shirt
+        grund = farbe or "#1f8fa8"
+        tshirt = farbe2 or "#fbfbf8"
+        links = "M5 114C7 90 25 79.8 40 78.5L42.6 79.4L44.4 96L43.4 114Z"
+        rechts = "M95 114C93 90 75 79.8 60 78.5L57.4 79.4L55.6 96L56.6 114Z"
+        muster = "".join(
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
+            for x, y, r, c in [(14, 104, 2.6, "#f2c14e"), (22, 95, 2.2, "#e8473a"), (31, 88, 2.4, "#ffffff"),
+                               (36, 101, 2.6, "#e8473a"), (27, 108, 2.2, "#ffffff"), (39, 92, 2, "#f2c14e"),
+                               (86, 104, 2.6, "#e8473a"), (78, 95, 2.2, "#f2c14e"), (69, 88, 2.4, "#ffffff"),
+                               (64, 101, 2.6, "#f2c14e"), (73, 108, 2.2, "#e8473a"), (61, 92, 2, "#ffffff"),
+                               (20, 86, 1.8, "#7bd389"), (80, 86, 1.8, "#7bd389"), (33, 111, 1.8, "#7bd389"),
+                               (67, 111, 1.8, "#7bd389")])
+        unten = (_pfad(SCHULTER, tshirt)
+                 + '<path d="M44.6 79.6Q50 85.6 55.4 79.6" fill="none" stroke="#b9b9b4" stroke-width="1.4"/>'
+                 + f'<defs><clipPath id="{clip}"><path d="{links}"/><path d="{rechts}"/></clipPath></defs>'
+                 + _pfad(links, grund, linie=False) + _pfad(rechts, grund, linie=False)
+                 + f'<g clip-path="url(#{clip})">{muster}</g>'
+                 + _pfad(links, "none") + _pfad(rechts, "none"))
+        oben = (_pfad("M40.6 77.6L45.4 88.6L36 85.4Z", grund)
+                + _pfad("M59.4 77.6L54.6 88.6L64 85.4Z", grund))
+        return unten, oben
     # einfaches Shirt
     grund = farbe or KLEIDUNG
     return (_pfad(SCHULTER, grund)
@@ -209,6 +231,14 @@ def _haare_hinten(frisur: str, farbe: str) -> str:
     if frisur == "mittellang":   # endet knapp über den Schultern, auch hinter dem Hals
         return _pfad("M29.2 75.5C25.8 57 27.4 32 50 25.5C72.6 32 74.2 57 70.8 75.5"
                      "C63.5 78.8 36.5 78.8 29.2 75.5Z", farbe)
+    if frisur == "locken_lang":  # lockige Mähne bis auf die Schultern
+        rand = [(27.6, 76), (25.4, 68.4), (24.6, 60.4), (25.2, 52.2), (27, 44.2), (30.2, 37), (34.6, 31),
+                (72.4, 76), (74.6, 68.4), (75.4, 60.4), (74.8, 52.2), (73, 44.2), (69.8, 37), (65.4, 31),
+                (33.6, 80), (66.4, 80)]
+        teile = [f'<circle cx="{x}" cy="{y}" r="6" fill="{farbe}" class="l"/>' for x, y in rand]
+        teile.append(_pfad("M28.6 77C26.4 58 27.6 34 50 27C72.4 34 73.6 58 71.4 77"
+                           "C64 82 36 82 28.6 77Z", farbe, linie=False))
+        return "".join(teile)
     if frisur == "mittelscheitel":
         return _pfad("M31 60C28.5 47 30 32 50 26C70 32 71.5 47 69 60"
                      "C66 61.5 63.5 60 63 57L37 57C36.5 60 34 61.5 31 60Z", farbe)
@@ -258,7 +288,7 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
                         "C53.6 36.4 50.8 33 50 28.8Z", farbe)
                 + _pfad("M32.8 48C31.6 52.5 31.8 56.5 33 59.5L37 58.5C36 55.5 36 52 36.8 49Z", farbe)
                 + _pfad("M67.2 48C68.4 52.5 68.2 56.5 67 59.5L63 58.5C64 55.5 64 52 63.2 49Z", farbe))
-    if frisur == "locken":
+    if frisur in ("locken", "locken_lang"):
         punkte = [(34.8, 44), (35.6, 37.2), (39.6, 31.4), (45, 27.8), (50.6, 26.6),
                   (56.2, 27.8), (61.2, 31.4), (64.6, 37.2), (65.4, 44)]
         teile = [_pfad("M34 47C33 34 40 27.5 50 27.5C60 27.5 67 34 66 47"
@@ -558,9 +588,33 @@ def _bild_ottakringer(uid: str) -> str:
             + f'<circle cx="50" cy="72.2" r="5.9" fill="none" stroke="{tinte}" stroke-width="3.3"/>')
 
 
+def _bild_hund(uid: str) -> str:
+    """Kleiner Golden Retriever: Kopf mit Schlappohren, Schnauze, Nase, rotes Halsband."""
+    fell, dunkel, hell, nase = "#e3a94e", "#c4872f", "#f5d595", "#1d1b18"
+    return (_pfad("M14 104C16 82 31 71 50 71C69 71 84 82 86 104Z", fell)
+            + _pfad("M37 104C37 90 43 82 50 82C57 82 63 90 63 104Z", hell, linie=False)
+            + _pfad("M31.5 70.5C41 76.5 59 76.5 68.5 70.5L67.8 77C58 83 42 83 32.2 77Z", "#d7322b")
+            + '<circle cx="50" cy="82.4" r="3.4" fill="#f2c14e" class="l"/>'
+            + _pfad("M50 20C34.5 20 27 32 27 45.5C27 59 36 69.5 50 69.5C64 69.5 73 59 73 45.5"
+                    "C73 32 65.5 20 50 20Z", fell)
+            + _pfad("M33 27.5C24 28 18.5 37 19.2 49.5C19.8 59.4 24.6 65 29.4 63.4"
+                    "C32.6 55 32 42 35.6 31.4Z", dunkel)
+            + _pfad("M67 27.5C76 28 81.5 37 80.8 49.5C80.2 59.4 75.4 65 70.6 63.4"
+                    "C67.4 55 68 42 64.4 31.4Z", dunkel)
+            + _pfad("M38 55C38 47 43.5 43.5 50 43.5C56.5 43.5 62 47 62 55C62 62.5 56.5 66.5 50 66.5"
+                    "C43.5 66.5 38 62.5 38 55Z", hell)
+            + _pfad("M44.6 48.8C44.6 46.2 55.4 46.2 55.4 48.8C55.4 51.8 52.2 54.4 50 54.4"
+                    "C47.8 54.4 44.6 51.8 44.6 48.8Z", nase)
+            + '<ellipse cx="48.2" cy="48" rx="2" ry="1" fill="#ffffff" fill-opacity=".5"/>'
+            + f'<path d="M50 54.4L50 58.2M50 58.2C48.2 60.6 45.2 60.8 43.6 58.6M50 58.2'
+              f'C51.8 60.6 54.8 60.8 56.4 58.6" fill="none" stroke="{nase}" stroke-width="1.5" '
+              f'stroke-linecap="round"/>'
+            + _pfad("M47.4 59.6C47.4 64.4 52.6 64.4 52.6 59.6C51 60.6 49 60.6 47.4 59.6Z", "#ef8a9a"))
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
-          "ottakringer": _bild_ottakringer}
+          "ottakringer": _bild_ottakringer, "hund": _bild_hund}
 
 
 # ---------------------------------------------------------------------------
@@ -596,7 +650,7 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         bedeckt = any(k in extra for k in ("cap", "kopftuch", "zylinder"))
         teile.append('<g transform="translate(-4 -10.8) scale(1.08)">')   # Kopf und Oberkörper
         if not helm:
-            if frisur in ("bob", "mittelscheitel", "lang", "mittellang"):
+            if frisur in ("bob", "mittelscheitel", "lang", "mittellang", "locken_lang"):
                 teile.append(_haare_hinten(frisur, haar))   # hinter Hals und Schultern
             if frisur == "pferdeschwanz":
                 teile.append(_pferdeschwanz(haar))

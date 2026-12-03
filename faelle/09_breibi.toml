@@ -1,0 +1,102 @@
+# Fall 09: Die Leinen sind los (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 9
+titel = "Die Leinen sind los"
+ort = "Breibi"
+schwierigkeit = "schwer"
+seed = 1
+kleidung = "bunt"          # Familientreffen: bunte Oberteile
+
+frage = "Wer hat Ozzy in die Wohnung gelassen?"
+tat = "hat Ozzy hereingelassen"
+
+intro = """
+Familientreffen in der Breibi. Leah hat angekündigt, ihr legendäres Risotto zu machen.
+Dementsprechend groß ist der Andrang. Bevor die zweite Flasche Wein vollends verkocht
+ist, hallt auf einmal ein komisches Geräusch durch die Räume der Breibi: „Wuff, wuff!“
+Nanu?! Ist das etwa ein Hundebellen??? Unmöglich! Wo sollte das denn herkommen, und
+wer sollte hier denn bitte einen Hund mitgebracht haben?
+"""
+
+plan = """
+AAGGGGGFF
+AAGGGGGFF
+AAGGGGGFF
+AAGGGGGFF
+CCCCCCCCC
+BBBCDIEEE
+BBBCDDEEE
+BBBHDDEEE
+BBBHDDEEE
+"""
+
+objekte = """
+Sd Gi St St .. .. Sr@1 .. Sr
+Si .. Ti> Ti< St .. Sov Be>@2 Be<
+Rg .. Fe .. .. .. So^ Be>@2 Be<
+Gi .. Wb Km .. .. Se@1 .. ..
+.. .. .. .. .. .. .. .. ..
+Sr .. .. .. Wa .. Kü .. Tiv
+Sov@2 .. Rg .. .. Rg He .. Ti^
+So^ .. Si Wa .. Bwv@2 Wa Bh ..
+Sr .. Sd Wc Du Bw^ .. Ti> Ti<
+"""
+
+[bereiche]
+A = { name = "Stephans Arbeitszimmer", praep = "in Stephans Arbeitszimmer", farbe = "#f3d3cd" }
+B = { name = "Brittas Arbeitszimmer", praep = "in Brittas Arbeitszimmer", farbe = "#f0e0ae" }
+C = { name = "Flur", praep = "im Flur", farbe = "#eeca8f" }
+D = { name = "Bad", praep = "im Bad", farbe = "#75b6e5" }
+F = { name = "Schlafzimmer", praep = "im Schlafzimmer", farbe = "#f6dcc0" }
+G = { name = "Wohnzimmer", praep = "im Wohnzimmer", farbe = "#99eac2" }
+E = { name = "Küche", praep = "in der Küche", farbe = "#cfeae6" }
+H = { name = "Toilette", praep = "in der Toilette", farbe = "#80caff" }
+I = { name = "Abstellkammer", praep = "in der Abstellkammer", farbe = "#74b6e5", gesperrt = true }
+
+[[personen]]
+name = "Britta"
+bereich = "G"
+
+[[personen]]
+name = "Stephan"
+bereich = "A"
+
+[[personen]]
+name = "Carli"
+bereich = "E"
+
+[[personen]]
+name = "Leah"
+bereich = "B"
+
+[[personen]]
+name = "Biggi"
+bereich = "G"
+aussehen = { oberteil = "shirt", oberteil_farbe = "gelb" }
+
+[[personen]]
+name = "Peter"
+bereich = "D"
+aussehen = { oberteil = "hemd_offen", oberteil_farbe = "#1f8fa8" }
+
+[[personen]]
+name = "Melina"
+bereich = "G"
+
+[[personen]]
+name = "Johann"
+bereich = "C"
+
+[opfer]
+name = "Ozzy"
+bereich = "B"
+nominativ = "Ozzy"
+dativ = "Ozzy"
+akkusativ = "Ozzy"
+
+[stil]
+akzent = "#b8741a"           # Golden-Retriever-Gold
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
