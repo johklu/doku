@@ -493,7 +493,7 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .akte { font-family: var(--titel), monospace; color: var(--akzent); letter-spacing: .12em;
         text-transform: uppercase; font-size: 10.5pt; }
 h1 { font-family: var(--titel), monospace; font-weight: 400; font-size: 27pt;
-     margin: 1mm 0 0; line-height: 1.1; }
+     margin: 1mm 0 0; line-height: 1.1; text-wrap: balance; }
 .ort { font-style: italic; font-size: 12pt; margin-top: 1mm; }
 h2 { font-family: var(--titel), monospace; font-weight: 400; font-size: 14pt;
      margin: 5mm 0 2mm; letter-spacing: .04em; }

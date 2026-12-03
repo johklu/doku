@@ -1,0 +1,110 @@
+# Fall 11: Ich trink Ouzo und was trinkst du so? (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 11
+titel = "Ich trink Ouzo und was trinkst du so?"
+ort = "Zum Knobelbecher"
+schwierigkeit = "mittel"
+seed = 1
+
+frage = "Wer hat die Ouzo-Flasche zerstört?"
+tat = "hat den Ouzo fallen gelassen"
+
+intro = """
+Uschi hat an diesem Samstagabend (wie immer) alles unter Kontrolle. Während sie die
+Flirt-Versuche der Gäste links liegen lässt, zapft sie ein Kölsch nach dem anderen wie aus
+dem Lehrbuch, und nebenbei betreut sie auch noch ihre Stammgäste mit stets klugem Rat.
+Doch der Spaß ist vorbei, als es immer mehr Beschwerden gibt: Überall liegen Glassplitter
+herum, und es riecht nach Anis. Sofort ist klar: Jemand hat sich am Ouzo vergangen.
+Zuzutrauen wäre es ihnen allen: Göpfert könnte die Flasche bei einem Hüftschwung
+versehentlich heruntergeschmissen haben. Johann hasst das Zeug und kann es nicht
+ausstehen, dass seine Freunde ihn immer bestellen. Pete und Joni könnten ihn getrunken und
+die Flasche im Nachhinein zerstört haben, um ihre Spuren zu verwischen. Isis und Leah
+haben schon den ganzen Abend auf die Berliner Luft geschielt. Equi könnte aus Angst
+gehandelt haben, weil er ständig die Würfel fallen lässt. Oder war es Uschi, die statt des
+Ouzos lieber ihren Selbstgebrannten an die Leute bringen will?
+"""
+
+plan = """
+EAAAACCCC
+EAAAACCCC
+EAAAACCCC
+EAAAACCCC
+EAAAACCCC
+EEAAACCCC
+DDDDDCCCC
+DDDDDDCCC
+DDDDDDDFF
+"""
+
+objekte = """
+.. Sr .. Th .. Ba Ba Ba Ba
+.. Kü .. Th Bh Ba@3 Ti> Ti< Ba@1
+.. Th .. Th Bh .. .. St St
+.. Ba@3 Th Th Bh .. St Ti> Ti<
+.. Ba@3 Bh Bh .. .. .. St St
+Te> Te< .. .. .. .. St Ti> Ti<
+Fe .. .. Bh .. .. .. Bh Bh
+.. Bh Bh Sh Bh Sa Bh Sh Sh
+Bh Sh Bh Sh Bh .. .. .. ..
+"""
+
+[stil]
+akzent = "#1d5b9e"           # Ouzo-Blau
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Theke", praep = "an der Theke", farbe = "#f3d3cd" }
+C = { name = "Hauptraum", praep = "im Hauptraum", farbe = "#d3e0ee" }
+D = { name = "Nebenbereich", praep = "im Nebenbereich", farbe = "#cde5bf" }
+E = { name = "Treppen", praep = "auf den Treppen", farbe = "#e2d4ef" }
+F = { name = "Eingang", praep = "im Eingang", farbe = "#f6dcc0", gesperrt = true }
+
+[[personen]]
+name = "Uschi"
+bereich = "A"
+aussehen = { oberteil = "blumen", oberteil_farbe = "#e0607e" }   # tiefer Ausschnitt, blumig
+
+[[personen]]
+name = "Göpfert"
+bereich = "C"
+aussehen = { oberteil = "shirt", oberteil_farbe = "gruen", aufdruck = "KÖLN" }
+
+[[personen]]
+name = "Pete"
+bereich = "C"
+aussehen = { oberteil = "shirt", oberteil_farbe = "weiss" }
+
+[[personen]]
+name = "Isis"
+bereich = "C"
+aussehen = { oberteil = "shirt", oberteil_farbe = "schwarz" }
+
+[[personen]]
+name = "Joni"
+bereich = "E"
+aussehen = { oberteil = "shirt", oberteil_farbe = "weiss" }
+
+[[personen]]
+name = "Johann"
+bereich = "D"
+aussehen = { oberteil = "shirt", oberteil_farbe = "weiss" }
+
+[[personen]]
+name = "Leah"
+bereich = "A"
+aussehen = { oberteil = "shirt", oberteil_farbe = "schwarz" }
+
+[[personen]]
+name = "Equi"
+bereich = "D"
+aussehen = { oberteil = "hemd", oberteil_farbe = "blau" }
+
+[opfer]
+name = "Ouzo"
+bereich = "E"
+nominativ = "der Ouzo"
+dativ = "dem Ouzo"
+akkusativ = "den Ouzo"

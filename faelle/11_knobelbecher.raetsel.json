@@ -1,0 +1,148 @@
+{
+  "fall": "11_knobelbecher.toml",
+  "titel": "Ich trink Ouzo und was trinkst du so?",
+  "gespeichert": "2026-12-03",
+  "uebeltaeter": "Joni",
+  "loesung": {
+    "Uschi": "C1",
+    "Göpfert": "F4",
+    "Pete": "I2",
+    "Isis": "H7",
+    "Joni": "A3",
+    "Johann": "E8",
+    "Leah": "D5",
+    "Equi": "G9",
+    "Ouzo": "B6"
+  },
+  "proben": 1,
+  "hinweise": [
+    {
+      "typ": "Oben",
+      "p": "Uschi",
+      "q": "Pete",
+      "umgekehrt": false,
+      "text": "Uschi stand weiter oben als Pete."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Göpfert",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Göpfert",
+          "b": "C"
+        },
+        {
+          "typ": "NichtAufObjekt",
+          "p": "Göpfert",
+          "k": "Ba"
+        },
+        {
+          "typ": "NichtAufObjekt",
+          "p": "Göpfert",
+          "k": "St"
+        },
+        {
+          "typ": "NichtAufObjekt",
+          "p": "Göpfert",
+          "k": "Bh"
+        }
+      ],
+      "text": "Göpfert tanzte im Hauptraum und saß weder auf einer Bank noch auf einem Stuhl oder Barhocker."
+    },
+    {
+      "typ": "AufObjekt",
+      "p": "Pete",
+      "k": "Ba",
+      "text": "Pete saß auf einer Bank."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Isis",
+      "teile": [
+        {
+          "typ": "NebenObjekt",
+          "p": "Isis",
+          "k": "Ti"
+        },
+        {
+          "typ": "NebenObjekt",
+          "p": "Isis",
+          "k": "Sh"
+        }
+      ],
+      "text": "Isis saß direkt neben einem Tisch und direkt neben einem Stehtisch."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Joni",
+      "teile": [
+        {
+          "typ": "AmRand",
+          "p": "Joni",
+          "ja": true
+        },
+        {
+          "typ": "Oben",
+          "p": "Joni",
+          "q": "Göpfert",
+          "umgekehrt": false
+        }
+      ],
+      "text": "Joni stand am äußeren Rand des Plans, weiter oben als Göpfert."
+    },
+    {
+      "typ": "NebenObjekt",
+      "p": "Johann",
+      "k": "Sa",
+      "text": "Johann befand sich direkt neben dem Spielautomaten."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Leah",
+      "teile": [
+        {
+          "typ": "AufObjekt",
+          "p": "Leah",
+          "k": "Bh"
+        },
+        {
+          "typ": "NebenObjekt",
+          "p": "Leah",
+          "k": "Th"
+        }
+      ],
+      "text": "Leah saß auf einem Barhocker direkt neben der Theke."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Equi",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Equi",
+          "b": "D"
+        },
+        {
+          "typ": "Links",
+          "p": "Johann",
+          "q": "Equi",
+          "umgekehrt": true
+        }
+      ],
+      "text": "Equi war im Nebenbereich, weiter rechts als Johann."
+    }
+  ],
+  "loesungsweg": [
+    "Johann befand sich direkt neben dem Spielautomaten, also auf E8 oder F9. Equi war im Nebenbereich und weiter rechts als Johann. Wäre Johann auf F9, bliebe für Equi nur G9, in derselben Zeile. Also war Johann auf E8, und Equi war auf F9 oder G9.",
+    "Neben einem Tisch und einem Stehtisch zugleich liegen nur H7 und I7. Isis saß also in Zeile 7. Die Barhocker direkt neben der Theke stehen auf E2, E3, E4, C5 und D5. Spalte E gehört Johann, also saß Leah auf C5 oder D5, in Zeile 5.",
+    "Göpfert tanzte auf einem freien Feld im Hauptraum. Ohne die Zeilen 5 und 7 bleiben F3, G3, F4 und F6. Göpfert und Equi teilen sich also die Spalten F und G.",
+    "Pete saß auf einer Bank. Ohne die Spalten F und G und ohne Zeile 5 bleiben H1, I1, I2 und B4.",
+    "Angenommen, Pete saß auf B4. Dann wären an der Theke (Leah, Pete), im Hauptraum (Göpfert, Isis) und im Nebenbereich (Johann, Equi) je zwei Personen. Der Ouzo müsste also auf den Treppen liegen, mit genau einer Person dazu. Die Treppen bestehen aber nur aus Spalte A und dem Feld B6, und Spalte B gehörte Pete. Für beide wäre dort kein Platz. Also saß Pete nicht auf B4.",
+    "Uschi stand weiter oben als Pete, also saß Pete nicht in Zeile 1, sondern auf I2. Damit saß Isis auf H7, und Uschi stand in Zeile 1, auf A1 oder C1.",
+    "Joni stand weiter oben als Göpfert. Tanzte Göpfert in Zeile 3, bliebe für Joni nur Zeile 1 oder 2, und die sind vergeben. Also tanzte Göpfert auf F4 oder F6, und Equi war auf G9.",
+    "Joni stand weiter oben als Göpfert, also in Zeile 3 oder 4, denn die Zeilen 1, 2 und 5 sind vergeben. Am äußeren Rand sind dort nur A3 und A4 frei, denn I3 liegt in Petes Spalte. Spalte A gehört also Joni. Uschi stand damit auf C1, und Leah saß auf D5.",
+    "Für den Ouzo bleibt nur Spalte B, und dort nur B4 oder B6. B4 liegt an der Theke, wo schon Uschi und Leah waren. Also lag der Ouzo auf B6. Damit tanzte Göpfert auf F4, und Joni stand auf A3.",
+    "Auf den Treppen war außer dem Ouzo nur Joni. Also: Joni hat den Ouzo fallen gelassen!"
+  ]
+}

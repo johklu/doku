@@ -90,7 +90,8 @@ SCHULTER = "M5 114C7 90 25 79.8 40 78.5L60 78.5C75 79.8 93 90 95 114Z"
 
 
 def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
-              krawatte: str = "lang", saum: str | None = None) -> tuple[str, str]:
+              krawatte: str = "lang", saum: str | None = None, haut: str | None = None,
+              aufdruck: str | None = None) -> tuple[str, str]:
     """Kleidung am Oberkörper. Liefert (unter dem Hals, über dem Hals): Kragen und
     Krawatte müssen nach dem Hals gezeichnet werden."""
     clip = f"ok{uid}"
@@ -210,11 +211,51 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
         oben = (_pfad("M40.6 77.6L45.4 88.6L36 85.4Z", grund)
                 + _pfad("M59.4 77.6L54.6 88.6L64 85.4Z", grund))
         return unten, oben
+    if art == "blumen":                  # Oberteil mit Blumenmuster und tiefem V-Ausschnitt
+        grund = farbe or "#e0607e"
+        blatt = "#5f9b4c"
+        bluete = farbe2 or "#fff6ee"
+        mitte = "#f2c14e"
+        teile = []
+        for i, (x, y, r) in enumerate([(13, 101, 3.4), (22, 91.5, 3), (30.5, 103, 3.4), (37.5, 92.5, 2.6),
+                                       (87, 101, 3.4), (78, 91.5, 3), (69.5, 103, 3.4), (62.5, 92.5, 2.6),
+                                       (18, 111, 2.8), (82, 111, 2.8), (43, 110, 2.6), (57, 110, 2.6),
+                                       (29.5, 84.8, 2.2), (70.5, 84.8, 2.2)]):
+            teile.append(f'<ellipse cx="{x + r * .9:.1f}" cy="{y + r * .75:.1f}" rx="{r * .62:.2f}" '
+                         f'ry="{r * .3:.2f}" fill="{blatt}" transform="rotate({35 if i % 2 else -35} '
+                         f'{x + r * .9:.1f} {y + r * .75:.1f})"/>')
+            for k in range(5):
+                w = math.radians(72 * k + 18 * i)
+                teile.append(f'<circle cx="{x + math.cos(w) * r * .62:.2f}" cy="{y + math.sin(w) * r * .62:.2f}" '
+                             f'r="{r * .5:.2f}" fill="{bluete}"/>')
+            teile.append(f'<circle cx="{x}" cy="{y}" r="{r * .36:.2f}" fill="{mitte}"/>')
+        haut_v = haut or "#f6d4ba"
+        unten = (f'<defs><clipPath id="{clip}"><path d="{SCHULTER}"/></clipPath></defs>'
+                 + _pfad(SCHULTER, grund)
+                 + f'<g clip-path="url(#{clip})">{"".join(teile)}</g>'
+                 + _pfad("M40.2 78.8C43.4 86 46.6 92 50 98.6C53.4 92 56.6 86 59.8 78.8Z", haut_v)
+                 + _pfad(SCHULTER, "none"))
+        return unten, ""
     # einfaches Shirt
     grund = farbe or KLEIDUNG
-    return (_pfad(SCHULTER, grund)
-            + f'<path d="M41.5 79.2Q50 87.6 58.5 79.2" fill="none" '
-              f'stroke="{mische(grund, "#000000", 0.3)}" stroke-width="1.6"/>'), ""
+    shirt = (_pfad(SCHULTER, grund)
+             + f'<path d="M41.5 79.2Q50 87.6 58.5 79.2" fill="none" '
+               f'stroke="{mische(grund, "#000000", 0.3)}" stroke-width="1.6"/>')
+    if aufdruck:                         # Buchstaben auf der Brust
+        hell = _helligkeit(grund) < 0.55
+        schrift = "#ffffff" if hell else "#1d1b18"
+        shirt += (f'<text x="50" y="96.4" text-anchor="middle" font-family="Arial Black, Arial, '
+                  f'Helvetica, sans-serif" font-weight="900" font-size="8.6" fill="{schrift}" '
+                  f'textLength="{min(24, 6.2 * len(aufdruck)):.1f}" lengthAdjust="spacingAndGlyphs">'
+                  f'{aufdruck}</text>')
+    return shirt, ""
+
+
+def _helligkeit(farbe: str) -> float:
+    """Wahrgenommene Helligkeit 0..1 einer Hex-Farbe."""
+    f = farbe.lstrip("#")
+    r, g, b = (int(f[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    return 0.299 * r + 0.587 * g + 0.114 * b
 
 
 def _hals(schatten: str) -> str:
@@ -302,6 +343,15 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
                         "C53.6 36.4 50.8 33 50 28.8Z", farbe)
                 + _pfad("M32.8 48C31.6 52.5 31.8 56.5 33 59.5L37 58.5C36 55.5 36 52 36.8 49Z", farbe)
                 + _pfad("M67.2 48C68.4 52.5 68.2 56.5 67 59.5L63 58.5C64 55.5 64 52 63.2 49Z", farbe))
+    if frisur == "mittel_mann":  # Seitenscheitel, Pony schräg, über den Ohren fransig
+        return (_pfad("M30.8 57.6C28.8 47.6 29.4 37.6 34.6 31.2C38.8 26.2 44.4 24.6 50.6 24.8"
+                      "C57 24.6 62.6 26.4 66.2 31.6C70.8 38 71.2 47.6 69.2 57.6"
+                      "L67.2 55.4L65.8 58.2L64.6 54.6C65.2 51.6 65 48.6 64.2 46.4"
+                      "C63.2 42.6 60.8 40.6 57.6 40C51.8 39.2 45.4 40.4 40.2 36.8"
+                      "C37.4 40 35.8 43.6 35.6 47.4C35.2 49.8 35.2 52.2 35.4 54.6"
+                      "L34.2 58.2L32.8 55.4Z", farbe)
+                + f'<path d="M40.4 36.8C43.4 33 47.6 30.4 52.6 29.2" fill="none" stroke="{dunkler}" '
+                  f'stroke-width="1.3" stroke-linecap="round"/>')
     if frisur in ("locken", "locken_lang", "locken_mittel"):
         punkte = [(34.8, 44), (35.6, 37.2), (39.6, 31.4), (45, 27.8), (50.6, 26.6),
                   (56.2, 27.8), (61.2, 31.4), (64.6, 37.2), (65.4, 44)]
@@ -671,9 +721,46 @@ def _bild_oregano(uid: str) -> str:
     return f'<g transform="rotate(22 50 56)">{streuer}</g>' + flocken
 
 
+def _bild_ouzo(uid: str) -> str:
+    """Ouzo-Flasche mit blau-weißem Etikett und Mäanderband, mit einem Sprung im Glas;
+    davor eine Pfütze und ein paar Scherben."""
+    glas, blau, grau = "#eef6f1", "#1d5b9e", "#7f8d93"
+    maeander = "M37.6 76.2" + "".join("h2.2v-2.6h2.6v2.6" for _ in range(5)) + "h2.2"
+    scherben = "".join(
+        f'<path d="{d}" fill="#ffffff" fill-opacity=".9" stroke="{grau}" stroke-width="1" '
+        f'stroke-linejoin="round"/>'
+        for d in ("M15.8 87.4L20.6 83.6L22.2 88.2Z", "M80.6 84.2L86.4 86.2L82 89.2Z",
+                  "M26.4 93.2L30.8 91.6L30.2 94.6Z", "M70.4 93L74.6 93.8L71.8 95.8Z",
+                  "M76.4 89.6L78.6 88.8L78.2 91Z"))
+    pfuetze = ('<path d="M14 90.2C13 86.6 20 84.6 27 85C33 82.6 41 83.2 46 84C54 82.4 64 83 70 84.6'
+               'C78 83.4 88.4 85.6 87.6 89.6C88.6 93.6 80 95.2 72 94.4C64 96.4 52 96 44 95.2'
+               'C36 96.2 24 95.6 20 93.8C15.6 93.4 13.4 92 14 90.2Z" fill="#c9dfec" fill-opacity=".85"/>'
+               '<path d="M22 88.6C27 87.6 33 87.4 37 88.2M66 87.6C71 87 76 87.4 80 88.4" fill="none" '
+               'stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" stroke-opacity=".9"/>')
+    return ('<g transform="translate(7 5) scale(0.86)">' + pfuetze
+            + _pfad("M45.2 20.5L54.8 20.5L54.8 33.5C54.8 38.5 64.5 40.5 64.5 48.5L64.5 84"
+                    "C64.5 87.6 62 89.5 58 89.5L42 89.5C38 89.5 35.5 87.6 35.5 84L35.5 48.5"
+                    "C35.5 40.5 45.2 38.5 45.2 33.5Z", glas)
+            + _pfad("M44.2 10.5L55.8 10.5L55.8 21.5L44.2 21.5Z", blau)
+            + '<path d="M47 12.6L47 19.4" stroke="#ffffff" stroke-width="1.6" stroke-opacity=".5" '
+              'stroke-linecap="round"/>'
+            + _pfad("M35.5 55L64.5 55L64.5 79.5L35.5 79.5Z", "#ffffff")
+            + f'<path d="M35.5 58.4L64.5 58.4" stroke="{blau}" stroke-width="1.6"/>'
+            + f'<text x="50" y="70" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" '
+              f'font-weight="700" font-size="10" fill="{blau}" textLength="23.5" '
+              f'lengthAdjust="spacingAndGlyphs">OUZO</text>'
+            + f'<path d="{maeander}" fill="none" stroke="{blau}" stroke-width="1.1"/>'
+            + '<path d="M39.6 44L39.6 51.5M39.6 82.5L39.6 85.5M48.2 23L48.2 31" stroke="#ffffff" '
+              'stroke-width="2.6" stroke-linecap="round" stroke-opacity=".95"/>'
+            + f'<path d="M64.2 45.6L58.6 47.4L60.4 50.8L54.6 52L56 54.8" fill="none" stroke="{grau}" '
+              f'stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>'
+            + scherben + '</g>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
-          "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano}
+          "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
+          "ouzo": _bild_ouzo}
 
 
 # ---------------------------------------------------------------------------
@@ -702,7 +789,8 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
                                 _farbe(aussehen.get("oberteil_farbe"), FARBEN, None),
                                 _farbe(aussehen.get("oberteil_farbe2"), FARBEN, None), uid,
                                 aussehen.get("krawatte", "lang"),
-                                _farbe(aussehen.get("oberteil_saum"), FARBEN, None))
+                                _farbe(aussehen.get("oberteil_saum"), FARBEN, None), haut,
+                                aussehen.get("aufdruck"))
         extra = {}                              # "brille:rot" -> {"brille": "rot"}
         for e in extras:
             k, _, v = str(e).partition(":")
