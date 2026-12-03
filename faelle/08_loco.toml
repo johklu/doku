@@ -1,0 +1,96 @@
+# Fall 08: Verrat am Vodka (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 8
+titel = "Verrat am Vodka"
+ort = "Loco"
+schwierigkeit = "leicht"
+seed = 1
+
+frage = "Wer hat das Ottakringer bestellt?"
+tat = "hat das Ottakringer bestellt"
+
+intro = """
+Ein normaler Donnerstag im Jahr 2022 in Wien. Die Gang ist im Loco, wo auch sonst.
+Nachdem zum dritten Mal „Sandstorm“ und „One More Time“ gelaufen sind, muss der
+nächste Vodka-Bull her! Also ab an die Bar und dann schleunigst zurück auf den
+Dancefloor. Doch was ist das??? Da stehen auf einmal nur sechs Vodka-Bull und ein
+Ottakringer am Tisch. Und das, obwohl Vodka-Bull donnerstags nur 3,90 € kostet!
+Wer hat hier den Vodka, das Loco und vor allem die Gang verraten?
+"""
+
+plan = """
+DDCCCCBB
+DDCCCCBB
+DDCCCCCA
+DDCCCCCA
+DDCCCCCA
+DDCCCCCA
+DDCCCCCA
+DDCCCCCA
+"""
+
+objekte = """
+.. Ba Ba .. Bh Ba Wc Wc
+.. Sh Sh Bh Sh Sh Wa Wa
+Th .. Ba@3 Sh Bh Ba@1 Bh ..
+Kü .. .. Bh Sh Bh .. ..
+Th .. .. .. .. .. .. ..
+Kü .. .. .. .. .. .. Tev
+Th Sh .. .. .. .. .. Te^
+Kü Ba@2 Kü Th Th Th Kü ..
+"""
+
+[bereiche]
+A = { name = "Eingangsbereich", praep = "im Eingangsbereich", farbe = "#f3d3cd" }
+B = { name = "Toilette", praep = "in der Toilette", farbe = "#f0e0ae" }
+C = { name = "Club", praep = "im Club", farbe = "#d3e0ee" }
+D = { name = "Bar", praep = "an der Bar", farbe = "#cde5bf" }
+
+[[personen]]
+name = "Robert"
+bereich = "D"
+aussehen = { oberteil = "hemd", oberteil_farbe = "weiss" }
+
+[[personen]]
+name = "Jessica"
+bereich = "C"
+aussehen = { oberteil = "shirt", oberteil_farbe = "schwarz" }
+
+[[personen]]
+name = "Rene"
+bereich = "C"
+aussehen = { oberteil = "hemd", oberteil_farbe = "weiss" }
+
+[[personen]]
+name = "Leah"
+bereich = "C"
+aussehen = { oberteil = "shirt", oberteil_farbe = "schwarz" }
+
+[[personen]]
+name = "Bianca"
+bereich = "C"
+aussehen = { oberteil = "shirt", oberteil_farbe = "schwarz" }
+
+[[personen]]
+name = "Richter"
+bereich = "A"
+aussehen = { oberteil = "hemd", oberteil_farbe = "blau" }
+
+[[personen]]
+name = "Jakob"
+bereich = "B"
+aussehen = { oberteil = "shirt", oberteil_farbe = "schwarz" }
+
+[opfer]
+name = "Ottakringer"
+bereich = "D"
+nominativ = "das Ottakringer"
+dativ = "dem Ottakringer"
+akkusativ = "das Ottakringer"
+
+[stil]
+akzent = "#6b2a8a"           # Club-Lila
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"

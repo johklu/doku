@@ -156,3 +156,34 @@ frisur = "lang"
 
 ["Öl"]
 bild = "oel"
+
+# --- Fall 8: Loco (Oberteile stehen in der Fall-Datei) ---
+[Robert]
+haut = "hell"
+haare = "blond"
+frisur = "kurz"
+
+[Rene]
+haut = "hell"
+haare = "schwarz"
+frisur = "kurz"
+
+[Bianca]
+haut = "hell"
+haare = "braun"
+frisur = "lang"
+extras = ["brille"]
+
+[Richter]
+haut = "hell"
+haare = "schwarz"
+frisur = "kurz"
+
+[Jakob]
+haut = "hell"
+haare = "rot"
+frisur = "kurz"
+bart = "voll"
+
+[Ottakringer]
+bild = "ottakringer"

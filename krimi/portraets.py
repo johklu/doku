@@ -171,6 +171,17 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                       "C59.1 79.8 59.2 76.8 58.6 73.2Q50 77 41.4 73.2Z", kragen)
                 + f'<path d="M50 77L50 84.8" stroke="{naht}" stroke-width="1.4"/>')
         return unten, oben
+    if art == "hemd":                    # Hemd mit spitzem Kragen und Knopfleiste
+        grund = farbe or "#fbfbf8"
+        naht = mische(grund, "#000000", 0.32)
+        knoepfe = "".join(f'<circle cx="50" cy="{y}" r="1.35" fill="{naht}"/>'
+                          for y in (92.5, 100, 107.5))
+        unten = (_pfad(SCHULTER, grund)
+                 + f'<path d="M50 84.5L50 114" stroke="{naht}" stroke-width="1.2"/>'
+                 + knoepfe)
+        oben = (_pfad("M42.4 77.2L49.6 83.4L44.6 88.6Z", grund)
+                + _pfad("M57.6 77.2L50.4 83.4L55.4 88.6Z", grund))
+        return unten, oben
     # einfaches Shirt
     grund = farbe or KLEIDUNG
     return (_pfad(SCHULTER, grund)
@@ -527,8 +538,30 @@ def _bild_oel(uid: str) -> str:
             + '</g>')
 
 
+def _bild_ottakringer(uid: str) -> str:
+    """Strohgelbe Ottakringer-Bierdose (16er Blech) mit großem O und Schriftzug."""
+    gelb, dunkel, hell, tinte = "#f3cd3c", "#cf9f16", "#fbe58a", "#1d1b18"
+    silber, silber_hell = "#c3c8ce", "#e6e9ec"
+    return (_pfad("M29 25L29 83C29 88.5 71 88.5 71 83L71 25Z", gelb)
+            + f'<path d="M33.6 29L33.6 82" stroke="{hell}" stroke-width="3.4" stroke-linecap="round"/>'
+            + f'<path d="M66.6 29L66.6 82.5" stroke="{dunkel}" stroke-width="3" stroke-linecap="round" '
+              f'stroke-opacity=".55"/>'
+            + _pfad("M29 81C29 86 71 86 71 81L71 83C71 88.5 29 88.5 29 83Z", silber)
+            + _pfad("M29 25C29 21 34 18.4 37 17.4L63 17.4C66 18.4 71 21 71 25C71 28 29 28 29 25Z", silber)
+            + f'<ellipse cx="50" cy="17.4" rx="13" ry="2.9" fill="{silber_hell}" class="l"/>'
+            + '<path d="M47 16.6L54.4 16.6" stroke="#8d939a" stroke-width="1.6" stroke-linecap="round"/>'
+            + f'<text x="50" y="41.5" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" '
+              f'font-weight="700" font-style="italic" font-size="8.6" fill="{tinte}" textLength="37" '
+              f'lengthAdjust="spacingAndGlyphs">Ottakringer</text>'
+            + f'<circle cx="50" cy="59" r="11.2" fill="none" stroke="{tinte}" stroke-width="5"/>'
+            + f'<text x="50" y="79" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" '
+              f'font-weight="800" font-size="6.2" fill="{tinte}" textLength="22" '
+              f'lengthAdjust="spacingAndGlyphs">HELLES</text>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
-          "obstler": _bild_obstler, "oel": _bild_oel}
+          "obstler": _bild_obstler, "oel": _bild_oel,
+          "ottakringer": _bild_ottakringer}
 
 
 # ---------------------------------------------------------------------------
