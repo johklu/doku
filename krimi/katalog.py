@@ -302,6 +302,17 @@ _TEPPICH2 = """
 <path d="M72 50l14-14 14 14-14 14zM114 50l14-14 14 14-14 14z"/>
 <path d="M8 24h10M8 38h10M8 52h10M8 66h10M8 80h0M182 24h10M182 38h10M182 52h10M182 66h10"/>"""
 
+_BADEWANNE2 = """
+<rect class="f" x="8" y="12" width="184" height="76" rx="32"/>
+<rect class="f" style="fill:#bfe0f5;fill-opacity:1" x="28" y="25" width="150" height="50" rx="23"/>
+<path class="f" style="fill:#b9c1c9;fill-opacity:1" d="M10 41h14v18H10z"/>
+<path d="M24 50h11"/>
+<circle class="k" cx="48" cy="50" r="4"/>
+<circle class="f n" style="fill:#ffffff;fill-opacity:1" cx="128" cy="42" r="9"/>
+<circle class="f n" style="fill:#ffffff;fill-opacity:1" cx="146" cy="56" r="7"/>
+<circle class="f n" style="fill:#ffffff;fill-opacity:1" cx="160" cy="40" r="5.5"/>
+<circle class="f n" style="fill:#ffffff;fill-opacity:1" cx="113" cy="58" r="5"/>"""
+
 # --- Skipiste ------------------------------------------------------------------
 
 _SCHNEEKANONE = """
@@ -430,7 +441,8 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
 ]}
 
 # Diese Gegenstände dürfen 1 oder 2 Felder groß sein
-for _k, _breit in {"Be": _BETT2, "So": _SOFA2, "Ti": _TISCH2, "Te": _TEPPICH2}.items():
+for _k, _breit in {"Be": _BETT2, "So": _SOFA2, "Ti": _TISCH2, "Te": _TEPPICH2,
+                 "Bw": _BADEWANNE2}.items():
     KATALOG[_k] = replace(KATALOG[_k], icon2=_breit)
 
 
