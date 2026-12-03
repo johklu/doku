@@ -12,7 +12,7 @@
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
-#                                   ottakringer | hund
+#                                   ottakringer | hund | oregano
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -215,3 +215,6 @@ frisur = "locken_lang"
 
 [Ozzy]
 bild = "hund"
+
+[Oregano]
+bild = "oregano"

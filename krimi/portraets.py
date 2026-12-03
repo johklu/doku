@@ -620,9 +620,54 @@ def _bild_hund(uid: str) -> str:
             + _pfad("M47.4 59.6C47.4 64.4 52.6 64.4 52.6 59.6C51 60.6 49 60.6 47.4 59.6Z", "#ef8a9a"))
 
 
+def _bild_oregano(uid: str) -> str:
+    """Gewürzstreuer aus Glas mit getrocknetem Oregano, grünem Streudeckel und
+    Etikett; leicht schräg gehalten, ein paar Flocken rieseln heraus wie Schnee."""
+    glas, kraut, dunkel, hell = "#eef6f1", "#7d8c34", "#55631f", "#a7b552"
+    deckel, deckel_dunkel, etikett = "#3f7d33", "#2c5c24", "#fbf7ea"
+    krumen = "".join(
+        f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
+        for x, y, r, c in [(36, 50, 1.4, dunkel), (45, 47.5, 1.2, hell), (57, 49, 1.5, dunkel),
+                           (64, 46.8, 1.1, hell), (39, 79, 1.3, hell), (51, 81.5, 1.5, dunkel),
+                           (62, 78.6, 1.2, hell), (34.5, 83.4, 1.1, dunkel), (66, 84, 1.3, dunkel)])
+    flocken = "".join(
+        f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * .58:.2f}" fill="{c}" stroke="{dunkel}" '
+        f'stroke-width=".8" transform="rotate({w} {x} {y})"/>'
+        for x, y, r, w, c in [(86, 31, 2.7, 30, kraut), (80.5, 40.5, 2.4, -40, hell),
+                              (89, 44.5, 2.3, 65, kraut), (84, 52.5, 2.1, 10, hell),
+                              (90.5, 58, 1.9, -25, kraut), (85.5, 65, 1.7, 50, hell)])
+    streuer = (
+        _pfad("M30 40C30 36 33 34.5 36 34.5L64 34.5C67 34.5 70 36 70 40L70 84C70 88.5 66.5 90.5 62 90.5"
+              "L38 90.5C33.5 90.5 30 88.5 30 84Z", glas)
+        + _pfad("M30.8 45C40 43 60 47 69.2 44.6L69.2 84C69.2 88 66 89.7 62 89.7L38 89.7C34 89.7 30.8 88 30.8 84Z",
+                kraut, linie=False)
+        + krumen
+        + _pfad("M30.4 55L69.6 55L69.6 75L30.4 75Z", etikett)
+        + f'<path d="M37.8 70.6C40.4 66.4 42.8 64 46 62.2" fill="none" stroke="{deckel_dunkel}" '
+          f'stroke-width="1.3" stroke-linecap="round"/>'
+        + f'<path d="M40.2 66.4C38.4 64.2 38.6 61.8 40.6 60.6C41.8 62.4 41.8 64.6 40.2 66.4Z'
+          f'M43.2 63.8C43.2 61.2 44.8 59.6 47.2 59.4C47.2 61.6 45.8 63.2 43.2 63.8Z'
+          f'M42.6 68.2C44.6 66.8 47 66.8 48.4 68.4C46.6 69.8 44.4 69.8 42.6 68.2Z" '
+          f'fill="{deckel}"/>'
+        + f'<text x="58.6" y="67.4" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" '
+          f'font-weight="900" font-size="6.6" fill="{deckel_dunkel}" textLength="20" '
+          f'lengthAdjust="spacingAndGlyphs">OREGANO</text>'
+        + f'<path d="M50.4 70.4L66.8 70.4" stroke="{hell}" stroke-width="1.4" stroke-linecap="round"/>'
+        + '<path d="M34.6 40L34.6 51M34.6 78.4L34.6 85" stroke="#ffffff" stroke-width="2.8" '
+          'stroke-linecap="round" stroke-opacity=".9"/>'
+        + _pfad("M28.4 24.4C28.4 21.8 30.4 20.5 33 20.5L67 20.5C69.6 20.5 71.6 21.8 71.6 24.4L71.6 33.6"
+                "C71.6 35.4 70.2 36.4 68 36.4L32 36.4C29.8 36.4 28.4 35.4 28.4 33.6Z", deckel)
+        + f'<path d="M33 24.4L33 32.6M38.2 24.4L38.2 32.6M43.4 24.4L43.4 32.6M48.6 24.4L48.6 32.6'
+          f'M53.8 24.4L53.8 32.6M59 24.4L59 32.6M64.2 24.4L64.2 32.6" stroke="{deckel_dunkel}" '
+          f'stroke-width="1.5" stroke-linecap="round"/>'
+        + '<path d="M31.6 23.6L31.6 33.4" stroke="#ffffff" stroke-width="1.6" stroke-opacity=".45" '
+          'stroke-linecap="round"/>')
+    return f'<g transform="rotate(22 50 56)">{streuer}</g>' + flocken
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
-          "ottakringer": _bild_ottakringer, "hund": _bild_hund}
+          "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano}
 
 
 # ---------------------------------------------------------------------------
