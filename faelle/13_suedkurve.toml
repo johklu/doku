@@ -7,6 +7,8 @@ ort = "Südkurve"
 schwierigkeit = "mittel"
 seed = 1
 kleidung = "pulli"         # Heiligabend: alle im Weihnachtspulli
+# OFFEN: Aussehen der Figuren ist vorläufig und wird später noch angepasst
+# (Einträge unter „Fall 13“ in faelle/aussehen.toml). Rätsel und Lösung sind eingefroren.
 
 frage = "Wer hat die Oblaten-Lebkuchen eingesteckt?"
 tat = "hat die Oblaten mitgehen lassen"

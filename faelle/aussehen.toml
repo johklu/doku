@@ -270,6 +270,8 @@ extras = ["cap:weiss"]
 bild = "ordner"
 
 # --- Fall 13: Südkurve ---
+# VORLÄUFIG: Die Figuren von Fall 13 (Malte, Leo, Simon, Tine, Philipp, Pullifarben)
+# werden später noch angepasst. Ändern, dann neu bauen: python3 baue.py faelle/13_suedkurve.toml --vorschau
 [Malte]
 haut = "hell"
 haare = "dunkelblond"
