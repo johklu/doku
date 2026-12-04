@@ -9,7 +9,7 @@
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot"]
 #
-# Kleidung steht in der Fall-Datei (kleidung = "trikot" | "anzug" | "kittel" | "bunt" ...),
+# Kleidung steht in der Fall-Datei (kleidung = "trikot" | "anzug" | "kittel" | "bunt" | "pulli" ...),
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
 # Skijacke zweifarbig: oberteil_farbe2 = Schulterpasse und Kragen, oberteil_saum = Streifen unten.
 # Weitere Oberteile: oberteil = "blumen" (Blumenmuster, tiefer Ausschnitt); beim Shirt
@@ -17,7 +17,7 @@
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano | ouzo |
-#                                   ordner
+#                                   ordner | oblaten
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -268,3 +268,35 @@ extras = ["cap:weiss"]
 
 [Ordner]
 bild = "ordner"
+
+# --- Fall 13: Südkurve ---
+[Malte]
+haut = "hell"
+haare = "dunkelblond"
+frisur = "kurz"
+bart = "voll"
+
+[Leo]
+haut = "hell"
+haare = "schwarz"
+frisur = "mittel_mann"
+
+[Simon]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+extras = ["brille"]
+
+[Tine]
+haut = "hell"
+haare = "braun"
+frisur = "lang"
+
+[Philipp]
+haut = "hell"
+haare = "dunkel"
+frisur = "kurz"
+bart = "kinn_schnauz"
+
+[Oblaten]
+bild = "oblaten"

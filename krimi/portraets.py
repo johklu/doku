@@ -53,6 +53,8 @@ HELMFARBEN = ["#e63946", "#2468c9", "#f2c230", "#2f9a4f", "#7d4fc9", "#13a3a3",
               "#e0559a", "#f4f4f4", "#ef8a22", "#8d6e63"]
 KLEIDUNG = "#7b8594"
 # Buchstabenfarben für aufdruck_farbe = "bunt" (der Reihe nach)
+# Pullifarben für kleidung = "pulli" (Weihnachtspullis, der Reihe nach)
+PULLI = ["#b3262d", "#2f6b45", "#26386b", "#7a1f3d", "#c4861d", "#3f7fb0", "#5b3b8c"]
 AUFDRUCK_BUNT = ["#ff5a4f", "#ffd23f", "#45d483", "#4cc9f0", "#ff9f1c", "#ff70a6"]
 
 
@@ -238,6 +240,25 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                  + _pfad("M40.2 78.8C43.4 86 46.6 92 50 98.6C53.4 92 56.6 86 59.8 78.8Z", haut_v)
                  + _pfad(SCHULTER, "none"))
         return unten, ""
+    if art == "pulli":                   # Weihnachtspulli mit Norwegerband auf der Brust
+        grund = farbe or "#b3262d"
+        band = farbe2 or "#fbf7ef"
+        dunkel = mische(grund, "#000000", 0.25)
+        baeume = "".join(f'<path d="M{x - 2.5:.1f} 95.1L{x:.1f} 89.4L{x + 2.5:.1f} 95.1Z" fill="{grund}"/>'
+                         f'<circle cx="{x + 3.75:.1f}" cy="92.3" r="0.9" fill="{grund}"/>'
+                         for x in range(4, 100, 8))
+        schnee = "".join(f'<circle cx="{x}" cy="84.6" r="1.05" fill="{band}"/>'
+                         for x in (12, 19, 26, 33, 67, 74, 81, 88))
+        unten = (f'<defs><clipPath id="{clip}"><path d="{SCHULTER}"/></clipPath></defs>'
+                 + _pfad(SCHULTER, grund, linie=False)
+                 + f'<g clip-path="url(#{clip})">'
+                 + f'<rect x="0" y="87.8" width="100" height="8.8" fill="{band}"/>'
+                 + f'<path d="M0 87.8L100 87.8M0 96.6L100 96.6" stroke="{dunkel}" stroke-width=".9"/>'
+                 + baeume + schnee + '</g>'
+                 + _pfad(SCHULTER, "none"))
+        oben = (f'<path d="M42.2 78.6Q50 87.6 57.8 78.6" fill="none" stroke="{dunkel}" '
+                f'stroke-width="3.6" stroke-linecap="round"/>')
+        return unten, oben
     # einfaches Shirt
     grund = farbe or KLEIDUNG
     shirt = (_pfad(SCHULTER, grund)
@@ -823,10 +844,44 @@ def _bild_ordner(uid: str) -> str:
             + '<circle cx="45.2" cy="75" r="5.4" fill="none" class="l"/>')
 
 
+def _bild_oblaten(uid: str) -> str:
+    """Oblaten-Lebkuchen: hinten einer mit Schokolade, vorn einer mit Zuckerguss und
+    Mandeln, beide auf einer weißen Oblate."""
+    def scheibe(cx, cy, rx, ry, h, oben, seite):
+        return (_pfad(f"M{cx - rx} {cy}L{cx - rx} {cy + h}A{rx} {ry} 0 0 0 {cx + rx} {cy + h}"
+                      f"L{cx + rx} {cy}Z", seite)
+                + f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="{oben}" class="l"/>')
+
+    def oblate(cx, cy, rx, ry):
+        return (_pfad(f"M{cx - rx} {cy}L{cx - rx} {cy + 1.6}A{rx} {ry} 0 0 0 {cx + rx} {cy + 1.6}"
+                      f"L{cx + rx} {cy}Z", "#e6dcc4")
+                + f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#fbf7ec" class="l"/>')
+
+    import math as _m
+    mandeln = []
+    for k in range(5):                    # fünf halbe Mandeln im Kranz, Spitze nach innen
+        w = _m.radians(90 + 72 * k)
+        x, y = 44 + 15.5 * _m.cos(w), 58.2 + 6.4 * _m.sin(w)
+        dreh = _m.degrees(_m.atan2(6.4 * _m.sin(w) * 2.1, 15.5 * _m.cos(w)))
+        mandeln.append(f'<ellipse cx="{x:.1f}" cy="{y:.1f}" rx="4.2" ry="1.9" fill="#f4e4c3" class="l" '
+                       f'transform="rotate({dreh:.0f} {x:.1f} {y:.1f})"/>')
+    return ('<ellipse cx="50" cy="83" rx="34" ry="5.5" fill="#000000" fill-opacity=".12"/>'
+            + oblate(62, 41.4, 22.6, 10.4)
+            + scheibe(62, 36, 20, 9, 4.4, "#4b2b1d", "#35190f")
+            + '<ellipse cx="57" cy="33.8" rx="8" ry="2.6" fill="#ffffff" fill-opacity=".16"/>'
+            + oblate(44, 64.6, 32.6, 14.6)
+            + scheibe(44, 58.2, 30, 13, 5.6, "#a9672f", "#7f461d")
+            + '<ellipse cx="36" cy="54.6" rx="12" ry="3.6" fill="#ffffff" fill-opacity=".16"/>'
+            + "".join(mandeln)
+            + '<circle cx="80" cy="72" r="1.3" fill="#7f461d"/><circle cx="84" cy="69.4" r=".9" fill="#7f461d"/>'
+            + '<circle cx="14" cy="74.6" r="1.1" fill="#7f461d"/>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
-          "ouzo": _bild_ouzo, "ordner": _bild_ordner}
+          "ouzo": _bild_ouzo, "ordner": _bild_ordner,
+          "oblaten": _bild_oblaten}
 
 
 # ---------------------------------------------------------------------------
