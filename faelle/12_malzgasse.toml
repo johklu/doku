@@ -1,0 +1,88 @@
+# Fall 12: Auszug aus der Malzgasse (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 12
+titel = "Auszug aus der Malzgasse"
+ort = "Malzgasse"
+schwierigkeit = "leicht"
+seed = 1
+kleidung = "bunt"          # Umzugstag: alle in bunten Shirts
+
+frage = "Wer hat den Ordner weggenommen?"
+tat = "hat den Ordner verschlampt"
+
+intro = """
+Die Malzgasse: Was hat sich Leah hier wohlgefühlt! Viele Jahre der Erinnerung an Freunde &
+Familie, Spaß und Leid, Wien, die Arbeit, das Vergnügen und so viel mehr stecken in diesen
+Wänden. Doch irgendwann ist Schluss. Vor dem Einzug in die neue Castigasse muss man erst mal
+aus der alten Malzgasse ausziehen, aber dalli dalli! Stephan, Carli und Mama sind extra aus
+Köln zu Besuch gekommen, um zu helfen, und Johann turnt auch noch rum. Genau heute hat sich
+auch noch Bruno für eine weitere Besichtigung angekündigt. Aber wo zum Teufel ist jetzt noch
+mal der Ordner mit dem Mietvertrag?? Der lag doch vorhin noch auf dem Tisch! Wer hat ihn
+versehentlich verschlampt?
+"""
+
+plan = """
+AAAAAAE
+AAAAAAE
+AAAAAAE
+AAAAAAE
+BBBCCCE
+BBBDDDE
+BBBDDDE
+"""
+
+objekte = """
+Sd .. Rg .. Be>@2 Be< ..
+St .. Rg .. Uk .. ..
+Rg .. .. .. .. Sr ..
+Se St Ti Uk .. Sr Uk
+Kü .. .. .. .. .. ..
+He .. Uk Bo .. Uk Fa
+Wa Ti> Ti< Du Wa Wc ..
+"""
+
+[stil]
+akzent = "#8f5e2e"           # Umzugskarton-Braun
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Wohnzimmer", praep = "im Wohnzimmer", farbe = "#f3d3cd" }
+B = { name = "Küche", praep = "in der Küche", farbe = "#f0e0ae" }
+C = { name = "Flur", praep = "im Flur", farbe = "#d3e0ee" }
+D = { name = "Bad", praep = "im Bad", farbe = "#cde5bf" }
+E = { name = "Gang", praep = "im Gang", farbe = "#e2d4ef" }
+
+[[personen]]
+name = "Leah"
+bereich = "A"
+
+[[personen]]
+name = "Johann"
+bereich = "B"
+
+[[personen]]
+name = "Stephan"
+bereich = "A"
+
+[[personen]]
+name = "Britta"
+bereich = "A"
+
+[[personen]]
+name = "Carli"
+bereich = "D"
+
+[[personen]]
+name = "Bruno"
+bereich = "E"
+aussehen = { oberteil = "hemd", oberteil_farbe = "dunkelblau" }   # dazu die weiße Cap
+
+[opfer]
+name = "Ordner"
+bereich = "D"
+nominativ = "der Ordner"
+dativ = "dem Ordner"
+akkusativ = "den Ordner"

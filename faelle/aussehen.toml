@@ -16,7 +16,8 @@
 # druckt  aufdruck = "TEXT"  Buchstaben auf die Brust (aufdruck_farbe = "bunt" oder eine Farbe).
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
-#                                   ottakringer | hund | oregano | ouzo
+#                                   ottakringer | hund | oregano | ouzo |
+#                                   ordner
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -257,3 +258,13 @@ extras = ["brille"]
 
 [Ouzo]
 bild = "ouzo"
+
+# --- Fall 12: Malzgasse ---
+[Bruno]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+extras = ["cap:weiss"]
+
+[Ordner]
+bild = "ordner"

@@ -803,10 +803,30 @@ def _bild_ouzo(uid: str) -> str:
             + scherben + '</g>')
 
 
+def _bild_ordner(uid: str) -> str:
+    """Klassischer Büro-Ordner, schräg von vorn: Rücken mit Schild „Mietvertrag“ und
+    Griffloch mit Metallring, dahinter der Deckel."""
+    blau, dunkel, hell = "#2453a6", "#183c7c", "#3c6cc2"
+    return ('<ellipse cx="51" cy="89.5" rx="25" ry="3.6" fill="#000000" fill-opacity=".12"/>'
+            + _pfad("M56 15.5L73.5 21.5L73.5 85L56 89Z", dunkel)
+            + _pfad("M57.6 18.2L72 23.2", "none")
+            + _pfad("M34.5 15.5C34.5 14 35.5 13 37 13L53.5 13C55 13 56 14 56 15.5L56 87"
+                    "C56 88.5 55 89.5 53.5 89.5L37 89.5C35.5 89.5 34.5 88.5 34.5 87Z", blau)
+            + '<path d="M37.4 17L37.4 85" stroke="#ffffff" stroke-opacity=".35" stroke-width="1.8" '
+              'stroke-linecap="round"/>'
+            + _pfad("M39 20.5L51.5 20.5L51.5 60L39 60Z", "#fbf7ea")
+            + f'<path d="M41.5 23.5L49 23.5" stroke="{hell}" stroke-width="1.2"/>'
+            + f'<text x="0" y="0" transform="translate(47.6 57) rotate(-90)" '
+              f'font-family="Georgia, \'Times New Roman\', serif" font-style="italic" font-size="7.2" '
+              f'fill="#1d1b18" textLength="31" lengthAdjust="spacingAndGlyphs">Mietvertrag</text>'
+            + f'<circle cx="45.2" cy="75" r="5.4" fill="{dunkel}" stroke="#c5cad0" stroke-width="2.4"/>'
+            + '<circle cx="45.2" cy="75" r="5.4" fill="none" class="l"/>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
-          "ouzo": _bild_ouzo}
+          "ouzo": _bild_ouzo, "ordner": _bild_ordner}
 
 
 # ---------------------------------------------------------------------------
