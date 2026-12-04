@@ -954,11 +954,35 @@ def _bild_obstkorb(uid: str) -> str:
             + f'<path d="M21 58.1L79 58.1" stroke="{korb}" stroke-width="1.6" stroke-dasharray="3 2.2"/>')
 
 
+
+def _bild_hopptimist(uid: str) -> str:
+    """Wackelfigur: Kugelkopf auf einer Sprungfeder über einem glockenförmigen Fuß,
+    ohne Gesicht, mit Wackelstrichen."""
+    gelb, dunkel = "#f2c230", "#c9971a"
+    feder = "".join(f'<ellipse cx="50" cy="{y}" rx="6.4" ry="1.9" fill="none" stroke="#8b9097" '
+                    f'stroke-width="2.2"/>' for y in (47.5, 51, 54.5, 58))
+    return ('<ellipse cx="50" cy="89" rx="24" ry="3.6" fill="#000000" fill-opacity=".12"/>'
+            + _pfad("M28 87C28 70 37 61 50 61C63 61 72 70 72 87C72 89 70 90 67 90L33 90C30 90 28 89 28 87Z", gelb)
+            + _pfad("M28.4 82.6L71.6 82.6C72 84.2 72 85.6 72 87C72 89 70 90 67 90L33 90C30 90 28 89 28 87"
+                    "C28 85.6 28 84.2 28.4 82.6Z", dunkel)
+            + '<path d="M38 69C40.6 66 44 64.4 47 64" fill="none" stroke="#ffffff" stroke-opacity=".55" '
+              'stroke-width="2.4" stroke-linecap="round"/>'
+            + '<g transform="rotate(-11 50 60)">'
+            + feder
+            + f'<circle cx="50" cy="31" r="15" fill="{gelb}" class="l"/>'
+            + '<circle cx="44.4" cy="25" r="3.6" fill="#ffffff" fill-opacity=".5"/>'
+            + '</g>'
+            + '<path d="M24 20C19.6 25.6 19.6 34 23 39.6M17.6 16.4C11.6 24 11.6 35.6 16.4 43" fill="none" '
+              'stroke="#231d17" stroke-width="2" stroke-linecap="round"/>'
+            + '<path d="M65 20C69.4 25.6 69.4 34 66 39.6M71.4 16.4C77.4 24 77.4 35.6 72.6 43" fill="none" '
+              'stroke="#231d17" stroke-width="2" stroke-linecap="round"/>')
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
           "ouzo": _bild_ouzo, "ordner": _bild_ordner,
-          "oblaten": _bild_oblaten, "obstkorb": _bild_obstkorb}
+          "oblaten": _bild_oblaten, "obstkorb": _bild_obstkorb,
+          "hopptimist": _bild_hopptimist}
 
 
 # ---------------------------------------------------------------------------

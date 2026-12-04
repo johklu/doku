@@ -18,7 +18,7 @@
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano | ouzo |
-#                                   ordner | oblaten | obstkorb
+#                                   ordner | oblaten | obstkorb | hopptimist
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -307,3 +307,12 @@ bild = "oblaten"
 # --- Fall 14: Garten ---
 [Obstkorb]
 bild = "obstkorb"
+
+# --- Fall 15: Nürburgstraße ---
+[Ralf]                     # wie in Fall 7: blaues Kopftuch, rote Brille
+haut = "hell"
+frisur = "keine"
+extras = ["kopftuch:blau", "brille:rot"]
+
+["(H)Opptimist"]
+bild = "hopptimist"
