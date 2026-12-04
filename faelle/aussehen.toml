@@ -6,7 +6,8 @@
 #   frisur   = kurz | dutt | pferdeschwanz | zopf | bob | lang | mittellang | mittelscheitel |
 #              locken | locken_mittel | locken_lang | struwwel | glatze | keine |
 #              mittel_mann (mittellange Männerfrisur) | locken_mann (mittellange Locken) |
-#              wellen_lang (lange, wellige Haare) | manbun (zurückgekämmt mit Männerdutt)
+#              wellen_lang (lange, wellige Haare) | manbun (zurückgekämmt mit Männerdutt) |
+#              foehn (gefönte Föhnfrisur) | licht (lichtes Haar, Kranz über den Ohren)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze"]
 #
@@ -15,12 +16,13 @@
 # Skijacke zweifarbig: oberteil_farbe2 = Schulterpasse und Kragen, oberteil_saum = Streifen unten.
 # Weitere Oberteile: oberteil = "blumen" (Blumenmuster, tiefer Ausschnitt),
 # oberteil = "ringel" (quer gestreift, oberteil_farbe = Streifen, oberteil_farbe2 = Grund),
-# oberteil = "top" (ärmellos mit schmalen Trägern); beim Shirt
+# oberteil = "top" (ärmellos mit schmalen Trägern),
+# oberteil = "pulli_hemd" (Pulli mit V-Ausschnitt über einem Hemd, oberteil_farbe2 = Hemd); beim Shirt
 # druckt  aufdruck = "TEXT"  Buchstaben auf die Brust (aufdruck_farbe = "bunt" oder eine Farbe).
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano | ouzo |
-#                                   ordner | oblaten | obstkorb | hopptimist | programmheft
+#                                   ordner | oblaten | obstkorb | hopptimist | programmheft | lupe
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -338,3 +340,30 @@ frisur = "wellen_lang"
 
 [Opernprogramm]
 bild = "programmheft"
+
+# --- Fall 17: Fischerinsel ---
+[Hanna]
+haut = "hell"
+haare = "rotbraun"
+frisur = "foehn"
+extras = ["brille"]
+
+[Rolf]
+haut = "hell"
+haare = "grau"
+frisur = "licht"
+extras = ["brille"]
+
+[Oskar]
+haut = "hell"
+frisur = "kurz"
+haare = "braun"
+extras = ["cap:#7a4a2a"]
+
+[Steffi]
+haut = "hell"
+haare = "rotbraun"
+frisur = "foehn"
+
+["Opas Lupe"]
+bild = "lupe"

@@ -256,6 +256,15 @@ _BOILER = """
 <rect class="f" style="fill:#3d8fd1;fill-opacity:1;stroke-width:3.4" x="35.6" y="80" width="9" height="15" rx="1.6"/>
 <rect class="f" style="fill:#d7322b;fill-opacity:1;stroke-width:3.4" x="55.4" y="80" width="9" height="15" rx="1.6"/>"""
 
+_WASCHMASCHINE = """
+<rect class="k" style="fill:#eef1f3" x="16" y="8" width="68" height="84" rx="5"/>
+<path d="M16 26h68"/>
+<rect class="f" style="fill:#aeb8c0;fill-opacity:1;stroke-width:3" x="22" y="13.5" width="20" height="7" rx="2"/>
+<circle class="f" style="fill:#d7322b;fill-opacity:1;stroke-width:3" cx="72" cy="17" r="4.2"/>
+<circle class="f" style="fill:#c9d2d8;fill-opacity:1" cx="50" cy="59" r="24"/>
+<circle class="f" style="fill:#7fb8e0;fill-opacity:1;stroke-width:3" cx="50" cy="59" r="16"/>
+<path class="w" style="stroke:#ffffff;stroke-opacity:.85;stroke-width:3" d="M41 53q4-6 10-6"/>"""
+
 _SCHLAGZEUG = """
 <path d="M14 44V92M86 30V92M10 92h8M82 92h8" style="stroke-width:3.4"/>
 <ellipse class="f" style="fill:#e7b73c;fill-opacity:1" cx="14" cy="42" rx="12" ry="3.2"/>
@@ -499,6 +508,7 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     _o("Bs", "Bass", True, "einem Bass", "dem Bass",
        "spielte auf einem Bass", "spielte auf dem Bass", "Niemand spielte Bass.", _BASS),
     _o("Bo", "Boiler", False, "einem Boiler", "dem Boiler", icon=_BOILER),
+    _o("Ws", "Waschmaschine", False, "einer Waschmaschine", "der Waschmaschine", icon=_WASCHMASCHINE),
     # Garten (Fall 14)
     _o("Bm", "Baum", False, "einem Baum", "dem Baum", icon=_BAUM),
     _o("Su", "Strauch", False, "einem Strauch", "dem Strauch", icon=_STRAUCH),

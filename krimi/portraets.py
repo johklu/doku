@@ -260,6 +260,17 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
         oben = (f'<path d="M42.2 78.6Q50 87.6 57.8 78.6" fill="none" stroke="{dunkel}" '
                 f'stroke-width="3.6" stroke-linecap="round"/>')
         return unten, oben
+    if art == "pulli_hemd":              # Pulli mit Rundhals, darunter ein Hemd mit Kragen
+        grund = farbe or "#3f7d4e"
+        hemd = farbe2 or "#fbfbf8"
+        dunkel = mische(grund, "#000000", 0.25)
+        unten = (_pfad(SCHULTER, grund)
+                 + _pfad("M42 78.8L58 78.8L56.6 84.6Q50 87.4 43.4 84.6Z", hemd, linie=False))
+        oben = (f'<path d="M40.6 79.4Q50 91.4 59.4 79.4" fill="none" stroke="{dunkel}" '
+                f'stroke-width="3.2" stroke-linecap="round"/>'
+                + _pfad("M42.2 76.6L49.6 83L43.2 88.2L39.8 81.2Z", hemd)
+                + _pfad("M57.8 76.6L50.4 83L56.8 88.2L60.2 81.2Z", hemd))
+        return unten, oben
     if art == "top":                     # ärmelloses Top mit schmalen Trägern, Schultern frei
         grund = farbe or "#8b9097"
         haut_t = haut or "#f6d4ba"
@@ -395,6 +406,49 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
         return (_pfad("M33.4 48C31.6 35 38.5 26.3 50 26.3C61.5 26.3 68.4 35 66.6 48"
                       "C64.6 41 58.6 37.2 51.2 36.8C50.6 34.2 50.2 31.6 50 29.6"
                       "C49.8 31.6 49.4 34.2 48.8 36.8C41.4 37.2 35.4 41 33.4 48Z", farbe))
+    if frisur == "foehn":        # Seitenscheitel, Pony in einer großen Welle zur Seite gefönt
+        heller = mische(farbe, "#ffffff", 0.25)
+        teile = (_pfad("M27.6 62.4C23.4 49 24.6 28.6 50 20.8C75.4 28.6 76.6 49 72.4 62.4"
+                       "C70.6 64.8 66.6 65.2 64.2 62.8C63.4 57 63.8 52 64.2 48.6"
+                       "C60.6 42.4 55.6 38.6 49.4 37.6C44.4 36.8 39.8 38.6 37.2 41.4"
+                       "C35.6 43.4 35.2 45.6 35.6 47.6C36.2 52.4 36.6 57.6 35.8 62.8"
+                       "C33.4 65.2 29.4 64.8 27.6 62.4Z", farbe)
+                 + f'<path d="M41.6 23.6C40.6 26.2 40.2 28.6 40.4 31" fill="none" stroke="{dunkler}" '
+                   f'stroke-width="1.4" stroke-linecap="round"/>'
+                 + f'<path d="M44.6 27.4C51.4 25.6 59.4 27.8 64.2 33.4" fill="none" stroke="{heller}" '
+                   f'stroke-width="2" stroke-linecap="round"/>'
+                 + f'<path d="M30 52.6C29.6 56 30.2 58.8 31.6 61" fill="none" stroke="{dunkler}" '
+                   f'stroke-width="1.2" stroke-linecap="round"/>'
+                 + f'<path d="M70 52.6C70.4 56 69.8 58.8 68.4 61" fill="none" stroke="{dunkler}" '
+                   f'stroke-width="1.2" stroke-linecap="round"/>')
+        if _variante(name, 2):   # Scheitel auf der anderen Seite
+            teile = f'<g transform="translate(100 0) scale(-1 1)">{teile}</g>'
+        return teile
+    if frisur == "licht":        # lichtes Haar: Kranz über den Ohren, oben nur ein paar Strähnen
+        strich = mische(farbe, "#000000", 0.12)
+        return ('<ellipse cx="45" cy="33.2" rx="5" ry="2.3" fill="#ffffff" fill-opacity=".5" '
+                'transform="rotate(-22 45 33.2)"/>'
+                + _pfad("M33 56.4C30.2 50 30.4 43 33.8 36.6C35.8 38.6 37 41 37.4 43.6"
+                        "C36.4 47.4 36 51.6 36.8 55.4Z", farbe)
+                + _pfad("M67 56.4C69.8 50 69.6 43 66.2 36.6C64.2 38.6 63 41 62.6 43.6"
+                        "C63.6 47.4 64 51.6 63.2 55.4Z", farbe)
+                + "".join(f'<path d="{d}" fill="none" stroke="{strich}" stroke-width="2" '
+                          f'stroke-linecap="round"/>'
+                          for d in ("M37.4 36.6C42 31.2 50 29.6 57.4 31.6",
+                                    "M39.6 39.4C44.8 34.8 52.4 33.8 60.8 36",
+                                    "M44 29.4C49 27.6 54.6 27.8 59.6 30.4")))
+    if frisur == "licht":        # lichtes Haar: Kranz über den Ohren, oben nur ein paar Strähnen
+        return ('<ellipse cx="45" cy="33.2" rx="5" ry="2.3" fill="#ffffff" fill-opacity=".5" '
+                'transform="rotate(-22 45 33.2)"/>'
+                + _pfad("M33.4 54.2C31.6 48.6 31.8 42.6 34.6 37.4C36 39.6 36.8 41.4 37.2 43.6"
+                        "C36.4 46.8 36 50.4 36.6 53.8Z", farbe)
+                + _pfad("M66.6 54.2C68.4 48.6 68.2 42.6 65.4 37.4C64 39.6 63.2 41.4 62.8 43.6"
+                        "C63.6 46.8 64 50.4 63.4 53.8Z", farbe)
+                + "".join(f'<path d="{d}" fill="none" stroke="{farbe}" stroke-width="1.5" '
+                          f'stroke-linecap="round"/>'
+                          for d in ("M37.6 36.4C42 31.4 50 29.6 57.6 31.4",
+                                    "M39.4 39.2C44.6 34.6 52.2 33.4 60.6 35.6",
+                                    "M43.4 29.6C48.4 27.6 54.4 27.8 59.4 30.2")))
     if frisur == "mittellang":   # Seitenscheitel, ohne Strähnen im Gesicht
         return (_pfad("M33.3 49C31.3 35.5 38.5 26.3 50 26.3C61.5 26.3 68.7 35.5 66.7 49"
                       "C65.6 43 62 38.6 56.5 37.4C50.5 36.6 44 38.6 39.6 36"
@@ -1030,12 +1084,31 @@ def _bild_programmheft(uid: str) -> str:
             + '</g>')
 
 
+def _bild_lupe(uid: str) -> str:
+    """Lupe mit Messingring und dunklem Holzgriff, schräg gelegt."""
+    messing, griff, glas = "#c9a13b", "#4a2f1d", "#cfe6f2"
+    return ('<ellipse cx="52" cy="90" rx="26" ry="3.4" fill="#000000" fill-opacity=".12"/>'
+            + '<g transform="rotate(-40 50 52)">'
+            + _pfad("M46.6 70.4L53.4 70.4L53.4 78L46.6 78Z", messing)
+            + _pfad("M45.6 78L54.4 78L55.4 104C55.4 106.6 53 108 50 108C47 108 44.6 106.6 44.6 104Z", griff)
+            + '<path d="M48 83L48 101" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.6" '
+              'stroke-linecap="round"/>'
+            + f'<circle cx="50" cy="44" r="27" fill="{messing}" class="l"/>'
+            + f'<circle cx="50" cy="44" r="21.4" fill="{glas}" class="l"/>'
+            + '<path d="M36.6 38.6C38.6 31.6 44 27 50.6 26" fill="none" stroke="#ffffff" '
+              'stroke-opacity=".9" stroke-width="3.4" stroke-linecap="round"/>'
+            + '<path d="M38.2 46.4L38.2 46.4" stroke="#ffffff" stroke-opacity=".9" stroke-width="3.4" '
+              'stroke-linecap="round"/>'
+            + '</g>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
           "ouzo": _bild_ouzo, "ordner": _bild_ordner,
           "oblaten": _bild_oblaten, "obstkorb": _bild_obstkorb,
-          "hopptimist": _bild_hopptimist, "programmheft": _bild_programmheft}
+          "hopptimist": _bild_hopptimist, "programmheft": _bild_programmheft,
+          "lupe": _bild_lupe}
 
 
 # ---------------------------------------------------------------------------
