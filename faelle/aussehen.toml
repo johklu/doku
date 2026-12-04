@@ -2,10 +2,11 @@
 # Eine Fall-Datei kann das pro Person mit  aussehen = { ... }  überschreiben.
 #
 #   haut     = hell | mittel | dunkel
-#   haare    = blond | dunkelblond | rotblond | rot | braun | dunkel | schwarz | grau | weiss
+#   haare    = blond | dunkelblond | rotblond | rot | rotbraun | braun | dunkel | schwarz | grau | weiss
 #   frisur   = kurz | dutt | pferdeschwanz | zopf | bob | lang | mittellang | mittelscheitel |
 #              locken | locken_mittel | locken_lang | struwwel | glatze | keine |
-#              mittel_mann (mittellange Männerfrisur) | locken_mann (mittellange Locken)
+#              mittel_mann (mittellange Männerfrisur) | locken_mann (mittellange Locken) |
+#              wellen_lang (lange, wellige Haare) | manbun (zurückgekämmt mit Männerdutt)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze"]
 #
@@ -18,7 +19,7 @@
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano | ouzo |
-#                                   ordner | oblaten | obstkorb | hopptimist
+#                                   ordner | oblaten | obstkorb | hopptimist | programmheft
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -316,3 +317,23 @@ extras = ["kopftuch:blau", "brille:rot"]
 
 ["(H)Opptimist"]
 bild = "hopptimist"
+
+# --- Fall 16: Traube154 ---
+[Yanna]
+haut = "hell"
+haare = "schwarz"
+frisur = "locken_mittel"
+
+[Niki]
+haut = "hell"
+haare = "blond"
+frisur = "manbun"
+bart = "voll"
+
+[Sophie]
+haut = "hell"
+haare = "rotbraun"
+frisur = "wellen_lang"
+
+[Opernprogramm]
+bild = "programmheft"
