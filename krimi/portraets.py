@@ -877,11 +877,47 @@ def _bild_oblaten(uid: str) -> str:
             + '<circle cx="14" cy="74.6" r="1.1" fill="#7f461d"/>')
 
 
+def _bild_obstkorb(uid: str) -> str:
+    """Geflochtener Obstkorb mit Henkel, darin Banane, Trauben, Apfel, Birne und Orange."""
+    clip = f"ko{uid}"
+    korb, dunkel = "#c98d4f", "#8f5a2b"
+    koerper = "M20 58L80 58L73 84C72 86.5 70 88 67 88L33 88C30 88 28 86.5 27 84Z"
+    flecht = "".join(f'<path d="M{x} 58L{x + (x - 50) * -0.12:.1f} 88" stroke="{dunkel}" stroke-width="1.3"/>'
+                     for x in range(26, 80, 8))
+    reihen = "".join(f'<path d="M14 {y}L86 {y}" stroke="{dunkel}" stroke-width="1.3"/>'
+                     for y in (66, 74, 82))
+    trauben = "".join(f'<circle cx="{x}" cy="{y}" r="4.2" fill="#7b3f8f" class="l"/>'
+                      for x, y in ((28, 52), (35, 51), (24, 46), (31, 45), (38, 45), (28, 39), (35, 39)))
+    return ('<ellipse cx="50" cy="89" rx="30" ry="4" fill="#000000" fill-opacity=".12"/>'
+            + f'<path d="M22 58C22 22 78 22 78 58" fill="none" stroke="{dunkel}" stroke-width="7.2" '
+              f'stroke-linecap="round"/>'
+            + f'<path d="M22 58C22 22 78 22 78 58" fill="none" stroke="{korb}" stroke-width="4"/>'
+            + _pfad("M30 47C38 30 62 26 76 34C70 34 58 34 48 40C42 43 36 47 33 51Z", "#f2cd3c")
+            + _pfad("M76 34L79 31.5", "none")
+            + trauben
+            + _pfad("M31.5 35.5C32 32 34 30 36.5 29", "none")
+            + '<circle cx="66" cy="50" r="10" fill="#f08a24" class="l"/>'
+            + '<circle cx="63" cy="47" r="2.2" fill="#ffffff" fill-opacity=".35"/>'
+            + _pfad("M45 56C40 56 37.5 51 39 46.5C40.4 42 43.4 39.6 44.6 36.2C45.4 34 48 33.4 49.4 35"
+                    "C51 37.4 52.2 40.6 54 44C56.4 48.6 55 56 49.5 56Z", "#9cc54a")
+            + _pfad("M47 35L47.6 31", "none")
+            + '<circle cx="51" cy="52" r="9.6" fill="#d83a2e" class="l"/>'
+            + '<circle cx="47.6" cy="48.6" r="2.4" fill="#ffffff" fill-opacity=".4"/>'
+            + _pfad("M51 42.8C51 40.6 51.6 39 53 37.6", "none")
+            + _pfad("M53 39.6C55.6 36.4 59.6 36.4 61.2 37.8C58.8 40.6 55.6 41.2 53 39.6Z", "#5f9b4c")
+            + f'<defs><clipPath id="{clip}"><path d="{koerper}"/></clipPath></defs>'
+            + _pfad(koerper, korb, linie=False)
+            + f'<g clip-path="url(#{clip})">{flecht}{reihen}</g>'
+            + _pfad(koerper, "none")
+            + f'<rect x="17" y="54.6" width="66" height="7" rx="3.5" fill="{dunkel}" class="l"/>'
+            + f'<path d="M21 58.1L79 58.1" stroke="{korb}" stroke-width="1.6" stroke-dasharray="3 2.2"/>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
           "ouzo": _bild_ouzo, "ordner": _bild_ordner,
-          "oblaten": _bild_oblaten}
+          "oblaten": _bild_oblaten, "obstkorb": _bild_obstkorb}
 
 
 # ---------------------------------------------------------------------------

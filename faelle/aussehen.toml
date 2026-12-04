@@ -17,7 +17,7 @@
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano | ouzo |
-#                                   ordner | oblaten
+#                                   ordner | oblaten | obstkorb
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -302,3 +302,7 @@ bart = "kinn_schnauz"
 
 [Oblaten]
 bild = "oblaten"
+
+# --- Fall 14: Garten ---
+[Obstkorb]
+bild = "obstkorb"

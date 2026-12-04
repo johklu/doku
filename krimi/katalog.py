@@ -288,6 +288,33 @@ _UMZUGSKARTON = """
 <rect class="k" x="30" y="44" width="20" height="7" rx="3.5"/>
 <path d="M19 74h12M19 80h8" style="stroke-width:2.4"/>"""
 
+_BAUM = """
+<rect class="k" style="fill:#7a4a24" x="43" y="58" width="14" height="34" rx="2"/>
+<path class="k" style="fill:#4f8a3a" d="M50 6c14 0 24 9 25 20 10 3 15 12 13 22-2 11-12 17-23 16H35c-11 1-21-5-23-16-2-10 3-19 13-22 1-11 11-20 25-20z"/>
+<path class="w" style="stroke:#8fc06a" d="M31 34c2-6 7-10 13-11M61 48c5-1 9-4 11-9"/>"""
+
+_STRAUCH = """
+<path class="k" style="fill:#5d9a45" d="M16 84c-9 0-12-15-3-19-2-13 10-21 21-16 3-13 23-15 29-3 11-5 23 3 21 16 9 5 7 22-4 22z"/>
+<path class="w" style="stroke:#9fcd7c" d="M27 70c3-5 8-7 13-7M58 50c4 0 8 2 10 6"/>
+<circle style="fill:#d62828;stroke:none" cx="38" cy="54" r="4.2"/><circle style="fill:#d62828;stroke:none" cx="66" cy="66" r="4.2"/>
+<circle style="fill:#d62828;stroke:none" cx="50" cy="74" r="4.2"/><circle style="fill:#d62828;stroke:none" cx="26" cy="78" r="3.6"/>"""
+
+_KOMPOST = """
+<path class="k" style="fill:#4a3020" d="M16 40c6-12 20-16 34-14 14-2 28 2 34 14z"/>
+<path class="k" style="fill:#7cbf4a" d="M36 30c3-9 12-12 18-10-2 7-9 12-18 10z"/>
+<path class="k" style="fill:#e8a33a" d="M58 33c2-6 8-9 13-8-1 5-7 9-13 8z"/>
+<rect class="k" style="fill:#b5834f" x="12" y="40" width="76" height="50" rx="3"/>
+<path class="w" style="stroke:#6e4a2a;stroke-width:3.4" d="M12 57h76M12 74h76"/>
+<path class="w" style="stroke:#6e4a2a;stroke-width:3.4" d="M30 40v50M70 40v50"/>"""
+
+_BAUMHAUS = """
+<path class="f" style="fill:#7fb35d;fill-opacity:1" d="M50 4c17 0 30 11 30 26 0 12-9 21-21 21H41C29 51 20 42 20 30 20 15 33 4 50 4z"/>
+<rect class="f" style="fill:#8a5a2e;fill-opacity:1" x="44" y="58" width="12" height="36"/>
+<rect class="f" style="fill:#d9a066;fill-opacity:1" x="30" y="36" width="40" height="22"/>
+<path class="f" style="fill:#b5432f;fill-opacity:1" d="M25 38L50 20l25 18z"/>
+<rect class="f" x="45" y="42" width="10" height="9"/>
+<path d="M22 58h56M64 58l7 36M77 58l-4 36M66 70h8M68 82h7"/>"""
+
 _FAHRRAD = """
 <circle cx="24" cy="66" r="18"/><circle cx="78" cy="66" r="18"/>
 <path style="stroke:#c0392b" d="M24 66l18-30h30l6 30M42 36l14 30h22M56 66L36 26M30 26h14M72 36l-4-12h10"/>
@@ -471,6 +498,13 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     _o("Bs", "Bass", True, "einem Bass", "dem Bass",
        "spielte auf einem Bass", "spielte auf dem Bass", "Niemand spielte Bass.", _BASS),
     _o("Bo", "Boiler", False, "einem Boiler", "dem Boiler", icon=_BOILER),
+    # Garten (Fall 14)
+    _o("Bm", "Baum", False, "einem Baum", "dem Baum", icon=_BAUM),
+    _o("Su", "Strauch", False, "einem Strauch", "dem Strauch", icon=_STRAUCH),
+    _o("Ko", "Kompost", False, "einem Kompost", "dem Kompost", icon=_KOMPOST),
+    _o("Bt", "Baumhaus", True, "einem Baumhaus", "dem Baumhaus",
+       "stand unter einem Baumhaus", "stand unter dem Baumhaus", "Niemand stand unter einem Baumhaus.",
+       _BAUMHAUS),
 ]}
 
 # Diese Gegenstände dürfen 1 oder 2 Felder groß sein
