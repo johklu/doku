@@ -529,6 +529,20 @@ def _baskenmuetze(farbe: str) -> str:
             + '</g>')
 
 
+def _schiebermuetze(farbe: str) -> str:
+    """Schiebermütze: flache Tweedmütze, vorne über den kurzen Schirm gezogen."""
+    dunkler = mische(farbe, "#000000", 0.32)
+    heller = mische(farbe, "#ffffff", 0.16)
+    tupfen = "".join(f'<circle cx="{x}" cy="{y}" r=".75" fill="{mische(farbe, "#ffffff", 0.32)}"/>'
+                     for x, y in ((38, 31), (44.6, 29.4), (51.4, 29.2), (58, 29.8), (64, 31.6), (33.6, 34.6),
+                                  (66.4, 34.8)))
+    return (_pfad("M27 39.6C26 33.6 31.6 28.4 48 27.8C65 27.6 74.2 32 73.2 39.6Z", farbe)
+            + tupfen
+            + _pfad("M27.6 39.8C29.6 35.4 40 33.4 50.6 33.3C61.4 33.4 71 35.4 72.6 39.8Z", heller)
+            + _pfad("M31.6 39.4C39 37.6 61 37.6 68.4 39.4C68.6 42.4 63 43.8 50 43.5"
+                    "C37 43.8 31.4 42.4 31.6 39.4Z", dunkler))
+
+
 def _kopftuch(farbe: str) -> str:
     """Um den Kopf gewickeltes Tuch, hinten rechts geknotet, mit Pünktchen."""
     punkte = "".join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="#ffffff" fill-opacity=".85"/>'
@@ -1011,6 +1025,8 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
                 teile.append(_cap(_farbe(extra["cap"] or "rot", FARBEN, FARBEN["rot"])))
             if "baskenmuetze" in extra:
                 teile.append(_baskenmuetze(_farbe(extra["baskenmuetze"] or "schwarz", FARBEN, FARBEN["schwarz"])))
+            if "schiebermuetze" in extra:
+                teile.append(_schiebermuetze(_farbe(extra["schiebermuetze"] or "#7a6a55", FARBEN, "#7a6a55")))
             if "zipfelmuetze" in extra:
                 teile.append(_zipfelmuetze(_farbe(extra["zipfelmuetze"] or "rot", FARBEN, FARBEN["rot"])))
             if "kopftuch" in extra:

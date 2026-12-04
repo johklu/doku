@@ -7,7 +7,7 @@
 #              locken | locken_mittel | locken_lang | struwwel | glatze | keine |
 #              mittel_mann (mittellange Männerfrisur) | locken_mann (mittellange Locken)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
-#   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz"]
+#   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze"]
 #
 # Kleidung steht in der Fall-Datei (kleidung = "trikot" | "anzug" | "kittel" | "bunt" | "pulli" ...),
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.

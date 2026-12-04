@@ -76,7 +76,7 @@ aussehen = { oberteil = "ringel", oberteil_farbe = "blau" }
 [[personen]]
 name = "Biggi"
 bereich = "B"
-aussehen = { oberteil_farbe = "#8e5cc6" }          # lila wie Carli
+aussehen = { oberteil_farbe = "#8e5cc6", extras = ["baskenmuetze", "brille"] }   # lila wie Carli
 
 [[personen]]
 name = "Johann"
@@ -86,7 +86,7 @@ aussehen = { oberteil_farbe = "weiss" }
 [[personen]]
 name = "Peter"
 bereich = "C"
-aussehen = { extras = ["baskenmuetze", "brille"] }
+aussehen = { extras = ["schiebermuetze", "brille"] }
 
 [opfer]
 name = "Obstkorb"
