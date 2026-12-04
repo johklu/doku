@@ -260,6 +260,17 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
         oben = (f'<path d="M42.2 78.6Q50 87.6 57.8 78.6" fill="none" stroke="{dunkel}" '
                 f'stroke-width="3.6" stroke-linecap="round"/>')
         return unten, oben
+    if art == "top":                     # ärmelloses Top mit schmalen Trägern, Schultern frei
+        grund = farbe or "#8b9097"
+        haut_t = haut or "#f6d4ba"
+        koerper = ("M27 114C27.6 102 29 94 31.6 88.6C33.6 85.2 36.6 82.6 38.8 79.4"
+                   "L42.6 79.4C43 84 45.8 88.4 50 88.4C54.2 88.4 57 84 57.4 79.4"
+                   "L61.2 79.4C63.4 82.6 66.4 85.2 68.4 88.6C71 94 72.4 102 73 114Z")
+        unten = (_pfad(SCHULTER, haut_t)
+                 + _pfad(koerper, grund)
+                 + f'<path d="M43.4 81.6C44.6 85.4 47 87.4 50 87.4C53 87.4 55.4 85.4 56.6 81.6" fill="none" '
+                   f'stroke="{mische(grund, "#000000", 0.25)}" stroke-width="1.2"/>')
+        return unten, ""
     if art == "ringel":                  # quer gestreiftes Shirt (Bretagne-Streifen)
         streifen_farbe = farbe or "#2468c9"
         grund = farbe2 or "#fbfbf8"

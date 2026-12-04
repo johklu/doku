@@ -60,14 +60,17 @@ bereich = "A"
 [[personen]]
 name = "Yanna"
 bereich = "A"
+aussehen = { oberteil_farbe = "schwarz" }
 
 [[personen]]
 name = "Michi"
 bereich = "B"
+aussehen = { oberteil = "hemd_offen", oberteil_farbe = "#2d6fb7" }   # buntes Hemd
 
 [[personen]]
 name = "Niki"
 bereich = "C"
+aussehen = { oberteil_farbe = "schwarz" }
 
 [[personen]]
 name = "Sophie"
@@ -76,10 +79,12 @@ bereich = "A"
 [[personen]]
 name = "Leah"
 bereich = "A"
+aussehen = { oberteil = "top", oberteil_farbe = "grau" }
 
 [[personen]]
 name = "Johann"
 bereich = "C"
+aussehen = { oberteil_farbe = "weiss" }
 
 [opfer]
 name = "Opernprogramm"

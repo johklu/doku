@@ -535,37 +535,34 @@
     "taeter": "Michi",
     "positionen": {
       "Stefan": "C7",
-      "Yanna": "A5",
+      "Yanna": "B6",
       "Michi": "H3",
       "Niki": "E4",
-      "Sophie": "B6",
+      "Sophie": "A5",
       "Leah": "D2",
       "Johann": "F8",
       "Opernprogramm": "G1"
     },
     "hinweise": [
-      "Stefan war schräg neben Sophie.",
-      "Yanna saß auf der Bank, genau zwei Zeilen unter Michi.",
+      "Stefan war schräg neben Yanna.",
+      "Yanna war zwischen zwei Stehtischen, weiter links als Niki.",
       "Michi saß auf einer Toilette und ließ sich Zeit.",
       "Niki war in derselben Zeile wie der Schrank und bereitete die Opernfrage vor.",
-      "Sophie war zwischen zwei Stehtischen, weiter links als Niki.",
+      "Sophie saß auf der Bank, genau zwei Zeilen unter Michi.",
       "Leah war in derselben Zeile wie das Waschbecken.",
       "Johann war direkt neben der Theke."
     ],
     "proben": 2,
     "loesungsweg": [
-      "Michi saß auf einer Toilette, also auf F1, H1 oder H3. Niki war in Zeile 4, der Zeile des Schranks, und Leah in Zeile 2, der Zeile des Waschbeckens.",
-      "Zwischen zwei Stehtischen liegen nur B3, B6 und F8. Auf F8 wäre Sophie nicht weiter links als Niki, denn rechts von F4 stehen nur Schrank und Boiler. Sophie war also in Spalte B.",
-      "Stefan war schräg neben Sophie, im selben Bereich. Schräg neben B3 liegt nichts außerhalb der Zeilen 2 und 4. Also war Sophie auf B6, und Stefan auf A5, C5, A7 oder C7.",
-      "Yanna saß auf der Bank, also in Spalte A, genau zwei Zeilen unter Michi. Michi war in Zeile 1 oder 3, also saß Yanna auf A3 oder A5. Spalte C gehört damit Stefan.",
-      "Wo war das Opernprogramm? Nicht im Hauptraum, dort waren schon Yanna, Sophie und Stefan. Johann war neben der Theke, also an der Bar, und Michi auf der Toilette. Das Programm war also entweder an der Bar, mit Johann allein, oder auf der Toilette, mit Michi allein.",
-      "Angenommen, es war an der Bar. Dann war Niki im Hauptraum, und weil A4 und C4 vergeben sind, auf D4. Für Spalte E bliebe niemand: E4 liegt in Nikis Zeile, und auf E1 oder E3 kämen nur Michi und Leah in Frage. Michi saß aber auf einer Toilette, und Leah war in Zeile 2. Also war das Programm auf der Toilette, und Michi war dort allein.",
-      "Leah war damit nicht auf der Toilette. In Zeile 2 bleibt ohne die Spalten A und C nur D2.",
-      "Johann war direkt neben der Theke, also auf E4, D5, D6, D7, F8 oder H8. E4 liegt in Nikis Zeile, und Spalte D gehört Leah. Also war Johann auf F8 oder H8.",
-      "In Spalte G liegt G2 in Leahs Zeile, und auf G5 an der Bar kämen nur Niki und Johann in Frage, die in den Zeilen 4 und 8 sind. Auf G1 oder G3 kann nur das Programm sein, denn Michi saß auf einer Toilette. In Spalte E bleibt damit nur E4 für Niki.",
-      "In Zeile 7 sind nur A7, C7 und D7 frei. Die Spalten A und D sind vergeben, also war Stefan auf C7.",
-      "Frei sind noch die Zeilen 1, 3 und 5. Säße Yanna auf A3, wäre Michi in Zeile 1 und das Programm in Zeile 5, wo weder G1 noch G3 liegt. Also saß Yanna auf A5, Michi auf H3, und Johann war auf F8.",
-      "Für das Opernprogramm bleibt G1. Auf der Toilette war außer ihm nur Michi. Also: Michi hat das Programm wohl genauer studiert!"
+      "Niki war in Zeile 4, der Zeile des Schranks, und Leah in Zeile 2, der Zeile des Waschbeckens.",
+      "Zwischen zwei Stehtischen liegen nur B3, B6 und F8. Auf F8 wäre Yanna nicht weiter links als Niki, denn in Zeile 4 stehen rechts von F nur Schrank und Boiler. Yanna war also in Spalte B.",
+      "Stefan war schräg neben Yanna. Schräg neben B3 liegen nur Felder in den Zeilen 2 und 4. Also war Yanna auf B6, und Stefan auf A5, C5, A7 oder C7.",
+      "Michi saß auf einer Toilette, also auf F1, H1 oder H3. Sophie saß zwei Zeilen tiefer auf der Bank, also auf A3 oder A5. Spalte A gehört damit Sophie, und Stefan war auf C5 oder C7.",
+      "Johann war direkt neben der Theke, also an der Bar.",
+      "Angenommen, Michi wäre in Zeile 1 und Sophie auf A3. In Spalte E lägen E1 und E3 dann in deren Zeilen, also wäre Niki auf E4 an der Bar. Das Programm müsste in Zeile 5, 7 oder 8 sein, und dort ist in den freien Spalten D bis H alles Bar. Dort wären dann aber schon Niki und Johann. Also saß Michi auf H3, der einzigen Toilette in Zeile 3, und Sophie auf A5. Für Stefan bleibt C7.",
+      "Für Johann bleibt neben der Theke nur noch Zeile 8, und weil Spalte H Michi gehört, war Johann auf F8.",
+      "Für das Programm bleibt Zeile 1, also D1, E1 oder G1. Im Hauptraum waren schon Sophie, Yanna und Stefan, also lag es auf der Toilette bei Michi. Leah war damit nicht auf der Toilette, sondern auf D2. Niki bleibt nur E4, und das Programm lag auf G1.",
+      "Auf der Toilette war außer dem Opernprogramm nur Michi. Also: Michi hat das Programm wohl genauer studiert!"
     ]
   }
 ]

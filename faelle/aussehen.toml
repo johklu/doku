@@ -14,7 +14,8 @@
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
 # Skijacke zweifarbig: oberteil_farbe2 = Schulterpasse und Kragen, oberteil_saum = Streifen unten.
 # Weitere Oberteile: oberteil = "blumen" (Blumenmuster, tiefer Ausschnitt),
-# oberteil = "ringel" (quer gestreift, oberteil_farbe = Streifen, oberteil_farbe2 = Grund); beim Shirt
+# oberteil = "ringel" (quer gestreift, oberteil_farbe = Streifen, oberteil_farbe2 = Grund),
+# oberteil = "top" (ärmellos mit schmalen Trägern); beim Shirt
 # druckt  aufdruck = "TEXT"  Buchstaben auf die Brust (aufdruck_farbe = "bunt" oder eine Farbe).
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
