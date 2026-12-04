@@ -308,12 +308,13 @@ _KOMPOST = """
 <path class="w" style="stroke:#6e4a2a;stroke-width:3.4" d="M30 40v50M70 40v50"/>"""
 
 _BAUMHAUS = """
-<path class="f" style="fill:#7fb35d;fill-opacity:1" d="M50 4c17 0 30 11 30 26 0 12-9 21-21 21H41C29 51 20 42 20 30 20 15 33 4 50 4z"/>
-<rect class="f" style="fill:#8a5a2e;fill-opacity:1" x="44" y="58" width="12" height="36"/>
-<rect class="f" style="fill:#d9a066;fill-opacity:1" x="30" y="36" width="40" height="22"/>
-<path class="f" style="fill:#b5432f;fill-opacity:1" d="M25 38L50 20l25 18z"/>
-<rect class="f" x="45" y="42" width="10" height="9"/>
-<path d="M22 58h56M64 58l7 36M77 58l-4 36M66 70h8M68 82h7"/>"""
+<path class="f" style="fill:#b5432f;fill-opacity:1" d="M18 37L50 11l32 26z"/>
+<rect class="f" style="fill:#d9a066;fill-opacity:1" x="26" y="37" width="48" height="23"/>
+<rect class="f" style="fill:#fff1bf;fill-opacity:1;stroke-width:3" x="41" y="41.5" width="18" height="13"/>
+<rect class="f" style="fill:#8a5a2e;fill-opacity:1" x="16" y="60" width="68" height="6"/>
+<rect class="f" style="fill:#8a5a2e;fill-opacity:1" x="22" y="66" width="6" height="28"/>
+<rect class="f" style="fill:#8a5a2e;fill-opacity:1" x="72" y="66" width="6" height="28"/>
+<path d="M28 70l44 20M28 90l44-20"/>"""
 
 _FAHRRAD = """
 <circle cx="24" cy="66" r="18"/><circle cx="78" cy="66" r="18"/>

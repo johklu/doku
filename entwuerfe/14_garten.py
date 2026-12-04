@@ -21,8 +21,8 @@ HINWEISE = [
      "Britta stand zwischen zwei Pflanzen."),
     (H.AufObjekt(Ca, "Fa"),
      "Carli saß auf einem Fahrrad."),
-    (H.NebenObjekt(Le, "Bm"),
-     "Leah stand direkt neben einem Baum."),
+    (H.NebenAnzahl(Le, "Bm", 2),
+     "Leah stand direkt neben zwei Bäumen."),
     (H.Oben(St, Bi, umgekehrt=True),
      "Biggi war weiter unten als Stephan."),
     (H.Schraeg(Jh, Le),
@@ -39,8 +39,9 @@ LOESUNGSWEG = [
     "Zeile 4 ist ebenfalls vergeben.",
     "Britta stand zwischen zwei Pflanzen. Das geht nur im Eingangsbereich auf G5, G6 oder G7. "
     "Spalte G gehört damit Britta.",
-    "Leah stand direkt neben einem Baum, also auf der Rasenfläche. Johann stand schräg neben "
-    "Leah, also ebenfalls dort. Britta, Leah und Johann teilen sich damit die Zeilen 5, 6 und 7.",
+    "Leah stand direkt neben zwei Bäumen. Das geht nur auf der Rasenfläche, auf B7 zwischen "
+    "A7 und C7 oder auf C6 zwischen C5 und C7. Johann stand schräg neben Leah, also ebenfalls "
+    "auf der Rasenfläche. Britta, Leah und Johann teilen sich damit die Zeilen 5, 6 und 7.",
     "Peter lag auf dem Sofa, also auf A2 oder A3, und Spalte A gehört Peter. Stephan war genau "
     "eine Zeile darüber und saß auf einem Stuhl. In den Zeilen 1 und 2 bleiben dafür ohne "
     "Spalte G nur D1, C2 und E2, alle auf der Terrasse.",
@@ -51,8 +52,7 @@ LOESUNGSWEG = [
     "Wer von beiden nicht auf F4 war, befand sich also in den Zeilen 1 bis 3 außerhalb der "
     "Terrasse. Die Spalten A, F, G und H sind vergeben, also bleiben nur B1 und B3 in der "
     "Sitzecke. Spalte B ist damit vergeben.",
-    "Direkt neben einem Baum liegen auf der Rasenfläche A5, B5, B6, B7 und C6. Ohne die "
-    "Spalten A und B bleibt für Leah nur C6.",
+    "Leah stand auf B7 oder C6. Spalte B ist vergeben, also stand Leah auf C6.",
     "Schräg neben C6 liegen B5, D5, B7 und D7. Auf D5 steht ein Strauch, und Spalte B ist "
     "vergeben. Also stand Johann auf D7, und für Britta bleibt Zeile 5, also G5.",
     "Die Spalten C und D gehören Leah und Johann. Von D1, C2 und E2 bleibt für Stephan also "

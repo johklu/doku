@@ -259,6 +259,18 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
         oben = (f'<path d="M42.2 78.6Q50 87.6 57.8 78.6" fill="none" stroke="{dunkel}" '
                 f'stroke-width="3.6" stroke-linecap="round"/>')
         return unten, oben
+    if art == "ringel":                  # quer gestreiftes Shirt (Bretagne-Streifen)
+        streifen_farbe = farbe or "#2468c9"
+        grund = farbe2 or "#fbfbf8"
+        streifen = "".join(f'<rect x="0" y="{y:.1f}" width="100" height="2.5" fill="{streifen_farbe}"/>'
+                           for y in (83.6, 88.6, 93.6, 98.6, 103.6, 108.6))
+        unten = (f'<defs><clipPath id="{clip}"><path d="{SCHULTER}"/></clipPath></defs>'
+                 + _pfad(SCHULTER, grund, linie=False)
+                 + f'<g clip-path="url(#{clip})">{streifen}</g>'
+                 + _pfad(SCHULTER, "none")
+                 + f'<path d="M41.5 79.2Q50 87.6 58.5 79.2" fill="none" stroke="{streifen_farbe}" '
+                   f'stroke-width="2.4" stroke-linecap="round"/>')
+        return unten, ""
     # einfaches Shirt
     grund = farbe or KLEIDUNG
     shirt = (_pfad(SCHULTER, grund)
@@ -500,6 +512,21 @@ def _zipfelmuetze(farbe: str) -> str:
                   "L74.4 56.4C73.4 50 71 45.6 67 43Z", farbe)
             + _pfad("M33.2 41.6C40 38.2 60 38.2 66.8 41.6L67 46C60 42.6 40 42.6 33 46Z", "#fbfbf8")
             + '<circle cx="76.6" cy="59.4" r="4.4" fill="#fbfbf8" class="l"/>')
+
+
+def _baskenmuetze(farbe: str) -> str:
+    """Baskenmütze, tief und leicht zur Seite hängend aufgesetzt, mit kleinem Stiel oben."""
+    dunkler = mische(farbe, "#000000", 0.35)
+    heller = mische(farbe, "#ffffff", 0.22)
+    return ('<g transform="rotate(7 50 33)">'
+            + _pfad("M28.4 35.6C27 27.4 38 22.4 51 22.4C65 22.4 76.6 27.6 75.2 35.2"
+                    "C74.2 39.8 66 41.8 50.6 41.8C36 41.8 29.2 40 28.4 35.6Z", farbe)
+            + f'<path d="M36 28.2C42 25.4 52 24.6 60.6 25.8" fill="none" stroke="{heller}" '
+              f'stroke-width="1.6" stroke-linecap="round"/>'
+            + f'<path d="M34.4 38.6C41 40.8 61 40.8 69.6 38.4" fill="none" stroke="{dunkler}" '
+              f'stroke-width="1.3" stroke-linecap="round"/>'
+            + f'<path d="M51 22.8L51.6 18.4" stroke="{dunkler}" stroke-width="2.4" stroke-linecap="round"/>'
+            + '</g>')
 
 
 def _kopftuch(farbe: str) -> str:
@@ -982,6 +1009,8 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
                 teile.append(_haare_vorne(frisur, haar, name))
             if "cap" in extra:
                 teile.append(_cap(_farbe(extra["cap"] or "rot", FARBEN, FARBEN["rot"])))
+            if "baskenmuetze" in extra:
+                teile.append(_baskenmuetze(_farbe(extra["baskenmuetze"] or "schwarz", FARBEN, FARBEN["schwarz"])))
             if "zipfelmuetze" in extra:
                 teile.append(_zipfelmuetze(_farbe(extra["zipfelmuetze"] or "rot", FARBEN, FARBEN["rot"])))
             if "kopftuch" in extra:

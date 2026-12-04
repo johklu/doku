@@ -31,13 +31,13 @@ FFFFFFFF
 
 # Baum (Bm), Strauch (Su), Kompost (Ko) und Baumhaus (Bt) stehen im Katalog.
 objekte = """
-Ko Se .. St .. Sr St He
+Ko Se Pf St .. Sr St He
 Sov@2 Ti St Tiv St Rg .. Tiv
 So^ .. St Ti^ St Rg .. Ti^
 Su .. .. St .. .. .. Wa
 .. .. Bm Su Su Pf .. Pf
 Bm .. .. Bt Su Pf .. Pf
-Bm .. .. .. Su Pf .. Pf
+Bm .. Bm .. Su Pf .. Pf
 .. .. .. Fa Fa Fa .. Fa
 """
 
@@ -58,6 +58,7 @@ F = { name = "Kiesweg", praep = "auf dem Kiesweg", farbe = "#9a9894" }
 [[personen]]
 name = "Stephan"
 bereich = "B"
+aussehen = { extras = ["cap:grau", "brille"], oberteil_farbe = "schwarz" }
 
 [[personen]]
 name = "Britta"
@@ -70,18 +71,22 @@ bereich = "F"
 [[personen]]
 name = "Leah"
 bereich = "D"
+aussehen = { oberteil = "ringel", oberteil_farbe = "blau" }
 
 [[personen]]
 name = "Biggi"
 bereich = "B"
+aussehen = { oberteil_farbe = "#8e5cc6" }          # lila wie Carli
 
 [[personen]]
 name = "Johann"
 bereich = "D"
+aussehen = { oberteil_farbe = "weiss" }
 
 [[personen]]
 name = "Peter"
 bereich = "C"
+aussehen = { extras = ["baskenmuetze", "brille"] }
 
 [opfer]
 name = "Obstkorb"
