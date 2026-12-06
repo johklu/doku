@@ -78,6 +78,7 @@ bereich = "F"
 [[personen]]
 name = "Leah"
 bereich = "A"
+aussehen = { oberteil = "pullunder", oberteil_farbe = "hellgrau" }
 
 [opfer]
 name = "Opas Lupe"

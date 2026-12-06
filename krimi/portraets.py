@@ -271,6 +271,22 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                 + _pfad("M42.2 76.6L49.6 83L43.2 88.2L39.8 81.2Z", hemd)
                 + _pfad("M57.8 76.6L50.4 83L56.8 88.2L60.2 81.2Z", hemd))
         return unten, oben
+    if art == "pullunder":               # ärmelloser Pullunder mit V-Ausschnitt über einer Bluse
+        grund = farbe or "#c2c6cb"
+        hemd = farbe2 or "#fbfbf8"
+        dunkel = mische(grund, "#000000", 0.22)
+        koerper = ("M23.6 114C24.2 102 26 94 29.2 88.4C32.2 84.2 35.8 81 39.6 78.8L42.4 78.8"
+                   "L50 95.6L57.6 78.8L60.4 78.8C64.2 81 67.8 84.2 70.8 88.4C74 94 75.8 102 76.4 114Z")
+        unten = (_pfad(SCHULTER, hemd)
+                 + _pfad(koerper, grund)
+                 + f'<path d="M43.8 80.2L50 92.4L56.2 80.2" fill="none" stroke="{dunkel}" '
+                   f'stroke-width="2.2" stroke-linejoin="round"/>'
+                 + f'<path d="M29.6 91.6C32.4 87.4 35.6 84.4 39.4 82M70.4 91.6C67.6 87.4 64.4 84.4 60.6 82" '
+                   f'fill="none" stroke="{dunkel}" stroke-width="1.6" stroke-linecap="round"/>'
+                 + f'<path d="M50 85L50 92" stroke="#c9c9c3" stroke-width="1"/>')
+        oben = (_pfad("M42.2 76.6L49.6 83L43.2 88.2L39.8 81.2Z", hemd)
+                + _pfad("M57.8 76.6L50.4 83L56.8 88.2L60.2 81.2Z", hemd))
+        return unten, oben
     if art == "top":                     # ärmelloses Top mit schmalen Trägern, Schultern frei
         grund = farbe or "#8b9097"
         haut_t = haut or "#f6d4ba"
@@ -346,6 +362,9 @@ def _haare_hinten(frisur: str, farbe: str) -> str:
                           for s in ("M30.6 64C28.4 68 31.4 72 29.4 76.4C27.6 80.4 30.4 84 28.8 88",
                                     "M69.4 64C71.6 68 68.6 72 70.6 76.4C72.4 80.4 69.6 84 71.2 88"))
         return _pfad(d, farbe) + striche
+    if frisur == "bob_kurz":     # Bob, endet etwa auf Kinnhöhe
+        return _pfad("M29.8 60.4C26.6 48 28 30.6 50 25C72 30.6 73.4 48 70.2 60.4"
+                     "C66 62.8 62.6 61.2 62 57.4L38 57.4C37.4 61.2 34 62.8 29.8 60.4Z", farbe)
     if frisur == "bob":
         return _pfad("M29.5 66.5C26 52 27.5 31 50 25C72.5 31 74 52 70.5 66.5"
                      "C66 69 62.5 67 62 63L38 63C37.5 67 34 69 29.5 66.5Z", farbe)
@@ -397,6 +416,11 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
                       "C65 41.5 59.5 36.8 50 36.4C40.5 36.8 35 41.5 33.2 49Z", farbe)
                 + f'<path d="M50 26.8C49 30 48.4 33 48.3 36.3" fill="none" stroke="{dunkler}" '
                   f'stroke-width="1.3" stroke-linecap="round"/>')
+    if frisur == "bob_kurz":
+        return (_pfad("M33.6 45C33.4 33 40.5 27 50 27C59.5 27 66.6 33 66.4 45"
+                      "C60 41.8 40 41.8 33.6 45Z", farbe)
+                + _pfad("M33.7 42C29.6 47.4 29.4 54.6 32.2 58.8L37.8 57.6C36.4 53.2 36.2 48.4 37.4 43.5Z", farbe)
+                + _pfad("M66.3 42C70.4 47.4 70.6 54.6 67.8 58.8L62.2 57.6C63.6 53.2 63.8 48.4 62.6 43.5Z", farbe))
     if frisur == "bob":
         return (_pfad("M33.6 45C33.4 33 40.5 27 50 27C59.5 27 66.6 33 66.4 45"
                       "C60 41.8 40 41.8 33.6 45Z", farbe)
@@ -1147,7 +1171,7 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         teile.append('<g transform="translate(-4 -10.8) scale(1.08)">')   # Kopf und Oberkörper
         if not helm:
             if frisur in ("bob", "mittelscheitel", "lang", "mittellang", "locken_lang",
-                          "locken_mittel", "wellen_lang"):
+                          "locken_mittel", "wellen_lang", "bob_kurz"):
                 teile.append(_haare_hinten(frisur, haar))   # hinter Hals und Schultern
             if frisur == "pferdeschwanz":
                 teile.append(_pferdeschwanz(haar))
