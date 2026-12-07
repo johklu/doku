@@ -1472,6 +1472,23 @@ def _bild_oachkatzl(uid: str) -> str:
               'stroke="#8fae4a" stroke-width="1.8" stroke-linecap="round"/>')
 
 
+def _bild_opferkerze(uid: str) -> str:
+    """Weiße Opferkerze in einem roten Glas, frisch ausgepustet: der Docht qualmt noch."""
+    glas, glas_d, wachs, wachs_d = "#c8342b", "#9b2620", "#f7f1e3", "#e3d8bf"
+    return ('<ellipse cx="50" cy="91" rx="22" ry="3" fill="#000000" fill-opacity=".12"/>'
+            + _pfad("M35 34C35 30.5 65 30.5 65 34V60H35Z", wachs)
+            + _pfad("M35 34C35 30.5 65 30.5 65 34C65 37.5 35 37.5 35 34Z", wachs_d)
+            + _pfad("M57 36C57 41 60 42 60 46C60 49 56 49 56 46C56 42 54 40 54 36.5Z", wachs)
+            + _pfad("M29 56H71L66 89H34Z", glas)
+            + '<path d="M36 61L38 84" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="3" '
+              'stroke-linecap="round"/>'
+            + _pfad("M29 56H71", glas_d)
+            + '<path d="M50 33.5V26.5C50 25 51.5 24 52.5 24.5" fill="none" stroke="#231d17" '
+              'stroke-width="2.4" stroke-linecap="round"/>'
+            + '<path d="M51 21C47 17 54 14 50 9.5S53 3 50 -1M56 19C53.5 16 58 13.5 55.5 10" fill="none" '
+              'stroke="#9a9a9a" stroke-width="2.2" stroke-linecap="round"/>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
@@ -1480,7 +1497,7 @@ BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bil
           "hopptimist": _bild_hopptimist, "programmheft": _bild_programmheft,
           "lupe": _bild_lupe, "osterei": _bild_osterei,
           "origami": _bild_origami, "weste": _bild_weste,
-          "oachkatzl": _bild_oachkatzl}
+          "oachkatzl": _bild_oachkatzl, "opferkerze": _bild_opferkerze}
 
 
 # ---------------------------------------------------------------------------

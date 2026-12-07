@@ -492,6 +492,42 @@ _BIERFASS = """
 <rect class="k" x="43" y="43" width="14" height="11" rx="2"/>"""
 
 
+# --- Kölner Dom (Fall 23) ---
+
+_DREIKOENIGENSCHREIN = """
+<path d="M50 24V8M44 13h12"/>
+<path class="f" style="fill:#e3b23c;fill-opacity:1" d="M12 48L50 24l38 24v40H12z"/>
+<path style="stroke-width:3" d="M12 62h76"/>
+<path style="stroke:#8a5a12;stroke-width:2.6" d="M20 88V74a6 6 0 0 1 12 0v14M44 88V74a6 6 0 0 1 12 0v14M68 88V74a6 6 0 0 1 12 0v14"/>
+<circle style="fill:#c8342b;stroke-width:2" cx="30" cy="53" r="3.6"/>
+<circle style="fill:#2f5d9e;stroke-width:2" cx="50" cy="47" r="3.6"/>
+<circle style="fill:#3f8a3a;stroke-width:2" cx="70" cy="53" r="3.6"/>"""
+
+_ALTAR = """
+<path style="stroke-width:4.4" d="M50 8v30M41 17h18"/>
+<rect class="f" style="fill:#f3efe6;fill-opacity:1" x="10" y="44" width="80" height="44" rx="2"/>
+<rect class="f" style="fill:#c8342b;fill-opacity:1" x="10" y="44" width="80" height="12" rx="2"/>
+<path style="stroke:#e3b23c;stroke-width:3" d="M40 70h20M50 62v16"/>"""
+
+_SAEULE = """
+<rect class="f" style="fill:#cfc8bb;fill-opacity:1" x="33" y="20" width="34" height="62"/>
+<path style="stroke:#8d8576;stroke-width:2.4" d="M44 24v54M56 24v54"/>
+<rect class="f" style="fill:#b9b1a2;fill-opacity:1" x="22" y="8" width="56" height="13" rx="2"/>
+<rect class="f" style="fill:#b9b1a2;fill-opacity:1" x="22" y="81" width="56" height="11" rx="2"/>"""
+
+_ORGEL = """
+""" + "".join(f'<rect class="f" style="fill:#d9dde2;fill-opacity:1;stroke-width:3" x="{x}" y="{y}" width="9" height="{62 - y}" rx="1"/>'
+              for x, y in [(15, 38), (27, 26), (39, 14), (52, 14), (64, 26), (76, 38)]) + """
+<rect class="f" style="fill:#8a5a2e;fill-opacity:1" x="10" y="60" width="80" height="30" rx="2"/>
+<path class="w" style="stroke:#e3b23c;stroke-width:3" d="M24 75h52"/>"""
+
+_BEICHTSTUHL = """
+<path d="M50 12V3M45 7h10" style="stroke-width:3.4"/>
+<path class="f" style="fill:#a86d3a" d="M12 90V36C12 22 30 12 50 12s38 10 38 24v54z"/>
+<rect class="f" style="fill:#7a2a3a;fill-opacity:1" x="30" y="38" width="40" height="52" rx="2"/>
+<path class="w" style="stroke:#b8506a;stroke-width:2.4" d="M40 41v46M50 41v46M60 41v46"/>"""
+
+
 KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     # besetzbar
     _o("Si", "Sitz", True, "einem Sitz", "dem Sitz",
@@ -602,6 +638,15 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
        _AUTOSCOOTER),
     _o("Wg", "Waggon", True, "einem Waggon", "dem Waggon",
        "saß in einem Waggon", "saß im Waggon", "Niemand saß in einem Waggon.", _WAGGON),
+    # Kölner Dom (Fall 23)
+    _o("Ds", "Dreikönigenschrein", False, "einem Dreikönigenschrein", "dem Dreikönigenschrein",
+       icon=_DREIKOENIGENSCHREIN),
+    _o("Al", "Altar", False, "einem Altar", "dem Altar", icon=_ALTAR),
+    _o("Sl", "Säule", False, "einer Säule", "der Säule", icon=_SAEULE),
+    _o("Og", "Orgel", False, "einer Orgel", "der Orgel", icon=_ORGEL),
+    _o("Bc", "Beichtstuhl", True, "einem Beichtstuhl", "dem Beichtstuhl",
+       "saß in einem Beichtstuhl", "saß im Beichtstuhl", "Niemand saß in einem Beichtstuhl.",
+       _BEICHTSTUHL),
 ]}
 
 # Diese Gegenstände dürfen 1 oder 2 Felder groß sein

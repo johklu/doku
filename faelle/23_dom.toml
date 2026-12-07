@@ -1,0 +1,79 @@
+# Fall 23: Wat fott es, es fott (Karte selbst entworfen, Osten oben: Chor oben, Türme unten)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 23
+titel = "Wat fott es, es fott"
+ort = "Kölner Dom"
+schwierigkeit = "leicht"
+seed = 1
+
+frage = "Wer hat die Opferkerze ausgepustet?"
+tat = "hat die Opferkerze ausgepustet"
+
+intro = """
+Bevor es ins Brauhaus geht, will die Bande noch kurz in den Dom. Dreikönigenschrein, Orgel,
+Chorgestühl: alles wird ausgiebig bestaunt, und zur Feier des Tages zündet jemand eine
+Opferkerze an. Doch ein paar Minuten später steigt aus der Kerze nur noch ein dünnes
+Rauchfähnchen auf. Hat da etwa jemand gepustet? Wat fott es, es fott, sagt man in Köln.
+Aber wer war's?
+"""
+
+# Osten ist oben: Chor mit dem Dreikönigenschrein, darunter das Querhaus mit dem Altar in der
+# Vierung, dann Mittelschiff und Seitenschiffe (Norden links), ganz unten die eingerüsteten Türme.
+plan = """
+AAAAA
+BBBBB
+CDDDE
+CDDDE
+FDDDF
+"""
+
+objekte = """
+.. Ba Ds Ba ..
+.. Sl Al Sl ..
+Og Ba .. Ba Sl
+Bc Ba .. Ba Bc
+.. .. .. .. ..
+"""
+
+[stil]
+akzent = "#2f5d9e"           # Blau wie die Domfenster
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Chor", praep = "im Chor", farbe = "#efdca0" }
+B = { name = "Querhaus", praep = "im Querhaus", farbe = "#d3e0ee" }
+C = { name = "Nördliches Seitenschiff", praep = "im nördlichen Seitenschiff", farbe = "#dcd0e8" }
+D = { name = "Mittelschiff", praep = "im Mittelschiff", farbe = "#e2dfd8" }
+E = { name = "Südliches Seitenschiff", praep = "im südlichen Seitenschiff", farbe = "#cfe3d4" }
+F = { name = "Türme", praep = "in den Türmen", farbe = "#6e7d7c", gesperrt = true }
+
+[[personen]]
+name = "Leah"
+bereich = "D"
+aussehen = { oberteil = "pullover", oberteil_farbe = "#2f5d9e" }
+
+[[personen]]
+name = "Lari"
+bereich = "A"
+aussehen = { oberteil = "cardigan", oberteil_farbe = "#8b1e3f", oberteil_farbe2 = "#efe6d4" }
+
+[[personen]]
+name = "Marco"
+bereich = "C"
+kurz = "Mc"
+aussehen = { oberteil = "hemd", oberteil_farbe = "#5b6470" }
+
+[[personen]]
+name = "Johann"
+bereich = "B"
+aussehen = { oberteil = "pulli_hemd", oberteil_farbe = "#8a5a2e", oberteil_farbe2 = "#fbfbf8" }
+
+[opfer]
+name = "Opferkerze"
+bereich = "D"
+nominativ = "die Opferkerze"
+dativ = "der Opferkerze"
+akkusativ = "die Opferkerze"
