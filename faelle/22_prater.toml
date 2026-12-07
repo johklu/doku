@@ -84,7 +84,7 @@ aussehen = { oberteil = "jacke_offen", oberteil_farbe = "#6b8fb5", oberteil_farb
 [[personen]]
 name = "Johann"
 bereich = "D"
-aussehen = { oberteil = "pulli_hemd", oberteil_farbe = "#2f6b45", oberteil_farbe2 = "#fbfbf8" }
+aussehen = { oberteil = "pulli_hemd", oberteil_farbe = "#2f6b45", oberteil_farbe2 = "#fbfbf8", extras = ["cap:#2c3a55"] }
 
 [[personen]]
 name = "Hanni"
@@ -104,7 +104,7 @@ aussehen = { oberteil_farbe = "#1d1d21", aufdruck = "WIEN", aufdruck_farbe = "#f
 [[personen]]
 name = "Seli"
 bereich = "F"
-aussehen = { oberteil = "jacke", oberteil_farbe = "#2f8f86", extras = ["cap:#2c3a55"] }
+aussehen = { oberteil = "jacke", oberteil_farbe = "#2f8f86" }
 
 [[personen]]
 name = "Maxi"

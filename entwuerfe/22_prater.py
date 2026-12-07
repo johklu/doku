@@ -19,7 +19,7 @@ HINWEISE = [
     (H.Und([H.ImBereich(La, "H"), H.AmRand(La)], La),
      "Lari war auf der Jesuitenwiese, am äußeren Rand des Plans, und sonnte sich."),
     (H.Abstand(Mc, Se, "s", -1),
-     "Marco war genau eine Spalte rechts von Seli und hatte noch fettige Finger vom Langos."),
+     "Marco war genau eine Spalte rechts von Seli und machte ein Selfie."),
     (H.ImBereich(Le, "B"),
      "Leah war am Riesenradplatz und fotografierte das Riesenrad."),
     (H.NebenObjekt(Jo, "Bf"),
