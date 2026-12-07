@@ -280,6 +280,20 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
         oben = (f'<path d="M41.4 79.4Q50 88.8 58.6 79.4" fill="none" stroke="{dunkel}" '
                 f'stroke-width="3.2" stroke-linecap="round"/>')
         return unten, oben
+    if art == "pulli_streifen":          # Pullover mit einem weißen und einem roten Querstreifen
+        grund = farbe or "#2a9d8f"
+        dunkel = mische(grund, "#000000", 0.22)
+        rot = farbe2 or "#d7322b"
+        unten = (f'<defs><clipPath id="{clip}"><path d="{SCHULTER}"/></clipPath></defs>'
+                 + _pfad(SCHULTER, grund, linie=False)
+                 + f'<g clip-path="url(#{clip})">'
+                 + '<rect x="0" y="89.6" width="100" height="4.4" fill="#fbfbf8"/>'
+                 + f'<rect x="0" y="94" width="100" height="4.4" fill="{rot}"/>'
+                 + '</g>'
+                 + _pfad(SCHULTER, "none"))
+        oben = (f'<path d="M41.4 79.4Q50 88.8 58.6 79.4" fill="none" stroke="{dunkel}" '
+                f'stroke-width="3.2" stroke-linecap="round"/>')
+        return unten, oben
     if art == "cardigan":                # offene Strickjacke mit Knöpfen über einem hellen Shirt
         grund = farbe or "#d8c3a0"
         shirt = farbe2 or "#fbfbf8"
@@ -388,6 +402,9 @@ def _haare_hinten(frisur: str, farbe: str) -> str:
                           for s in ("M30.6 64C28.4 68 31.4 72 29.4 76.4C27.6 80.4 30.4 84 28.8 88",
                                     "M69.4 64C71.6 68 68.6 72 70.6 76.4C72.4 80.4 69.6 84 71.2 88"))
         return _pfad(d, farbe) + striche
+    if frisur == "pixie_lang":   # längerer Pixie: reicht hinten bis knapp unters Kinn
+        return _pfad("M30.4 70.4C26.4 54 28 33 50 25.6C72 33 73.6 54 69.6 70.4"
+                     "C66.2 72.4 63.4 71 62.6 67.6L37.4 67.6C36.6 71 33.8 72.4 30.4 70.4Z", farbe)
     if frisur == "bob_kurz":     # Bob, endet etwa auf Kinnhöhe
         return _pfad("M29.8 60.4C26.6 48 28 30.6 50 25C72 30.6 73.4 48 70.2 60.4"
                      "C66 62.8 62.6 61.2 62 57.4L38 57.4C37.4 61.2 34 62.8 29.8 60.4Z", farbe)
@@ -475,6 +492,16 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
                 + f'<path d="M60.4 29.4C57.4 35.4 51.6 40.2 44 42.6" fill="none" stroke="{dunkler}" '
                   f'stroke-width="1.3" stroke-linecap="round"/>'
                 + f'<path d="M32.8 44.6C32.4 48.6 32.8 52.4 34 55.6M67.2 44.6C67.6 48.6 67.2 52.4 66 55.6" '
+                  f'fill="none" stroke="{dunkler}" stroke-width="1.1" stroke-linecap="round"/>')
+    if frisur == "pixie_lang":   # wie pixie, die Seiten reichen bis knapp unters Kinn
+        return (_pfad("M33.4 70.4C27.8 58 28 40 34 32.4C38.2 26.8 44 24.4 50.4 24.4"
+                      "C58.6 24.6 65 29 68 35.6C71.6 44 71.6 58 66.6 70.4"
+                      "C65 63.6 64.4 57 64.6 50.6C64.2 45 62.6 41.8 60 40.4"
+                      "C57.4 43.6 52 45.4 46.6 45.6C42.6 45.8 39.6 46.6 38.2 49"
+                      "C36.4 55.4 35.8 63 33.4 70.4Z", farbe)
+                + f'<path d="M60.4 29.4C57.4 35.4 51.6 40.2 44 42.6" fill="none" stroke="{dunkler}" '
+                  f'stroke-width="1.3" stroke-linecap="round"/>'
+                + f'<path d="M32 48C31.4 54.6 32 61 33.8 66M68 48C68.6 54.6 68 61 66.2 66" '
                   f'fill="none" stroke="{dunkler}" stroke-width="1.1" stroke-linecap="round"/>')
     if frisur == "foehn":        # Seitenscheitel, Pony in einer großen Welle zur Seite gefönt
         heller = mische(farbe, "#ffffff", 0.25)
@@ -1243,7 +1270,7 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         teile.append('<g transform="translate(-4 -10.8) scale(1.08)">')   # Kopf und Oberkörper
         if not helm:
             if frisur in ("bob", "mittelscheitel", "lang", "mittellang", "locken_lang",
-                          "locken_mittel", "locken_kinn", "wellen_lang", "bob_kurz"):
+                          "locken_mittel", "locken_kinn", "wellen_lang", "bob_kurz", "pixie_lang"):
                 teile.append(_haare_hinten(frisur, haar))   # hinter Hals und Schultern
             if frisur == "pferdeschwanz":
                 teile.append(_pferdeschwanz(haar))

@@ -45,6 +45,10 @@ tinte = "#231d17"
 titelschrift = "Special Elite"
 textschrift = "Crimson Pro"
 
+[objektfarben]               # die beiden Sofas im Wohnzimmer in der Farbe des Sessels
+F5 = "#b8743a"
+H5 = "#b8743a"
+
 [bereiche]
 A = { name = "Wohnzimmer", praep = "im Wohnzimmer", farbe = "#f0dfad" }
 B = { name = "Arbeitszimmer", praep = "im Arbeitszimmer", farbe = "#b0a682" }
@@ -88,7 +92,7 @@ aussehen = { oberteil = "pulli_hemd", oberteil_farbe = "#3f7d4e" }   # wie in Fa
 [[personen]]
 name = "Hanna"
 bereich = "G"
-aussehen = { oberteil_farbe = "#2a9d8f" }                            # wie in Fall 17
+aussehen = { oberteil = "pulli_streifen", oberteil_farbe = "#2a9d8f" }   # weißer und roter Streifen
 
 [opfer]
 name = "Osterei"

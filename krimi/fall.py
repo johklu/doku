@@ -75,6 +75,8 @@ class Fall:
     frage: str = ""      # "Wer hat Okon-Engstler mit Kölsch beworfen?"
     tat: str = ""        # "hat Okon-Engstler mit Kölsch beworfen"
     katalog: dict[str, Objekt] = field(default_factory=dict)
+    # Gegenstände in eigener Farbe: Feld (r, c) eines Stücks -> Farbe der Hauptfläche
+    objektfarben: dict[tuple[int, int], str] = field(default_factory=dict)
 
     # --- Geometrie -------------------------------------------------------
     @property
@@ -306,6 +308,14 @@ def lade_fall(pfad: str | Path) -> Fall:
         raise ValueError(f"Bei einem {n}x{n}-Plan braucht es genau {n} Personen "
                          f"(inkl. Opfer), gefunden: {len(personen)}.")
 
+    # [objektfarben]  "F5" = "#b8743a"  färbt das Stück auf diesem Feld um
+    objektfarben = {}
+    for k, farbe in daten.get("objektfarben", {}).items():
+        r, c = int(k[1:]) - 1, ord(k[0].upper()) - ord("A")
+        if not (0 <= r < n and 0 <= c < n) or stueck_von[r][c] is None:
+            raise ValueError(f"objektfarben: Auf {k} steht kein Gegenstand.")
+        objektfarben[(r, c)] = farbe
+
     return Fall(
         nummer=daten.get("nummer", 1),
         titel=daten["titel"],
@@ -327,4 +337,5 @@ def lade_fall(pfad: str | Path) -> Fall:
         nur_fuer=dict(daten.get("nur_fuer", {})),
         stueck_von=stueck_von,
         stuecke=stuecke,
+        objektfarben=objektfarben,
     )

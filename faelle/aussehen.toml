@@ -3,13 +3,14 @@
 #
 #   haut     = hell | mittel | dunkel
 #   haare    = blond | dunkelblond | rotblond | rot | rotbraun | braun | dunkel | schwarz | grau | weiss
+#              (oder eine eigene Farbe wie "#9a4226")
 #   frisur   = kurz | dutt | pferdeschwanz | zopf | bob | lang | mittellang | mittelscheitel |
 #              locken | locken_mittel | locken_lang | struwwel | glatze | keine |
 #              mittel_mann (mittellange Männerfrisur) | locken_mann (mittellange Locken) |
 #              wellen_lang (lange, wellige Haare) | manbun (zurückgekämmt mit Männerdutt) |
 #              foehn (gefönte Föhnfrisur) | licht (lichtes Haar, Kranz über den Ohren) |
 #              bob_kurz (Bob bis etwa zum Kinn) | locken_kinn (Locken, hinten kürzer als locken_mittel) |
-#              pixie (kurzer Damenschnitt mit seitlichem Pony)
+#              pixie (kurzer Damenschnitt mit seitlichem Pony) | pixie_lang (länger, bis knapp unters Kinn)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze"]
 #
@@ -22,7 +23,8 @@
 # oberteil = "pulli_hemd" (Pulli mit Rundhals über einem Hemd, oberteil_farbe2 = Hemd),
 # oberteil = "pullunder" (ärmellos mit V-Ausschnitt über einer Bluse, oberteil_farbe2 = Bluse),
 # oberteil = "pullover" (schlichter Pulli mit Rundhals), oberteil = "cardigan" (offene Strickjacke
-# über einem Shirt, oberteil_farbe2 = Shirt); beim Shirt
+# über einem Shirt, oberteil_farbe2 = Shirt), oberteil = "pulli_streifen" (Pulli mit einem weißen
+# und einem roten Querstreifen, oberteil_farbe2 = statt Rot); beim Shirt
 # druckt  aufdruck = "TEXT"  Buchstaben auf die Brust (aufdruck_farbe = "bunt" oder eine Farbe).
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
@@ -371,8 +373,8 @@ bild = "lupe"
 # --- Fall 18: Lennéstraße ---
 [Keke]
 haut = "hell"
-haare = "rot"
-frisur = "pixie"
+haare = "#9a4226"          # rot mit etwas mehr Braun
+frisur = "pixie_lang"
 
 [Osterei]
 bild = "osterei"

@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import html
 import math
+import re
 from pathlib import Path
 
 from .fall import Fall
@@ -111,7 +112,8 @@ def plan_svg(fall: Fall, loesung: dict | None = None, feld_mm: float = FELD_MM) 
         o = fall.katalog[kuerzel]
         r, c = zellen[0]
         x, y = RAND + c * ZELLE, RAND + r * ZELLE
-        teile.append(objekt_svg(o, x, y, richtung, drehung))
+        farbe = next((fall.objektfarben[z] for z in zellen if tuple(z) in fall.objektfarben), None)
+        teile.append(objekt_svg(o, x, y, richtung, drehung, farbe))
 
     for r in range(n):
         for c in range(n):
@@ -180,14 +182,24 @@ def probier_svg(fall: Fall, feld_mm: float = PROBIER_MM) -> str:
     return "".join(teile)
 
 
-def objekt_svg(o: Objekt, x: float, y: float, richtung: str | None, drehung: int = 0) -> str:
+def _umfaerben(icon: str, farbe: str | None) -> str:
+    """Ersetzt die erste Füllfarbe des Icons (die Hauptfläche) überall durch farbe."""
+    if not farbe:
+        return icon
+    m = re.search(r"fill:(#[0-9a-fA-F]{3,6})", icon)
+    return icon.replace(f"fill:{m.group(1)}", f"fill:{farbe}") if m else icon
+
+
+def objekt_svg(o: Objekt, x: float, y: float, richtung: str | None, drehung: int = 0,
+               farbe: str | None = None) -> str:
     """Ein Stück auf dem Plan; (x, y) = linke obere Ecke des ersten Felds.
-    drehung = Vierteldrehungen im Uhrzeigersinn (große Stücke: 0 oder 2)."""
+    drehung = Vierteldrehungen im Uhrzeigersinn (große Stücke: 0 oder 2).
+    farbe = eigene Farbe für die Hauptfläche (aus [objektfarben] der Fall-Datei)."""
     klasse = "obj frei" if o.besetzbar else "obj fest"
     if richtung is None:
         trafo = (f"translate({x + 50} {y + 50}) rotate({90 * drehung}) "
                  f"translate(-36 -36) scale(0.72)")
-        return f'<g class="{klasse}" transform="{trafo}">{o.icon}</g>'
+        return f'<g class="{klasse}" transform="{trafo}">{_umfaerben(o.icon, farbe)}</g>'
     # breites Icon (200 x 100), leicht eingerückt; senkrecht = um 90° gedreht
     if richtung == "h":
         mitte = (x + 100, y + 50)
@@ -197,7 +209,7 @@ def objekt_svg(o: Objekt, x: float, y: float, richtung: str | None, drehung: int
         trafo = f"translate({x + 90} {y + 6}) rotate(90) scale(0.94 0.8)"
     if drehung:
         trafo = f"rotate({90 * drehung} {mitte[0]} {mitte[1]}) " + trafo
-    return f'<g class="{klasse}" transform="{trafo}">{o.icon2}</g>'
+    return f'<g class="{klasse}" transform="{trafo}">{_umfaerben(o.icon2, farbe)}</g>'
 
 
 def _dunkel(farbe: str) -> bool:
