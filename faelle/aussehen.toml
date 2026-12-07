@@ -12,7 +12,10 @@
 #              bob_kurz (Bob bis etwa zum Kinn) | locken_kinn (Locken, hinten kürzer als locken_mittel) |
 #              pixie (kurzer Damenschnitt mit seitlichem Pony) | pixie_lang (länger, bis knapp unters Kinn)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
-#   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze", "kopftuch:bunt"]
+#   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze", "kopftuch:bunt",
+#               "sonnenbrille", "perlenkette", "halsband", "blumenkranz",
+#               "regenbogen" (aufgemalt auf der linken Wange, "regenbogen:beide" auf beiden),
+#               "prideflagge" (aufgemalte Regenbogenflagge auf der Wange)]
 #
 # Kleidung steht in der Fall-Datei (kleidung = "trikot" | "anzug" | "kittel" | "bunt" | "pulli" ...),
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
@@ -24,12 +27,18 @@
 # oberteil = "pullunder" (ärmellos mit V-Ausschnitt über einer Bluse, oberteil_farbe2 = Bluse),
 # oberteil = "pullover" (schlichter Pulli mit Rundhals), oberteil = "cardigan" (offene Strickjacke
 # über einem Shirt, oberteil_farbe2 = Shirt), oberteil = "pulli_streifen" (Pulli mit einem weißen
-# und einem roten Querstreifen, oberteil_farbe2 = statt Rot); beim Shirt
+# und einem roten Querstreifen, oberteil_farbe2 = statt Rot),
+# oberteil = "hemd_offen" (offenes Hemd über einem T-Shirt, oberteil_farbe2 = T-Shirt;
+#   oberteil_muster = "uni" einfarbig, "streifen" weiß mit Längsstreifen in oberteil_farbe,
+#   ohne Angabe bunte Punkte), oberteil = "jacke_offen" (offene Jacke mit Neon-Kanten,
+#   oberteil_farbe2 = Neonfarbe), oberteil = "netz" (Netzoberteil über einem Sport-BH,
+#   oberteil_farbe2 = BH), oberteil = "sakko_aermellos" (ärmelloses Sakko mit tiefem V); beim Shirt
 # druckt  aufdruck = "TEXT"  Buchstaben auf die Brust (aufdruck_farbe = "bunt" oder eine Farbe).
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano | ouzo |
-#                                   ordner | oblaten | obstkorb | hopptimist | programmheft | lupe | osterei | origami
+#                                   ordner | oblaten | obstkorb | hopptimist | programmheft | lupe | osterei | origami |
+#                                   weste
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -407,3 +416,18 @@ frisur = "zoepfe"
 
 [Origamis]
 bild = "origami"
+
+# --- Fall 20: Pride Village ---
+[Bindi]
+haut = "hell"
+haare = "dunkel"
+frisur = "locken_lang"
+
+[Karlo]
+haut = "hell"
+haare = "schwarz"
+frisur = "kurz"
+bart = "voll"
+
+[Ordnerweste]
+bild = "weste"

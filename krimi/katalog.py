@@ -102,6 +102,18 @@ _KOELSCH = """
 <path d="M22 41v17M78 41v17"/>
 <path class="f" style="fill:#f2c14e" d="M44 36h12v20H44z"/>"""
 
+_STAND = """
+<rect class="f" style="fill:#d9c3a0" x="14" y="58" width="72" height="30" rx="2"/>
+<path class="f" style="fill:#e8473a" d="M10.0 34L20 12H30L23.3 34Z"/>
+<path class="f" style="fill:#f39a2b" d="M23.3 34L30 12H40L36.7 34Z"/>
+<path class="f" style="fill:#f2c14e" d="M36.7 34L40 12H50L50.0 34Z"/>
+<path class="f" style="fill:#5fae5a" d="M50.0 34L50 12H60L63.3 34Z"/>
+<path class="f" style="fill:#3b7dd8" d="M63.3 34L60 12H70L76.7 34Z"/>
+<path class="f" style="fill:#8a55c9" d="M76.7 34L70 12H80L90.0 34Z"/>
+<path d="M10 34L20 12h60l10 22z"/>
+<path d="M10 34c0 7 10 7 10 0c0 7 10 7 10 0c0 7 10 7 10 0c0 7 10 7 10 0c0 7 10 7 10 0c0 7 10 7 10 0c0 7 10 7 10 0c0 7 10 7 10 0"/>
+<path d="M22 41v17M78 41v17M14 70h72"/>"""
+
 _STUHL = """
 <rect class="f" style="fill:#c99a62" x="26" y="10" width="13" height="50" rx="3"/>
 <rect class="f" style="fill:#c99a62" x="26" y="50" width="50" height="11" rx="3"/>
@@ -457,6 +469,7 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     _o("Ka", "Kamera", False, "einer Kamera", "der Kamera", icon=_KAMERA),
     _o("Kö", "Kölschstand", False, "einem Kölschstand", "dem Kölschstand",
        icon=_KOELSCH),
+    _o("Vs", "Stand", False, "einem Stand", "dem Stand", icon=_STAND),
     _o("Sr", "Schrank", False, "einem Schrank", "dem Schrank", icon=_SCHRANK),
     _o("Km", "Kamin", False, "einem Kamin", "dem Kamin", icon=_KAMIN),
     _o("Wb", "Weihnachtsbaum", False, "einem Weihnachtsbaum", "dem Weihnachtsbaum",

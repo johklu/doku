@@ -96,7 +96,8 @@ SCHULTER = "M5 114C7 90 25 79.8 40 78.5L60 78.5C75 79.8 93 90 95 114Z"
 
 def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
               krawatte: str = "lang", saum: str | None = None, haut: str | None = None,
-              aufdruck: str | None = None, aufdruck_farbe: str | None = None) -> tuple[str, str]:
+              aufdruck: str | None = None, aufdruck_farbe: str | None = None,
+              muster: str | None = None) -> tuple[str, str]:
     """Kleidung am Oberkörper. Liefert (unter dem Hals, über dem Hals): Kragen und
     Krawatte müssen nach dem Hals gezeichnet werden."""
     clip = f"ok{uid}"
@@ -199,7 +200,7 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
         tshirt = farbe2 or "#fbfbf8"
         links = "M5 114C7 90 25 79.8 40 78.5L42.6 79.4L44.4 96L43.4 114Z"
         rechts = "M95 114C93 90 75 79.8 60 78.5L57.4 79.4L55.6 96L56.6 114Z"
-        muster = "".join(
+        punkte = "".join(
             f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
             for x, y, r, c in [(14, 104, 2.6, "#f2c14e"), (22, 95, 2.2, "#e8473a"), (31, 88, 2.4, "#ffffff"),
                                (36, 101, 2.6, "#e8473a"), (27, 108, 2.2, "#ffffff"), (39, 92, 2, "#f2c14e"),
@@ -207,14 +208,24 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                                (64, 101, 2.6, "#f2c14e"), (73, 108, 2.2, "#e8473a"), (61, 92, 2, "#ffffff"),
                                (20, 86, 1.8, "#7bd389"), (80, 86, 1.8, "#7bd389"), (33, 111, 1.8, "#7bd389"),
                                (67, 111, 1.8, "#7bd389")])
+        stoff, muster_svg, defs_extra = grund, punkte, ""
+        if muster == "uni":
+            muster_svg = ""
+        elif muster == "streifen":       # weißer Stoff mit Längsstreifen in oberteil_farbe
+            muster_svg, stoff = "", f"url(#hs{uid})"
+            defs_extra = (f'<pattern id="hs{uid}" width="4.4" height="10" patternUnits="userSpaceOnUse">'
+                          f'<rect width="4.4" height="10" fill="#fbfbf8"/>'
+                          f'<rect width="1.9" height="10" fill="{grund}"/></pattern>')
+        ausschnitt = "#b9b9b4" if _helligkeit(tshirt) > 0.6 else mische(tshirt, "#ffffff", 0.22)
         unten = (_pfad(SCHULTER, tshirt)
-                 + '<path d="M44.6 79.6Q50 85.6 55.4 79.6" fill="none" stroke="#b9b9b4" stroke-width="1.4"/>'
-                 + f'<defs><clipPath id="{clip}"><path d="{links}"/><path d="{rechts}"/></clipPath></defs>'
-                 + _pfad(links, grund, linie=False) + _pfad(rechts, grund, linie=False)
-                 + f'<g clip-path="url(#{clip})">{muster}</g>'
+                 + f'<path d="M44.6 79.6Q50 85.6 55.4 79.6" fill="none" stroke="{ausschnitt}" '
+                   f'stroke-width="1.4"/>'
+                 + f'<defs>{defs_extra}<clipPath id="{clip}"><path d="{links}"/><path d="{rechts}"/></clipPath></defs>'
+                 + _pfad(links, stoff, linie=False) + _pfad(rechts, stoff, linie=False)
+                 + f'<g clip-path="url(#{clip})">{muster_svg}</g>'
                  + _pfad(links, "none") + _pfad(rechts, "none"))
-        oben = (_pfad("M40.6 77.6L45.4 88.6L36 85.4Z", grund)
-                + _pfad("M59.4 77.6L54.6 88.6L64 85.4Z", grund))
+        oben = (_pfad("M40.6 77.6L45.4 88.6L36 85.4Z", stoff)
+                + _pfad("M59.4 77.6L54.6 88.6L64 85.4Z", stoff))
         return unten, oben
     if art == "blumen":                  # Oberteil mit Blumenmuster und tiefem V-Ausschnitt
         grund = farbe or "#e0607e"
@@ -337,6 +348,61 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                  + _pfad(koerper, grund)
                  + f'<path d="M43.4 81.6C44.6 85.4 47 87.4 50 87.4C53 87.4 55.4 85.4 56.6 81.6" fill="none" '
                    f'stroke="{mische(grund, "#000000", 0.25)}" stroke-width="1.2"/>')
+        return unten, ""
+    if art == "jacke_offen":             # offene Jacke mit Neon-Kanten über einem dunklen Shirt
+        jacke = farbe or "#232327"
+        neon = farbe2 or "#c6f31c"
+        shirt = mische(jacke, "#000000", 0.45)
+        links = "M5 114C7 90 25 79.8 40 78.5L42.8 79.4L44.4 114Z"
+        rechts = "M95 114C93 90 75 79.8 60 78.5L57.2 79.4L55.6 114Z"
+        unten = (_pfad(SCHULTER, shirt)
+                 + f'<path d="M44.2 79.6Q50 85.4 55.8 79.6" fill="none" stroke="{mische(shirt, "#ffffff", 0.25)}" '
+                   f'stroke-width="1.2"/>'
+                 + f'<defs><clipPath id="{clip}"><path d="{links}"/><path d="{rechts}"/></clipPath></defs>'
+                 + _pfad(links, jacke, linie=False) + _pfad(rechts, jacke, linie=False)
+                 + f'<g clip-path="url(#{clip})">'
+                   f'<path d="M0 90.5C20 87.5 34 91 50 91C66 91 80 87.5 100 90.5" fill="none" stroke="{neon}" '
+                   f'stroke-width="2.2"/>'
+                   f'<path d="M9 114L17.5 92M91 114L82.5 92" fill="none" stroke="{neon}" stroke-width="2.2"/></g>'
+                 + f'<path d="M42.8 79.8L44.2 113.6M57.2 79.8L55.8 113.6" fill="none" stroke="{neon}" '
+                   f'stroke-width="1.5"/>'
+                 + _pfad(links, "none") + _pfad(rechts, "none"))
+        oben = (_pfad("M40.4 76.6L43.4 79.2L42.4 85L37.2 82.6Z", jacke)
+                + _pfad("M59.6 76.6L56.6 79.2L57.6 85L62.8 82.6Z", jacke)
+                + f'<path d="M40.8 77.2L37.8 82.4M59.2 77.2L62.2 82.4" stroke="{neon}" stroke-width="1.1" '
+                  f'stroke-linecap="round"/>')
+        return unten, oben
+    if art == "netz":                    # Netzoberteil über einem Sport-BH, Haut scheint durch
+        netz = farbe or "#d42a2a"
+        bh = farbe2 or "#8b8f96"
+        haut_t = haut or "#f6d4ba"
+        bh_form = ("M29.6 114C29.8 104 30.8 96 33 90.4C34.8 86.4 37.4 82.4 38.8 79.6L43.4 79.6"
+                   "C44.4 85.4 46.8 88.2 50 88.2C53.2 88.2 55.6 85.4 56.6 79.6L61.2 79.6"
+                   "C62.6 82.4 65.2 86.4 67 90.4C69.2 96 70.2 104 70.4 114Z")
+        linien = "".join(f'<path d="M{x} 70L{x + 46} 116M{x + 46} 70L{x} 116" fill="none"/>'
+                         for x in range(-46, 104, 4))
+        unten = (_pfad(SCHULTER, haut_t)
+                 + _pfad(bh_form, bh)
+                 + _pfad("M30 106.5C42 104.6 58 104.6 70 106.5L70.4 114L29.6 114Z", mische(bh, "#000000", 0.2))
+                 + f'<defs><clipPath id="{clip}"><path d="{SCHULTER}"/></clipPath></defs>'
+                 + f'<g clip-path="url(#{clip})" stroke="{netz}" stroke-width="0.75" stroke-opacity=".95">{linien}</g>'
+                 + _pfad(SCHULTER, "none")
+                 + f'<path d="M41.5 79.2Q50 87.6 58.5 79.2" fill="none" stroke="{netz}" stroke-width="2.4" '
+                   f'stroke-linecap="round"/>')
+        return unten, ""
+    if art == "sakko_aermellos":         # ärmelloses Sakko mit Revers und tiefem V, Schultern frei
+        sakko = farbe or "#fbfbf8"
+        haut_t = haut or "#f6d4ba"
+        revers = mische(sakko, "#000000", 0.07)
+        naht = mische(sakko, "#000000", 0.28)
+        koerper = ("M27.4 114C27.8 101 29.4 93 31.8 88C33.8 84 36.6 81 40 79.2L43 79L50 101L57 79L60 79.2"
+                   "C63.4 81 66.2 84 68.2 88C70.6 93 72.2 101 72.6 114Z")
+        unten = (_pfad(SCHULTER, haut_t)
+                 + _pfad(koerper, sakko)
+                 + _pfad("M43 79L38.4 85.8L42.2 87.8L39.8 90.8L49.2 102.4L50 101Z", revers)
+                 + _pfad("M57 79L61.6 85.8L57.8 87.8L60.2 90.8L50.8 102.4L50 101Z", revers)
+                 + f'<path d="M50 102L50 114" stroke="{naht}" stroke-width="1.1"/>'
+                 + "".join(f'<circle cx="50" cy="{y}" r="1.45" fill="{naht}"/>' for y in (105.5, 111.5)))
         return unten, ""
     if art == "ringel":                  # quer gestreiftes Shirt (Bretagne-Streifen)
         streifen_farbe = farbe or "#2468c9"
@@ -776,6 +842,80 @@ def _brille(glas: str | None = None) -> str:
             f'<rect x="52.4" y="44.6" width="11.2" height="8.4" rx="2.8" {fuellung}/>'
             '<path d="M47.6 47.6Q50 46 52.4 47.6M36.4 47.4L33.4 46.8M63.6 47.4L66.6 46.8" fill="none"/>'
             '</g>')
+
+
+def _sonnenbrille(glas: str | None = None) -> str:
+    """Sonnenbrille mit dunklen, leicht spiegelnden Gläsern."""
+    g = glas or "#1c1c22"
+    return ('<g class="brille">'
+            f'<rect x="35.4" y="43.6" width="12.6" height="9.6" rx="3.6" fill="{g}"/>'
+            f'<rect x="52" y="43.6" width="12.6" height="9.6" rx="3.6" fill="{g}"/>'
+            '<path d="M48 46.8Q50 45.2 52 46.8M35.4 46.6L33.2 46M64.6 46.6L66.8 46" fill="none"/>'
+            '</g>'
+            '<path d="M38 46.4L41.4 45.4M54.6 46.4L58 45.4" stroke="#ffffff" stroke-opacity=".55" '
+            'stroke-width="1.2" stroke-linecap="round"/>')
+
+
+def _perlenkette() -> str:
+    """Perlenkette, die vorne über dem Ausschnitt liegt."""
+    perlen = []
+    for i in range(13):
+        t = i / 12
+        x = (1 - t) ** 2 * 41.4 + 2 * (1 - t) * t * 50 + t ** 2 * 58.6
+        y = (1 - t) ** 2 * 79.2 + 2 * (1 - t) * t * 96.4 + t ** 2 * 79.2
+        perlen.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="1.25" fill="#f8f4ea" stroke="#a9a293" '
+                      f'stroke-width=".5"/>')
+    return "".join(perlen)
+
+
+def _halsband(farbe: str = "#1d1d21") -> str:
+    """Enges Halsband (Choker) mit kleinem Ring."""
+    return (_pfad("M43.5 70.4Q50 73.2 56.5 70.4L56.5 73.6Q50 76.4 43.5 73.6Z", farbe)
+            + '<circle cx="50" cy="76.4" r="1.3" fill="none" stroke="#b8bcc4" stroke-width=".9"/>')
+
+
+def _blumenkranz() -> str:
+    """Kranz aus bunten Blüten und Blättern quer über den Kopf."""
+    import math
+    farben = ["#e8473a", "#fbfbf8", "#f2c14e", "#b072d6", "#f39a2b", "#ef7fb0", "#5aa0e0"]
+    teile = []
+    punkte = []
+    for i in range(9):
+        w = math.radians(196 + i * 148 / 8)
+        punkte.append((50 + 18.2 * math.cos(w), 35.6 + 8.4 * math.sin(w)))
+    for i, (x, y) in enumerate(punkte[:-1]):          # Blätter zwischen den Blüten
+        x2, y2 = punkte[i + 1]
+        mx, my = (x + x2) / 2, (y + y2) / 2 - 1.6
+        teile.append(f'<ellipse cx="{mx:.2f}" cy="{my:.2f}" rx="2.4" ry="1.1" fill="#5f9b4c" '
+                     f'transform="rotate({-25 if i % 2 else 25} {mx:.2f} {my:.2f})"/>')
+    for i, (x, y) in enumerate(punkte):
+        c = farben[i % len(farben)]
+        for k in range(5):
+            w = math.radians(k * 72 - 90)
+            teile.append(f'<circle cx="{x + 1.5 * math.cos(w):.2f}" cy="{y + 1.5 * math.sin(w):.2f}" '
+                         f'r="1.35" fill="{c}" stroke="#3a3330" stroke-width=".35"/>')
+        teile.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r=".9" fill="#f2c14e"/>')
+    return "".join(teile)
+
+
+REGENBOGEN = ["#e8473a", "#f39a2b", "#f2c14e", "#5fae5a", "#3b7dd8", "#8a55c9"]
+
+
+def _regenbogen(x: float, y: float) -> str:
+    """Kleiner aufgemalter Regenbogen auf der Wange (Mitte unten bei x/y)."""
+    boegen = []
+    for i, c in enumerate(REGENBOGEN[:5]):
+        r = 3.7 - i * 0.62
+        boegen.append(f'<path d="M{x - r:.2f} {y}A{r:.2f} {r:.2f} 0 0 1 {x + r:.2f} {y}" fill="none" '
+                      f'stroke="{c}" stroke-width=".66"/>')
+    return "".join(boegen)
+
+
+def _prideflagge(x: float, y: float) -> str:
+    """Kleine aufgemalte Regenbogenflagge auf der Wange (Mitte bei x/y)."""
+    streifen = "".join(f'<rect x="{x - 3.4:.2f}" y="{y - 2.1 + i * 0.7:.2f}" width="6.8" height=".72" fill="{c}"/>'
+                       for i, c in enumerate(REGENBOGEN))
+    return f'<g transform="rotate(-8 {x} {y})">{streifen}</g>'
 
 
 def _cap(farbe: str) -> str:
@@ -1270,6 +1410,32 @@ def _bild_origami(uid: str) -> str:
             + kranich + "".join(stern) + _pfad(umriss, "none"))
 
 
+def _bild_weste(uid: str) -> str:
+    """Neongelbe Ordnerweste mit Reflexstreifen."""
+    neon = "#dcef1d"
+    innen = mische(neon, "#000000", 0.3)
+    reflex = "#c9ccd1"
+    form = ("M30 18L42 18L50 42L58 18L70 18C70 34 74 44 82 50L82 86Q82 89 79 89L21 89Q18 89 18 86"
+            "L18 50C26 44 30 34 30 18Z")
+    clip = f"ws{uid}"
+    return (f'<g transform="translate(50 54) scale(.8) translate(-50 -54)">'
+            '<ellipse cx="50" cy="93" rx="30" ry="3.2" fill="#000000" fill-opacity=".12"/>'
+            + _pfad("M42 18Q50 23.5 58 18L50 42Z", innen)
+            + f'<defs><clipPath id="{clip}"><path d="{form}"/></clipPath></defs>'
+            + _pfad(form, neon, linie=False)
+            + f'<g clip-path="url(#{clip})">'
+              f'<rect x="0" y="60" width="100" height="6.4" fill="{reflex}"/>'
+              f'<rect x="0" y="74" width="100" height="6.4" fill="{reflex}"/>'
+              f'<rect x="33" y="10" width="6.4" height="50" fill="{reflex}"/>'
+              f'<rect x="60.6" y="10" width="6.4" height="50" fill="{reflex}"/>'
+              '<path d="M0 62.2H100M0 76.2H100" stroke="#ffffff" stroke-width=".9"/></g>'
+            + _pfad(form, "none")
+            + '<text x="50" y="56.4" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" '
+              'font-weight="900" font-size="7.2" fill="#1d1b18" textLength="22" '
+              'lengthAdjust="spacingAndGlyphs">ORDNER</text>'
+            + '</g>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
@@ -1277,7 +1443,7 @@ BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bil
           "oblaten": _bild_oblaten, "obstkorb": _bild_obstkorb,
           "hopptimist": _bild_hopptimist, "programmheft": _bild_programmheft,
           "lupe": _bild_lupe, "osterei": _bild_osterei,
-          "origami": _bild_origami}
+          "origami": _bild_origami, "weste": _bild_weste}
 
 
 # ---------------------------------------------------------------------------
@@ -1307,7 +1473,8 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
                                 _farbe(aussehen.get("oberteil_farbe2"), FARBEN, None), uid,
                                 aussehen.get("krawatte", "lang"),
                                 _farbe(aussehen.get("oberteil_saum"), FARBEN, None), haut,
-                                aussehen.get("aufdruck"), aussehen.get("aufdruck_farbe"))
+                                aussehen.get("aufdruck"), aussehen.get("aufdruck_farbe"),
+                                aussehen.get("oberteil_muster"))
         extra = {}                              # "brille:rot" -> {"brille": "rot"}
         for e in extras:
             k, _, v = str(e).partition(":")
@@ -1326,12 +1493,23 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         if not helm and frisur == "zoepfe":
             teile.append(_zoepfe(haar))
         teile.append(_hals(schatten))
+        if "halsband" in extra:
+            teile.append(_halsband(_farbe(extra["halsband"], FARBEN, "#1d1d21")))
         teile.append(oben)
+        if "perlenkette" in extra:
+            teile.append(_perlenkette())
         if "halstuch" in extra:
             teile.append(_halstuch(_farbe(extra["halstuch"] or "rot", FARBEN, FARBEN["rot"])))
         teile.append(_kopf(haut))
         if aussehen.get("bart"):
             teile.append(_bart(aussehen["bart"], bartfarbe))
+        wange = 56.2 if aussehen.get("bart") else 58.2   # mit Bart höher, damit es auf der Haut bleibt
+        if "regenbogen" in extra:                # aufgemalt: links, bei "beide" auf beiden Wangen
+            teile.append(_regenbogen(40.2, wange))
+            if extra["regenbogen"] == "beide":
+                teile.append(_regenbogen(59.8, wange))
+        if "prideflagge" in extra:
+            teile.append(_prideflagge(40.8, wange - 0.8))
         if helm:
             teile.append(_helm(_farbe(helm, FARBEN, HELMFARBEN[0]), uid,
                                _farbe(aussehen.get("helm2"), FARBEN, None)))
@@ -1355,8 +1533,12 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
                                       bunt=extra["kopftuch"] == "bunt"))
             if "zylinder" in extra:
                 teile.append(_zylinder())
+            if "blumenkranz" in extra:
+                teile.append(_blumenkranz())
             if "brille" in extra:
                 teile.append(_brille(_farbe(extra["brille"], FARBEN, None) if extra["brille"] else None))
+            if "sonnenbrille" in extra:
+                teile.append(_sonnenbrille(_farbe(extra["sonnenbrille"], FARBEN, None) if extra["sonnenbrille"] else None))
         teile.append("</g>")
     teile.append("</g>")
     teile.append(f'<circle cx="50" cy="50" r="47" fill="none" stroke="{rand}" '
