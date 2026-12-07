@@ -8,7 +8,7 @@
 #              mittel_mann (mittellange Männerfrisur) | locken_mann (mittellange Locken) |
 #              wellen_lang (lange, wellige Haare) | manbun (zurückgekämmt mit Männerdutt) |
 #              foehn (gefönte Föhnfrisur) | licht (lichtes Haar, Kranz über den Ohren) |
-#              bob_kurz (Bob bis etwa zum Kinn)
+#              bob_kurz (Bob bis etwa zum Kinn) | locken_kinn (Locken, hinten kürzer als locken_mittel)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze"]
 #
@@ -364,7 +364,7 @@ frisur = "kurz"
 [Steffi]
 haut = "hell"
 haare = "rotbraun"
-frisur = "locken_mittel"
+frisur = "locken_kinn"
 
 ["Opas Lupe"]
 bild = "lupe"
