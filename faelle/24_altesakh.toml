@@ -1,0 +1,87 @@
+# Fall 24: Leise rieselt der Punsch (Karte selbst entworfen, Norden oben, Haupttor zur Alser Straße unten)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 24
+titel = "Leise rieselt der Punsch"
+ort = "Christkindlmarkt im Alten AKH"
+schwierigkeit = "mittel"
+seed = 1
+
+frage = "Wer hat den Orangenpunsch ausgetrunken?"
+tat = "hat den Orangenpunsch ausgetrunken"
+
+intro = """
+Advent in Wien heißt Punsch im Alten AKH. Die Bande hat sich am Christkindlmarkt im großen Hof
+verabredet: ein paar Runden Eisstockschießen, heiße Maroni und danach vielleicht noch ein Krügerl
+in der Stiegl-Ambulanz. Ein dampfender Orangenpunsch wurde schon mal besorgt und kurz abgestellt.
+Doch als er gebraucht wird, ist das Häferl leer, und nur noch die Orangenscheibe klebt am Rand.
+Wer hat sich da heimlich aufgewärmt?
+"""
+
+plan = """
+BBBBCC
+BBBBCC
+DDDDCC
+DDDDCC
+AADDEE
+AAFFEE
+"""
+
+objekte = """
+.. Ei .. Ei Vs ..
+.. .. Ei .. Sh ..
+Bm .. .. Wb Vs Sh
+.. Ba Bm .. .. Vs
+Ti Bh .. Bm Mb ..
+Th Bh .. .. .. Ba
+"""
+
+[stil]
+akzent = "#d0601d"           # Orangenpunsch
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Stiegl-Ambulanz", praep = "in der Stiegl-Ambulanz", farbe = "#e6cfae" }
+B = { name = "Eisstockbahn", praep = "auf der Eisstockbahn", farbe = "#d6e8f2" }
+C = { name = "Punschstände", praep = "bei den Punschständen", farbe = "#f3d3cd" }
+D = { name = "Hof", praep = "im Hof", farbe = "#e1e8d3" }
+E = { name = "Maronistand", praep = "beim Maronistand", farbe = "#efdca0" }
+F = { name = "Haupttor", praep = "beim Haupttor", farbe = "#d4cdc0" }
+
+[[personen]]
+name = "Jessica"
+kurz = "Je"
+bereich = "D"
+aussehen = { oberteil = "jacke", oberteil_farbe = "#8b1e3f", extras = ["baskenmuetze:#2c3a55"] }
+
+[[personen]]
+name = "Robert"
+kurz = "Ro"
+bereich = "F"
+aussehen = { oberteil = "jacke", oberteil_farbe = "#2c3a55", extras = ["schiebermuetze"] }
+
+[[personen]]
+name = "Rene"
+kurz = "Re"
+bereich = "C"
+aussehen = { oberteil = "pullover", oberteil_farbe = "#3f7d4e" }
+
+[[personen]]
+name = "Leah"
+bereich = "A"
+aussehen = { oberteil = "jacke", oberteil_farbe = "#d6c6a8" }
+
+[[personen]]
+name = "Johann"
+kurz = "Jo"
+bereich = "B"
+aussehen = { oberteil = "jacke", oberteil_farbe = "#2f6b45" }
+
+[opfer]
+name = "Orangenpunsch"
+bereich = "C"
+nominativ = "der Orangenpunsch"
+dativ = "dem Orangenpunsch"
+akkusativ = "den Orangenpunsch"

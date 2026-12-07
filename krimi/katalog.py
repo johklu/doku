@@ -528,6 +528,24 @@ _BEICHTSTUHL = """
 <path class="w" style="stroke:#b8506a;stroke-width:2.4" d="M40 41v46M50 41v46M60 41v46"/>"""
 
 
+# --- Christkindlmarkt (Fall 24) ---
+
+_EISSTOCK = """
+<path style="stroke:#5a3a1e;stroke-width:8" d="M50 52C50 34 56 20 70 12"/>
+<rect class="f" style="fill:#c8342b;fill-opacity:1" x="16" y="48" width="68" height="20" rx="10"/>
+<path class="w" style="stroke:#f4efe6;stroke-width:3" d="M26 58h48"/>
+<rect class="k" x="12" y="66" width="76" height="13" rx="6.5"/>"""
+
+_MARONIBRATER = """
+<path style="stroke-width:6" d="M82 30V8"/>
+""" + "".join(f'<circle style="fill:#7a4a24;stroke-width:2.6" cx="{x}" cy="{y}" r="6"/>'
+              for x, y in [(26, 25), (38, 22), (50, 25), (62, 22)]) + """
+<path class="f" style="fill:#8a8783;fill-opacity:1" d="M8 30h84l-6 10H14z"/>
+<rect class="k" x="18" y="40" width="64" height="46" rx="6"/>
+<rect class="f" style="fill:#e8752a;fill-opacity:1" x="34" y="56" width="32" height="16" rx="3"/>
+<path d="M26 86v6M74 86v6"/>"""
+
+
 KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     # besetzbar
     _o("Si", "Sitz", True, "einem Sitz", "dem Sitz",
@@ -647,6 +665,9 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     _o("Bc", "Beichtstuhl", True, "einem Beichtstuhl", "dem Beichtstuhl",
        "saß in einem Beichtstuhl", "saß im Beichtstuhl", "Niemand saß in einem Beichtstuhl.",
        _BEICHTSTUHL),
+    # Christkindlmarkt (Fall 24)
+    _o("Ei", "Eisstock", False, "einem Eisstock", "dem Eisstock", icon=_EISSTOCK),
+    _o("Mb", "Maronibrater", False, "einem Maronibrater", "dem Maronibrater", icon=_MARONIBRATER),
 ]}
 
 # Diese Gegenstände dürfen 1 oder 2 Felder groß sein

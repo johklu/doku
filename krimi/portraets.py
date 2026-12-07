@@ -1489,6 +1489,25 @@ def _bild_opferkerze(uid: str) -> str:
               'stroke="#9a9a9a" stroke-width="2.2" stroke-linecap="round"/>')
 
 
+def _bild_orangenpunsch(uid: str) -> str:
+    """Rotes Punschhäferl mit dampfendem Orangenpunsch, Orangenscheibe am Rand und Zimtstange."""
+    haeferl, haeferl_d, punsch = "#b3262d", "#8a1c22", "#e3781f"
+    orange, orange_h = "#f39a2b", "#f9c66a"
+    return ('<ellipse cx="48" cy="90" rx="26" ry="3" fill="#000000" fill-opacity=".12"/>'
+            + '<path d="M44 30c-4-5 4-8 0-13M56 30c-4-5 4-8 0-13" fill="none" stroke="#9a9a9a" '
+              'stroke-width="2.2" stroke-linecap="round"/>'
+            + _pfad("M68 50C82 50 84 74 68 74V67C75 67 75 57 68 57Z", haeferl)
+            + _pfad("M27 42H69V78C69 84 65 88 59 88H37C31 88 27 84 27 78Z", haeferl)
+            + _pfad("M27 42C27 38 69 38 69 42C69 46 27 46 27 42Z", punsch)
+            + '<path d="M60 43L71 20" fill="none" stroke="#7a4a24" stroke-width="4.4" stroke-linecap="round"/>'
+            + '<path d="M48 58l0 18M40 63l16 8M40 71l16-8" fill="none" stroke="#ffffff" stroke-width="2.4" '
+              'stroke-linecap="round" stroke-opacity=".9"/>'
+            + f'<circle cx="31" cy="36" r="10" fill="{orange}" class="l"/>'
+            + f'<circle cx="31" cy="36" r="7" fill="{orange_h}"/>'
+            + '<path d="M31 29v14M24 36h14M26 31l10 10M36 31L26 41" fill="none" stroke="#ffffff" '
+              'stroke-width="1.2" stroke-opacity=".9"/>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
@@ -1497,7 +1516,8 @@ BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bil
           "hopptimist": _bild_hopptimist, "programmheft": _bild_programmheft,
           "lupe": _bild_lupe, "osterei": _bild_osterei,
           "origami": _bild_origami, "weste": _bild_weste,
-          "oachkatzl": _bild_oachkatzl, "opferkerze": _bild_opferkerze}
+          "oachkatzl": _bild_oachkatzl, "opferkerze": _bild_opferkerze,
+          "orangenpunsch": _bild_orangenpunsch}
 
 
 # ---------------------------------------------------------------------------
