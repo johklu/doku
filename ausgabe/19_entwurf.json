@@ -1,0 +1,36 @@
+[
+  {
+    "fall": 19,
+    "titel": "Ohne Titel",
+    "taeter": "Carli",
+    "positionen": {
+      "Carli": "A6",
+      "Leah": "B2",
+      "Kaja": "D3",
+      "Rabea": "E1",
+      "Lloyd": "H5",
+      "Pia": "F8",
+      "Julia": "G4",
+      "Opfer": "C7"
+    },
+    "hinweise": [
+      "Carli war am Rand, direkt neben dem Bett.",
+      "Leah war direkt neben dem Fernseher.",
+      "Kaja saß auf einem Stuhl, genau zwei Zeilen unter Rabea.",
+      "Rabea war weiter rechts als Kaja.",
+      "Lloyd war genau eine Zeile unter Julia und weiter rechts.",
+      "Pia war weiter unten als Carli.",
+      "Julia saß in der Badewanne."
+    ],
+    "proben": 1,
+    "loesungsweg": [
+      "Kaja saß auf einem Stuhl, genau zwei Zeilen unter Rabea. Die Stühle stehen in den Zeilen 1 und 3, also saß Kaja in Zeile 3 und Rabea war in Zeile 1.",
+      "Rabea war weiter rechts als Kaja. In Zeile 1 liegt nichts rechts von Spalte E, also saß Kaja nicht auf E3, sondern auf D3, und Rabea war auf E1.",
+      "Julia saß in der Badewanne, also auf G4 oder H4. Lloyd war eine Zeile darunter und weiter rechts. Rechts von H gibt es nichts, also saß Julia auf G4 und Lloyd war auf H5.",
+      "Leah war direkt neben dem Fernseher, also auf A1, C1 oder B2. Zeile 1 gehört Rabea, also war Leah auf B2.",
+      "Carli war am Rand direkt neben dem Bett, also auf A5 oder A6. Zeile 5 gehört Lloyd, also war Carli auf A6.",
+      "Für Pia und das Opfer bleiben die Zeilen 7 und 8 und die Spalten C und F. In Zeile 8 ist nur F8 möglich, in Zeile 7 also C7. Wäre Pia auf C7, läge das Opfer auf F8 im Flur, wo sonst niemand war. Dann gäbe es keinen Übeltäter. Also war Pia auf F8 und das Opfer auf C7.",
+      "Im Schlafzimmer war außer dem Opfer nur Carli. Also: Carli war es!"
+    ]
+  }
+]

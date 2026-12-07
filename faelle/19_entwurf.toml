@@ -1,0 +1,84 @@
+# Fall 19 (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+# OFFEN: Titel, Ort, Frage, Tat, Intro und das „Opfer“ fehlen noch.
+
+nummer = 19
+titel = "Ohne Titel"
+ort = ""
+schwierigkeit = "mittel"
+seed = 1
+kleidung = "bunt"
+
+frage = "Wer war mit dem Opfer allein?"
+tat = "war es"
+
+intro = """
+"""
+
+plan = """
+AAAAACCC
+AAAAACCC
+AAAAACCC
+AAAAEEDD
+BBBBEEDD
+BBBBEEDD
+BBBBEEFF
+BBBBEEFF
+"""
+
+objekte = """
+.. Fe .. St St Kü Ti Rg
+.. .. .. Ti> Ti< Ti .. ..
+Pf .. .. St St .. He Wa
+.. So>@2 So< .. .. .. Bw> Bw<
+.. Bev .. .. .. .. .. ..
+.. Be^ .. .. .. .. Wa Wc
+.. .. .. .. .. .. .. ..
+Sr Sr Sr .. .. Fa .. ..
+"""
+
+[stil]
+akzent = "#2a7f62"
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Wohnzimmer", praep = "im Wohnzimmer", farbe = "#cde4be" }
+B = { name = "Schlafzimmer", praep = "im Schlafzimmer", farbe = "#f0e0ae" }
+C = { name = "Küche", praep = "in der Küche", farbe = "#d3e0ee" }
+D = { name = "Bad", praep = "im Bad", farbe = "#b0aeee" }
+E = { name = "Flur", praep = "im Flur", farbe = "#e2d4ef" }
+F = { name = "Abstellkammer", praep = "in der Abstellkammer", farbe = "#36312b", gesperrt = true }
+
+[[personen]]
+name = "Carli"
+bereich = "B"
+
+[[personen]]
+name = "Leah"
+bereich = "A"
+
+[[personen]]
+name = "Kaja"
+bereich = "A"
+
+[[personen]]
+name = "Rabea"
+bereich = "A"
+
+[[personen]]
+name = "Lloyd"
+bereich = "D"
+
+[[personen]]
+name = "Pia"
+bereich = "E"
+
+[[personen]]
+name = "Julia"
+bereich = "D"
+
+[opfer]
+name = "Opfer"
+bereich = "B"

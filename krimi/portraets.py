@@ -726,11 +726,21 @@ def _schiebermuetze(farbe: str) -> str:
                     "C37 43.8 31.4 42.4 31.6 39.4Z", dunkler))
 
 
-def _kopftuch(farbe: str) -> str:
-    """Um den Kopf gewickeltes Tuch, hinten rechts geknotet, mit Pünktchen."""
-    punkte = "".join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="#ffffff" fill-opacity=".85"/>'
-                     for x, y in ((40, 33), (47, 29.5), (54, 29.5), (61, 33), (43.5, 38.4),
-                                  (50.5, 35), (57.5, 38.4)))
+def _kopftuch(farbe: str, bunt: bool = False) -> str:
+    """Um den Kopf gewickeltes Tuch, hinten rechts geknotet, mit Pünktchen.
+    bunt: rotes Tuch mit großen Tupfen in vielen Farben."""
+    if bunt:
+        farbe = "#e4572e"
+        farben = ["#f2c230", "#2a9d8f", "#3a86ff", "#ffffff", "#8e5cc6", "#43aa8b", "#f2c230"]
+        punkte = "".join(f'<circle cx="{x}" cy="{y}" r="2" fill="{farben[i]}"/>'
+                         for i, (x, y) in enumerate(((40, 33.4), (47, 29.6), (54, 29.6), (61, 33.4),
+                                                     (43.5, 38.6), (50.5, 35), (57.5, 38.6))))
+        punkte += ('<circle cx="72.6" cy="40" r="1.4" fill="#f2c230"/>'
+                   '<circle cx="72.4" cy="47.2" r="1.4" fill="#3a86ff"/>')
+    else:
+        punkte = "".join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="#ffffff" fill-opacity=".85"/>'
+                         for x, y in ((40, 33), (47, 29.5), (54, 29.5), (61, 33), (43.5, 38.4),
+                                      (50.5, 35), (57.5, 38.4)))
     return (_pfad("M66.6 40.2L77 35.4L75.8 42.4Z", farbe)
             + _pfad("M66.8 42L76 48.6L70.8 50.2Z", farbe)
             + _pfad("M32.6 46.6C31.4 31 40 25.4 50 25.4C60 25.4 68.6 31 67.4 46.6"
@@ -1305,7 +1315,8 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
             if "zipfelmuetze" in extra:
                 teile.append(_zipfelmuetze(_farbe(extra["zipfelmuetze"] or "rot", FARBEN, FARBEN["rot"])))
             if "kopftuch" in extra:
-                teile.append(_kopftuch(_farbe(extra["kopftuch"] or "blau", FARBEN, FARBEN["blau"])))
+                teile.append(_kopftuch(_farbe(extra["kopftuch"] or "blau", FARBEN, FARBEN["blau"]),
+                                      bunt=extra["kopftuch"] == "bunt"))
             if "zylinder" in extra:
                 teile.append(_zylinder())
             if "brille" in extra:

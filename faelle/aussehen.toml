@@ -12,7 +12,7 @@
 #              bob_kurz (Bob bis etwa zum Kinn) | locken_kinn (Locken, hinten kürzer als locken_mittel) |
 #              pixie (kurzer Damenschnitt mit seitlichem Pony) | pixie_lang (länger, bis knapp unters Kinn)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
-#   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze"]
+#   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze", "kopftuch:bunt"]
 #
 # Kleidung steht in der Fall-Datei (kleidung = "trikot" | "anzug" | "kittel" | "bunt" | "pulli" ...),
 # einzelne Personen dort mit  aussehen = { oberteil = "jacke", oberteil_farbe = "rot" }.
@@ -378,3 +378,29 @@ frisur = "pixie_lang"
 
 [Osterei]
 bild = "osterei"
+
+# --- Fall 19 ---
+[Kaja]
+haut = "hell"
+frisur = "keine"
+extras = ["kopftuch:bunt"]
+
+[Rabea]
+haut = "hell"
+haare = "braun"
+frisur = "dutt"
+
+[Lloyd]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+
+[Pia]
+haut = "hell"
+haare = "braun"
+frisur = "dutt"
+
+[Julia]
+haut = "hell"
+haare = "blond"
+frisur = "zoepfe"
