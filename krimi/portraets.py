@@ -1438,6 +1438,40 @@ def _bild_icon(kuerzel: str) -> str:
             f'stroke-linejoin="round" stroke-linecap="round">{icon}</g>')
 
 
+def _bild_oachkatzl(uid: str) -> str:
+    """Kugelrundes, sattes Eichhörnchen (Oachkatzl) mit Pinselohren und buschigem Schwanz,
+    hält ein angebissenes Stück Langos; daneben eine kleine Knoblauchfahne."""
+    fell, dunkel, hell, nase = "#c2591f", "#8e3c12", "#f3e2c4", "#2b1d14"
+    langos, langos_d = "#e9b65a", "#c98a2e"
+    return ('<ellipse cx="48" cy="94" rx="30" ry="3" fill="#000000" fill-opacity=".12"/>'
+            + _pfad("M56 90C84 92 95 72 89 54C85 42 93 30 87 20C81 10 65 8 60 18"
+                    "C57 26 65 29 70 34C76 44 71 56 66 64C62 74 58 80 52 85Z", fell)
+            + '<path d="M84 26C88 36 82 46 84 56M80 64C78 72 72 80 64 84" fill="none" '
+              f'stroke="{dunkel}" stroke-width="1.6" stroke-linecap="round"/>'
+            + f'<ellipse cx="44" cy="72" rx="24" ry="21" fill="{fell}" class="l"/>'
+            + f'<ellipse cx="44" cy="76" rx="15" ry="14" fill="{hell}"/>'
+            + f'<ellipse cx="33" cy="92" rx="8" ry="4" fill="{fell}" class="l"/>'
+            + f'<ellipse cx="55" cy="92" rx="8" ry="4" fill="{fell}" class="l"/>'
+            + _pfad("M31 33L27 15L39 26Z", fell) + _pfad("M57 33L61 15L49 26Z", fell)
+            + f'<path d="M27 15l-2.5-3.5M27 15l0-4.5M27 15l2.5-3.5M61 15l-2.5-3.5M61 15l0-4.5M61 15l2.5-3.5" '
+              f'fill="none" stroke="{dunkel}" stroke-width="2" stroke-linecap="round"/>'
+            + f'<ellipse cx="44" cy="40" rx="17" ry="15" fill="{fell}" class="l"/>'
+            + f'<ellipse cx="44" cy="48" rx="10" ry="6.5" fill="{hell}"/>'
+            + f'<circle cx="37.5" cy="38" r="3.2" fill="{nase}"/><circle cx="50.5" cy="38" r="3.2" fill="{nase}"/>'
+            + '<circle cx="38.6" cy="36.9" r="1" fill="#ffffff"/><circle cx="51.6" cy="36.9" r="1" fill="#ffffff"/>'
+            + f'<ellipse cx="44" cy="45" rx="2.6" ry="1.9" fill="{nase}"/>'
+            + f'<path d="M44 46.8v2M44 48.8c-1.5 1.6-3.6 1.6-4.6 0M44 48.8c1.5 1.6 3.6 1.6 4.6 0" '
+              f'fill="none" stroke="{nase}" stroke-width="1.3" stroke-linecap="round"/>'
+            + _pfad("M32 60C32 54 40 52 46 53C53 54 57 57 56 61C55 64 51 63 49 65"
+                    "C46 67 40 68 36 66C33 65 32 63 32 60Z", langos)
+            + "".join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="{langos_d}"/>'
+                      for x, y in [(38, 58), (44, 57), (49, 59), (41, 62), (36, 63)])
+            + f'<ellipse cx="31" cy="61" rx="4.4" ry="3.6" fill="{fell}" class="l"/>'
+            + f'<ellipse cx="57" cy="61" rx="4.4" ry="3.6" fill="{fell}" class="l"/>'
+            + '<path d="M12 42c2-2.4 4 2.4 6 0s4 2.4 6 0M10 50c2-2.4 4 2.4 6 0s4 2.4 6 0" fill="none" '
+              'stroke="#8fae4a" stroke-width="1.8" stroke-linecap="round"/>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
@@ -1445,7 +1479,8 @@ BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bil
           "oblaten": _bild_oblaten, "obstkorb": _bild_obstkorb,
           "hopptimist": _bild_hopptimist, "programmheft": _bild_programmheft,
           "lupe": _bild_lupe, "osterei": _bild_osterei,
-          "origami": _bild_origami, "weste": _bild_weste}
+          "origami": _bild_origami, "weste": _bild_weste,
+          "oachkatzl": _bild_oachkatzl}
 
 
 # ---------------------------------------------------------------------------

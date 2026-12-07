@@ -747,5 +747,47 @@
       "Se l'omino fosse in K7, nel corridoio ci sarebbero anche Leni e Joni. Ma nella stanza della vittima c'era esattamente un'altra persona. Quindi l'omino era in A10, Hanni in K4 e Miri in C7.",
       "In bagno, oltre all'omino di neve, c'era solo Flo. Quindi: Flo ha rubato l'omino di neve!"
     ]
+  },
+  {
+    "fall": 22,
+    "titel": "Im Prater blüh'n wieder die Bäume",
+    "taeter": "Marco",
+    "positionen": {
+      "Lari": "E10",
+      "Marco": "C5",
+      "Leah": "D3",
+      "Johann": "J6",
+      "Hanni": "I8",
+      "Moro": "F1",
+      "Flo": "H9",
+      "Seli": "B2",
+      "Maxi": "G4",
+      "Oachkatzl": "A7"
+    },
+    "hinweise": [
+      "Lari war auf der Jesuitenwiese, am äußeren Rand des Plans, und sonnte sich.",
+      "Marco war genau eine Spalte rechts von Seli und hatte noch fettige Finger vom Langos.",
+      "Leah war am Riesenradplatz und fotografierte das Riesenrad.",
+      "Johann war direkt neben dem Bierfass und wartete auf die Stelze.",
+      "Hanni war nicht am äußeren Rand des Plans und naschte Zuckerwatte.",
+      "Moro saß in einem Autoscooter und rammte alle anderen.",
+      "Flo war genau eine Zeile unter Hanni und band sich die Schuhe.",
+      "Seli saß auf einem Fahrrad und klingelte die Spaziergänger aus dem Weg.",
+      "Maxi war genau zwei Spalten links von Hanni und trug ein Lebkuchenherz um den Hals."
+    ],
+    "proben": 3,
+    "loesungsweg": [
+      "Seli saß auf einem Fahrrad (B2 oder J10), und Marco war eine Spalte weiter rechts. Rechts von J gibt es keine Spalte, also war Seli auf B2 und Marco in Spalte C.",
+      "Lari war am Rand der Jesuitenwiese (E10 oder F10), also in Zeile 10. Moro saß in einem Autoscooter (F1, G1 oder E2), ohne Selis Zeile 2 also in Zeile 1.",
+      "Leah war am Riesenradplatz. Ohne die Zeilen 1 und 2 bleibt dort nur D3. Für Marco bleiben C5, C6 und C7.",
+      "B, C und D gehören Seli, Marco und Leah. Moro und Lari belegen zwei der Spalten E, F und G. Für Johann, Hanni, Flo, Maxi und das Oachkatzl bleiben A, H, I, J und eine aus E, F, G.",
+      "Maxi war zwei Spalten links von Hanni. Hanni war nicht am Rand (also nicht in A oder J), Maxi nicht in A (C ist vergeben), und von E, F, G ist nur eine frei. Also war Maxi in F und Hanni in H oder Maxi in G und Hanni in I.",
+      "Angenommen, Maxi in F und Hanni in H: Hanni wäre auf H7 (unter H9 liegt Laris Zeile 10) und Flo in Zeile 8, wo in A, I und J nur I8 frei ist. Johann (neben dem Bierfass: I5 oder J6) wäre auf J6, Marco auf C5. Für Maxi in F und das Oachkatzl in A blieben die Zeilen 4 und 9, doch F9 ist ein Baum und A9 liegt im Wasser.",
+      "Also war Maxi in G und Hanni in I. Damit war Moro auf F1, Lari auf E10 und Johann auf J6 (I gehört Hanni). Für Flo und das Oachkatzl bleiben die Spalten A und H.",
+      "Flo war eine Zeile unter Hanni. Mit Flo auf A4, A5, A7, H7 oder H9 wäre Hanni in Zeile 3, 4, 6 oder 8. Ohne die Zeilen 3 und 6 bleibt Hanni auf I4 mit Flo auf A5 oder Hanni auf I8 mit Flo auf H9.",
+      "Mit Flo auf A5 wäre Marco auf C7 (Zeilen 5 und 6 sind belegt), das Oachkatzl auf H9 (H7 liegt in Marcos Zeile) und Maxi auf G8. Dann wären zwei Personen mit dem Oachkatzl auf der Hauptallee. Also war Hanni auf I8 und Flo auf H9.",
+      "Das Oachkatzl war in Spalte A, ohne Selis Zeile also auf dem Konstantinhügel. Dort braucht es genau eine weitere Person, und das kann nur Marco auf C5 sein. Maxi war auf G4 (G7 ist ein Baum) und das Oachkatzl auf A7.",
+      "Also: Marco hat das Oachkatzl mit Langos gefüttert!"
+    ]
   }
 ]

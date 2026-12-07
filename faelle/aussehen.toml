@@ -465,3 +465,12 @@ frisur = "kurz"
 
 ["Omino di neve"]
 bild = "icon:Sm"
+
+# --- Fall 22: Prater ---
+[Marco]
+haut = "hell"
+haare = "dunkel"
+frisur = "kurz"
+
+[Oachkatzl]
+bild = "oachkatzl"

@@ -431,6 +431,67 @@ _TIEFSCHNEE = """
 <path style="stroke:#ffffff;stroke-width:3.4" d="M22 18v16M14 26h16M16 20l12 12M28 20L16 32M66 12v14M59 19h14M61 14l10 10M71 14L61 24"/>"""
 
 
+# --- Prater (Fall 22) ---
+
+_RIESENRAD = """
+<path d="M50 44L28 92M50 44L72 92M18 92h64"/>
+<circle class="f" style="fill:#f3efe6;fill-opacity:1" cx="50" cy="44" r="34"/>
+<circle cx="50" cy="44" r="22" style="stroke-width:3"/>
+<path style="stroke-width:2.6" d="M50 10v68M16 44h68M26 20l48 48M74 20L26 68"/>
+<circle class="k" cx="50" cy="44" r="5"/>
+""" + "".join(f'<rect class="f" style="fill:#c8342b;fill-opacity:1;stroke-width:3" x="{x - 5}" y="{y - 2}" width="10" height="9" rx="2"/>'
+              for x, y in [(84, 44), (74, 68), (50, 78), (26, 68), (16, 44), (26, 20), (50, 10), (74, 20)])
+
+_KETTENKARUSSELL = """
+<path d="M50 30v58M34 90h32"/>
+<path style="stroke-width:2.6" d="M22 30L10 60M38 30L32 64M62 30L68 64M78 30L90 60"/>
+<path class="f" style="fill:#e8473a;fill-opacity:1" d="M50 8L16 30H33Z"/>
+<path class="f" style="fill:#f2c14e;fill-opacity:1" d="M50 8L33 30H50Z"/>
+<path class="f" style="fill:#e8473a;fill-opacity:1" d="M50 8L50 30H67Z"/>
+<path class="f" style="fill:#f2c14e;fill-opacity:1" d="M50 8L67 30H84Z"/>
+<rect class="f" style="fill:#3b7dd8;fill-opacity:1;stroke-width:3" x="4" y="59" width="12" height="8" rx="2"/>
+<rect class="f" style="fill:#3b7dd8;fill-opacity:1;stroke-width:3" x="26" y="63" width="12" height="8" rx="2"/>
+<rect class="f" style="fill:#3b7dd8;fill-opacity:1;stroke-width:3" x="62" y="63" width="12" height="8" rx="2"/>
+<rect class="f" style="fill:#3b7dd8;fill-opacity:1;stroke-width:3" x="84" y="59" width="12" height="8" rx="2"/>"""
+
+_HOCHSCHAUBAHN = """
+<path style="stroke:#8a5a2e;stroke-width:3" d="M18 64v26M30 34v56M42 22v68M54 42v48M66 58v32M80 46v44M6 90h88"/>
+<path style="stroke:#8a5a2e;stroke-width:2.4" d="M18 74l12-12M30 62l12 12M42 50l12 12M54 74l12-12M66 74l14-14M30 46l12-12"/>
+<path style="stroke:#c0392b;stroke-width:6" d="M4 72C18 70 26 22 42 22S56 58 66 58 82 34 96 32"/>
+<rect class="f" style="fill:#f2c14e;fill-opacity:1;stroke-width:3.4" x="33" y="9" width="18" height="10" rx="3"/>"""
+
+_LOK = """
+<path style="stroke-width:3" d="M20 20c-6-2-6-10 2-10M30 12c0-6 8-8 10-2"/>
+<rect class="k" x="14" y="24" width="10" height="18" rx="1"/>
+<rect class="f" style="fill:#2f6b45;fill-opacity:1" x="8" y="40" width="40" height="24" rx="5"/>
+<rect class="f" style="fill:#2f6b45;fill-opacity:1" x="46" y="28" width="34" height="36" rx="2"/>
+<rect class="k" x="42" y="20" width="42" height="9" rx="2"/>
+<rect class="f" style="fill:#fff1bf;fill-opacity:1;stroke-width:3" x="53" y="34" width="20" height="13" rx="2"/>
+<rect class="f" style="fill:#c0392b;fill-opacity:1" x="4" y="62" width="84" height="8" rx="2"/>
+<circle class="k" cx="20" cy="79" r="9"/><circle class="k" cx="44" cy="79" r="9"/><circle class="k" cx="70" cy="79" r="9"/>"""
+
+_WAGGON = """
+<rect class="f" style="fill:#c0392b" x="6" y="18" width="88" height="9" rx="2"/>
+<path d="M14 27v15M50 27v15M86 27v15"/>
+<rect class="f" style="fill:#e8a33a" x="10" y="42" width="80" height="24" rx="3"/>
+<path d="M10 66h80"/>
+<circle class="k" cx="28" cy="78" r="8"/><circle class="k" cx="72" cy="78" r="8"/>"""
+
+_AUTOSCOOTER = """
+<path style="stroke-width:3" d="M64 36V10"/>
+<path style="stroke:#e0a40b;stroke-width:3.4" d="M56 10l6-6 2 7 7-6"/>
+<rect class="f" style="fill:#3b7dd8" x="14" y="38" width="72" height="34" rx="14"/>
+<path class="f" style="fill:#3b7dd8" d="M24 40c0-10 6-16 16-16s14 6 14 16z"/>
+<circle cx="66" cy="50" r="7" style="stroke-width:3"/>
+<rect class="k" x="6" y="70" width="88" height="12" rx="6"/>"""
+
+_BIERFASS = """
+<path class="f" style="fill:#b5834f;fill-opacity:1" d="M26 12h48c9 22 9 54 0 76H26c-9-22-9-54 0-76z"/>
+<path class="w" style="stroke:#6e4a2a;stroke-width:2.4" d="M41 12v76M59 12v76"/>
+<path style="stroke-width:4.4" d="M20 30h60M20 70h60"/>
+<rect class="k" x="43" y="43" width="14" height="11" rx="2"/>"""
+
+
 KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     # besetzbar
     _o("Si", "Sitz", True, "einem Sitz", "dem Sitz",
@@ -529,6 +590,18 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     _o("Bt", "Baumhaus", True, "einem Baumhaus", "dem Baumhaus",
        "stand unter einem Baumhaus", "stand unter dem Baumhaus", "Niemand stand unter einem Baumhaus.",
        _BAUMHAUS),
+    # Prater (Fall 22)
+    _o("Rr", "Riesenrad", False, "einem Riesenrad", "dem Riesenrad", icon=_RIESENRAD),
+    _o("Kr", "Kettenkarussell", False, "einem Kettenkarussell", "dem Kettenkarussell",
+       icon=_KETTENKARUSSELL),
+    _o("Hb", "Hochschaubahn", False, "einer Hochschaubahn", "der Hochschaubahn", icon=_HOCHSCHAUBAHN),
+    _o("Lk", "Lok", False, "einer Lok", "der Lok", icon=_LOK),
+    _o("Bf", "Bierfass", False, "einem Bierfass", "dem Bierfass", icon=_BIERFASS),
+    _o("Au", "Autoscooter", True, "einem Autoscooter", "dem Autoscooter",
+       "saß in einem Autoscooter", "saß im Autoscooter", "Niemand saß in einem Autoscooter.",
+       _AUTOSCOOTER),
+    _o("Wg", "Waggon", True, "einem Waggon", "dem Waggon",
+       "saß in einem Waggon", "saß im Waggon", "Niemand saß in einem Waggon.", _WAGGON),
 ]}
 
 # Diese Gegenstände dürfen 1 oder 2 Felder groß sein
