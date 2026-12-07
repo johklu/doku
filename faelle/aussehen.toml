@@ -358,14 +358,13 @@ extras = ["brille"]
 
 [Oskar]
 haut = "hell"
-frisur = "kurz"
 haare = "braun"
-extras = ["cap:#7a4a2a"]
+frisur = "kurz"
 
-[Steffi]                   # Bob wie Carli und Britta, nur etwas kürzer
+[Steffi]
 haut = "hell"
 haare = "rotbraun"
-frisur = "bob_kurz"
+frisur = "locken_mittel"
 
 ["Opas Lupe"]
 bild = "lupe"

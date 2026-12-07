@@ -64,7 +64,7 @@ aussehen = { oberteil = "pulli_hemd", oberteil_farbe = "#3f7d4e" }   # weißes H
 [[personen]]
 name = "Oskar"
 bereich = "A"
-aussehen = { oberteil_farbe = "rot" }
+aussehen = { oberteil_farbe = "schwarz" }
 
 [[personen]]
 name = "Steffi"
@@ -74,6 +74,7 @@ aussehen = { oberteil_farbe = "lila" }
 [[personen]]
 name = "Johann"
 bereich = "F"
+aussehen = { oberteil_farbe = "weiss" }
 
 [[personen]]
 name = "Leah"
