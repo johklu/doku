@@ -8,7 +8,8 @@
 #              mittel_mann (mittellange Männerfrisur) | locken_mann (mittellange Locken) |
 #              wellen_lang (lange, wellige Haare) | manbun (zurückgekämmt mit Männerdutt) |
 #              foehn (gefönte Föhnfrisur) | licht (lichtes Haar, Kranz über den Ohren) |
-#              bob_kurz (Bob bis etwa zum Kinn) | locken_kinn (Locken, hinten kürzer als locken_mittel)
+#              bob_kurz (Bob bis etwa zum Kinn) | locken_kinn (Locken, hinten kürzer als locken_mittel) |
+#              pixie (kurzer Damenschnitt mit seitlichem Pony)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze"]
 #
@@ -19,7 +20,9 @@
 # oberteil = "ringel" (quer gestreift, oberteil_farbe = Streifen, oberteil_farbe2 = Grund),
 # oberteil = "top" (ärmellos mit schmalen Trägern),
 # oberteil = "pulli_hemd" (Pulli mit Rundhals über einem Hemd, oberteil_farbe2 = Hemd),
-# oberteil = "pullunder" (ärmellos mit V-Ausschnitt über einer Bluse, oberteil_farbe2 = Bluse); beim Shirt
+# oberteil = "pullunder" (ärmellos mit V-Ausschnitt über einer Bluse, oberteil_farbe2 = Bluse),
+# oberteil = "pullover" (schlichter Pulli mit Rundhals), oberteil = "cardigan" (offene Strickjacke
+# über einem Shirt, oberteil_farbe2 = Shirt); beim Shirt
 # druckt  aufdruck = "TEXT"  Buchstaben auf die Brust (aufdruck_farbe = "bunt" oder eine Farbe).
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
@@ -277,35 +280,31 @@ extras = ["cap:weiss"]
 bild = "ordner"
 
 # --- Fall 13: Südkurve ---
-# VORLÄUFIG: Die Figuren von Fall 13 (Malte, Leo, Simon, Tine, Philipp, Pullifarben)
-# werden später noch angepasst. Ändern, dann neu bauen: python3 baue.py faelle/13_suedkurve.toml --vorschau
 [Malte]
 haut = "hell"
 haare = "dunkelblond"
 frisur = "kurz"
-bart = "voll"
 
-[Leo]
+[Leo]                      # weiblich
 haut = "hell"
 haare = "schwarz"
-frisur = "mittel_mann"
+frisur = "lang"
 
 [Simon]
 haut = "hell"
 haare = "braun"
 frisur = "kurz"
-extras = ["brille"]
 
-[Tine]
+[Tine]                     # männlich
 haut = "hell"
 haare = "braun"
-frisur = "lang"
+frisur = "kurz"
 
 [Philipp]
 haut = "hell"
 haare = "dunkel"
 frisur = "kurz"
-bart = "kinn_schnauz"
+extras = ["cap"]
 
 [Oblaten]
 bild = "oblaten"
@@ -373,7 +372,7 @@ bild = "lupe"
 [Keke]
 haut = "hell"
 haare = "rot"
-frisur = "kurz"
+frisur = "pixie"
 
 [Osterei]
 bild = "osterei"

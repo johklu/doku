@@ -271,6 +271,32 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                 + _pfad("M42.2 76.6L49.6 83L43.2 88.2L39.8 81.2Z", hemd)
                 + _pfad("M57.8 76.6L50.4 83L56.8 88.2L60.2 81.2Z", hemd))
         return unten, oben
+    if art == "pullover":                # schlichter Pullover mit Rundhals und Rippbündchen
+        grund = farbe or "#8b9097"
+        dunkel = mische(grund, "#000000", 0.22)
+        unten = (_pfad(SCHULTER, grund)
+                 + f'<path d="M24 92C25.6 98 26.4 106 26.6 114M76 92C74.4 98 73.6 106 73.4 114" '
+                   f'fill="none" stroke="{dunkel}" stroke-width="1.2" stroke-linecap="round"/>')
+        oben = (f'<path d="M41.4 79.4Q50 88.8 58.6 79.4" fill="none" stroke="{dunkel}" '
+                f'stroke-width="3.2" stroke-linecap="round"/>')
+        return unten, oben
+    if art == "cardigan":                # offene Strickjacke mit Knöpfen über einem hellen Shirt
+        grund = farbe or "#d8c3a0"
+        shirt = farbe2 or "#fbfbf8"
+        dunkel = mische(grund, "#000000", 0.25)
+        links = "M5 114C7 90 25 79.8 40 78.5L42.4 79.2C43.4 90 44.8 102 45.6 114Z"
+        rechts = "M95 114C93 90 75 79.8 60 78.5L57.6 79.2C56.6 90 55.2 102 54.4 114Z"
+        knoepfe = "".join(f'<circle cx="{x:.1f}" cy="{y}" r="1.5" fill="#8a6a45" class="l"/>'
+                          for x, y in ((42, 86.4), (42.7, 93.2), (43.4, 100)))
+        unten = (_pfad(SCHULTER, shirt)
+                 + '<path d="M43.4 79.6Q50 86.4 56.6 79.6" fill="none" stroke="#c9c9c3" stroke-width="1.3"/>'
+                 + _pfad(links, grund) + _pfad(rechts, grund)
+                 + f'<path d="M41.4 80.4C42.4 91 43.6 102.4 44.4 113.6M58.6 80.4C57.6 91 56.4 102.4 55.6 113.6" '
+                   f'fill="none" stroke="{dunkel}" stroke-width="1.1"/>'
+                 + f'<path d="M24 92C25.6 98 26.4 106 26.6 114M76 92C74.4 98 73.6 106 73.4 114" '
+                   f'fill="none" stroke="{dunkel}" stroke-width="1.1" stroke-linecap="round"/>'
+                 + knoepfe)
+        return unten, ""
     if art == "pullunder":               # ärmelloser Pullunder mit V-Ausschnitt über einer Bluse
         grund = farbe or "#c2c6cb"
         hemd = farbe2 or "#fbfbf8"
@@ -440,6 +466,16 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
         return (_pfad("M33.4 48C31.6 35 38.5 26.3 50 26.3C61.5 26.3 68.4 35 66.6 48"
                       "C64.6 41 58.6 37.2 51.2 36.8C50.6 34.2 50.2 31.6 50 29.6"
                       "C49.8 31.6 49.4 34.2 48.8 36.8C41.4 37.2 35.4 41 33.4 48Z", farbe))
+    if frisur == "pixie":        # kurzer Damenschnitt: seitlicher Pony, weiche Spitzen über den Ohren
+        return (_pfad("M34.6 59.4C29 52 28.6 39.6 34 32.4C38.2 26.8 44 24.4 50.4 24.4"
+                      "C58.6 24.6 65 29 68 35.6C70.8 42 70.4 50.6 66.6 58.2"
+                      "C65.6 54.6 64.8 51.4 64.6 48.2C64.2 44.6 62.6 41.8 60 40.4"
+                      "C57.4 43.6 52 45.4 46.6 45.6C42.6 45.8 39.6 46.6 38.2 49"
+                      "C37 52 36.4 55.4 34.6 59.4Z", farbe)
+                + f'<path d="M60.4 29.4C57.4 35.4 51.6 40.2 44 42.6" fill="none" stroke="{dunkler}" '
+                  f'stroke-width="1.3" stroke-linecap="round"/>'
+                + f'<path d="M32.8 44.6C32.4 48.6 32.8 52.4 34 55.6M67.2 44.6C67.6 48.6 67.2 52.4 66 55.6" '
+                  f'fill="none" stroke="{dunkler}" stroke-width="1.1" stroke-linecap="round"/>')
     if frisur == "foehn":        # Seitenscheitel, Pony in einer großen Welle zur Seite gefönt
         heller = mische(farbe, "#ffffff", 0.25)
         teile = (_pfad("M27.6 62.4C23.4 49 24.6 28.6 50 20.8C75.4 28.6 76.6 49 72.4 62.4"

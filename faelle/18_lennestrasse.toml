@@ -63,7 +63,7 @@ aussehen = { oberteil_farbe = "lila" }                               # wie in Fa
 [[personen]]
 name = "Oskar"
 bereich = "A"
-aussehen = { oberteil_farbe = "schwarz" }                            # wie in Fall 17
+aussehen = { oberteil = "pulli", oberteil_farbe = "#b3262d" }        # Weihnachtspulli
 
 [[personen]]
 name = "Keke"
@@ -73,10 +73,12 @@ aussehen = { oberteil_farbe = "#e9a23b" }                            # nicht lil
 [[personen]]
 name = "Leah"
 bereich = "A"
+aussehen = { oberteil = "cardigan", oberteil_farbe = "beige" }
 
 [[personen]]
 name = "Johann"
 bereich = "F"
+aussehen = { oberteil = "pullover", oberteil_farbe = "grau" }
 
 [[personen]]
 name = "Rolf"
