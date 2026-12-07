@@ -49,7 +49,7 @@ LOESUNGSWEG = [
     "Johann war dann in Zeile 8, die Person im Flur kann also nur Rolf sein. Rolf war auf C6 "
     "statt auf F6, und das Osterei lag auf D4.",
     "Johann war weiter links als Rolf, also auf B8. Für Oskar bleibt in Zeile 1 nur F1.",
-    "Im Flur war außer dem Osterei nur Rolf. Also: Rolf hat das Osterei versteckt!",
+    "Im Flur war außer dem Osterei nur Rolf. Also: Rolf hat das Osterei aufgehängt!",
 ]
 
 if __name__ == "__main__":

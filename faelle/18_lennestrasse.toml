@@ -8,8 +8,8 @@ schwierigkeit = "mittel"
 seed = 1
 kleidung = "bunt"          # Familientreffen: bunte Oberteile
 
-frage = "Wer hat das Osterei versteckt?"
-tat = "hat das Osterei versteckt"
+frage = "Wer hat das Osterei aufgehängt?"
+tat = "hat das Osterei aufgehängt"
 
 intro = """
 Familienzusammenkunft in Bonn. Steffi hat alle zu einem vorweihnachtlichen Beisammensein
