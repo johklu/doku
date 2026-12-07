@@ -1426,6 +1426,18 @@ def _bild_weste(uid: str) -> str:
             + '</g>')
 
 
+def _bild_icon(kuerzel: str) -> str:
+    """Das Plan-Symbol eines Gegenstands groß in der Plakette (z. B. der Schneemann)."""
+    from .katalog import KATALOG
+    icon = KATALOG[kuerzel].icon
+    icon = (icon.replace(' class="f"', ' fill="#ffffff"')
+                .replace(' class="k"', ' fill="#231d17" fill-opacity=".85"')
+                .replace(' class="w"', ' stroke="#f4efe6" stroke-width="4"'))
+    return ('<ellipse cx="50" cy="87" rx="22" ry="3" fill="#000000" fill-opacity=".12"/>'
+            '<g transform="translate(18 14) scale(.64)" fill="none" stroke="#231d17" stroke-width="4.4" '
+            f'stroke-linejoin="round" stroke-linecap="round">{icon}</g>')
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
@@ -1451,6 +1463,8 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         teile.append(_bild_dose(_farbe(aussehen.get("farbe"), FARBEN, "#ef8a22"), uid))
     elif bild in BILDER:
         teile.append(BILDER[bild](uid))
+    elif bild and bild.startswith("icon:"):   # Symbol eines Gegenstands aus dem Katalog
+        teile.append(_bild_icon(bild.split(":", 1)[1]))
     else:
         haut, schatten = HAUT.get(aussehen.get("haut", "hell"), HAUT["hell"])
         frisur = aussehen.get("frisur", "kurz")

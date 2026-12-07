@@ -77,6 +77,7 @@ class Fall:
     katalog: dict[str, Objekt] = field(default_factory=dict)
     # Gegenstände in eigener Farbe: Feld (r, c) eines Stücks -> Farbe der Hauptfläche
     objektfarben: dict[tuple[int, int], str] = field(default_factory=dict)
+    sprache: str = "de"  # Sprache der Fallseiten: "de" oder "it"
 
     # --- Geometrie -------------------------------------------------------
     @property
@@ -338,4 +339,5 @@ def lade_fall(pfad: str | Path) -> Fall:
         stueck_von=stueck_von,
         stuecke=stuecke,
         objektfarben=objektfarben,
+        sprache=daten.get("sprache", "de"),
     )

@@ -310,13 +310,44 @@ def _seite_regeln(fall: Fall | None) -> str:
 </section>"""
 
 
+# Feste Texte auf den Fallseiten und im Lösungsblock, je nach  sprache = "..."  im Fall
+TEXTE = {
+    "de": {"fall": "Fall", "beteiligte": "Die Beteiligten", "gegenstaende": "Gegenstände",
+           "wer": "Wer war's?", "bereiche": "Bereiche", "gesperrt": "gesperrt", "opfer": "„Opfer“",
+           "einzige": "als einzige Person mit", "weg": "Lösungsweg", "nur": "nur",
+           "stufen": {}},
+    "it": {"fall": "Caso", "beteiligte": "I presenti", "gegenstaende": "Oggetti",
+           "wer": "Chi è stato?", "bereiche": "Stanze", "gesperrt": "chiuso", "opfer": "„vittima“",
+           "einzige": "unica persona", "weg": "Soluzione", "nur": "solo",
+           "stufen": {"leicht": "facile", "mittel": "medio", "schwer": "difficile"}},
+}
+
+# Gegenstandsnamen für die Legende auf Italienisch
+OBJEKTE_IT = {
+    "Sd": "Scrivania", "St": "Sedia", "Pf": "Pianta", "Ti": "Tavolo", "Sm": "Pupazzo di neve",
+    "Wb": "Albero di Natale", "Rg": "Scaffale", "Be": "Letto", "Wa": "Lavandino", "Sr": "Armadio",
+    "He": "Fornello", "Kü": "Frigorifero", "So": "Divano", "Bw": "Vasca da bagno", "Bo": "Boiler",
+    "Wc": "Water", "Se": "Poltrona", "Ba": "Panchina", "Fe": "Televisore", "Te": "Tappeto",
+}
+
+
+def _t(f: Fall, schluessel: str):
+    return TEXTE.get(f.sprache, TEXTE["de"])[schluessel]
+
+
+def _objektname(f: Fall, k: str) -> str:
+    if f.sprache == "it" and k in OBJEKTE_IT:
+        return OBJEKTE_IT[k]
+    return f.katalog[k].name
+
+
 def _legende_bereiche(f: Fall) -> str:
     """Bereiche mit ihren Farben: steht auf der rechten Seite neben der Karte."""
     eintraege = "".join(
         f'<li><span class="farbfeld" style="background:{b.farbe}"></span>'
-        f'<span>{_e(b.name)}{" <i>(gesperrt)</i>" if b.gesperrt else ""}</span></li>'
+        f'<span>{_e(b.name)}{f" <i>({_t(f, 'gesperrt')})</i>" if b.gesperrt else ""}</span></li>'
         for b in f.bereiche.values())
-    return f'<div class="bereichsliste"><h3>Bereiche</h3><ul>{eintraege}</ul></div>'
+    return f'<div class="bereichsliste"><h3>{_t(f, "bereiche")}</h3><ul>{eintraege}</ul></div>'
 
 
 def _legende(f: Fall) -> str:
@@ -327,14 +358,14 @@ def _legende(f: Fall) -> str:
         if o and o.kuerzel not in arten:
             arten.append(o.kuerzel)
     kat = f.katalog
-    arten.sort(key=lambda k: (not kat[k].besetzbar, kat[k].name))
+    arten.sort(key=lambda k: (not kat[k].besetzbar, _objektname(f, k)))
     def zeichen(k):
         if k in f.nur_fuer:          # "nur Leon" statt Haken
-            return f'<span class="nur">nur {_e(f.nur_fuer[k])}</span>'
+            return f'<span class="nur">{_t(f, "nur")} {_e(f.nur_fuer[k])}</span>'
         return (f'<span class="{"ok" if kat[k].besetzbar else "nein"}">'
                 f'{"✓" if kat[k].besetzbar else "✕"}</span>')
     gegenstaende_html = "".join(
-        f'<li>{icon_svg(kat[k])}<span>{_e(kat[k].name)}</span>{zeichen(k)}</li>' for k in arten)
+        f'<li>{icon_svg(kat[k])}<span>{_e(_objektname(f, k))}</span>{zeichen(k)}</li>' for k in arten)
     return f'<ul class="legende">{gegenstaende_html}</ul>'
 
 
@@ -365,7 +396,7 @@ def _karten(r: Raetsel) -> str:
         bild = portraet_svg(p.aussehen, p.name, f"{f.nummer}-{i}", hintergrund,
                             stil["akzent"] if p.opfer else stil["tinte"], opfer=p.opfer)
         texte = "".join(f'<p class="hinweis">{_e(t)}</p>' for t in hinweis_von.get(i, []))
-        zusatz = ' <span class="rolle">(„Opfer“)</span>' if p.opfer else ""
+        zusatz = f' <span class="rolle">({_t(f, "opfer")})</span>' if p.opfer else ""
         karten.append(
             f'<div class="karte{" opfer" if p.opfer else ""}">{bild}'
             f'<div class="name">{_e(p.name)} <span class="kz">({_e(p.kurz)})</span>{zusatz}</div>'
@@ -379,17 +410,17 @@ def _seite_links(r: Raetsel) -> str:
     return f"""
 <section class="seite fall links" {_stil_attr(f)}>
   <div class="kopf">
-    <div class="akte">Fall {f.nummer:02d} · {_e(f.schwierigkeit)}</div>
+    <div class="akte">{_t(f, "fall")} {f.nummer:02d} · {_e(_t(f, "stufen").get(f.schwierigkeit, f.schwierigkeit))}</div>
     <h1>{_e(f.titel)}</h1>
     <div class="ort">{_e(f.ort)}</div>
   </div>
   <p class="intro">{_e(f.intro)}</p>
   <p class="frage">{_e(f.frage)}</p>
-  <h2>Die Beteiligten</h2>
+  <h2>{_t(f, "beteiligte")}</h2>
   {_karten(r)}
-  <h2>Gegenstände</h2>
+  <h2>{_t(f, "gegenstaende")}</h2>
   {_legende(f)}
-  <div class="urteil"><span>Wer war's?</span><span class="linie"></span></div>
+  <div class="urteil"><span>{_t(f, "wer")}</span><span class="linie"></span></div>
 </section>"""
 
 
@@ -413,12 +444,12 @@ def _block_loesung(r: Raetsel, loesung_mm: float = LOESUNG_MM) -> str:
     schritte = "".join(f"<li>{_e(s)}</li>" for s in r.schritte)
     return f"""
   <div class="loesungsblock" {_stil_attr(f)}>
-    <h2>Fall {f.nummer:02d} · {_e(f.titel)}</h2>
-    <div class="aufloesung"><b>{_e(t.name)}</b> {_e(f.tat)}, als einzige Person mit
+    <h2>{_t(f, "fall")} {f.nummer:02d} · {_e(f.titel)}</h2>
+    <div class="aufloesung"><b>{_e(t.name)}</b> {_e(f.tat)}, {_t(f, "einzige")}
       {_e(o.dat)} {_e(bereich.praep)}.</div>
     <div class="loesung-inhalt">
       <figure class="klein">{plan_svg(f, r.loesung, loesung_mm)}</figure>
-      <div><h3>Lösungsweg</h3><ol class="schritte">{schritte}</ol></div>
+      <div><h3>{_t(f, "weg")}</h3><ol class="schritte">{schritte}</ol></div>
     </div>
   </div>"""
 

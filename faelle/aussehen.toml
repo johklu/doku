@@ -431,3 +431,37 @@ bart = "voll"
 
 [Ordnerweste]
 bild = "weste"
+
+# --- Fall 21: Untere Augartenstraße (alle mit Weihnachtsmütze in der Fall-Datei) ---
+[Miri]
+haut = "hell"
+haare = "schwarz"
+frisur = "lang"
+
+[Leni]
+haut = "hell"
+haare = "blond"
+frisur = "dutt"
+
+[Flo]
+haut = "hell"
+haare = "braun"
+frisur = "kurz"
+
+[Seli]
+haut = "hell"
+haare = "dunkelblond"
+frisur = "pferdeschwanz"
+
+[Hanni]
+haut = "hell"
+haare = "rotbraun"
+frisur = "locken_lang"
+
+[Pier]
+haut = "hell"
+haare = "dunkel"
+frisur = "kurz"
+
+["Omino di neve"]
+bild = "icon:Sm"
