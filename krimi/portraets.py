@@ -1235,13 +1235,49 @@ def _bild_osterei(uid: str) -> str:
             + _pfad("M50 30.6L53.6 33.4L46.4 33.4Z", "#d7322b"))
 
 
+def _bild_origami(uid: str) -> str:
+    """Gefalteter Papierkranich mit hellen und dunklen Facetten, daneben ein Papierstern."""
+    rot, rot_d, rot_h = "#d7322b", "#a5221d", "#ec6a5f"
+    gelb, gelb_d = "#f2c230", "#c99a14"
+
+    def poly(punkte, farbe, linie=True):
+        d = "M" + "L".join(f"{x} {y}" for x, y in punkte) + "Z"
+        return _pfad(d, farbe, linie=linie)
+
+    kranich = (poly([(46, 60), (62, 18), (60, 58)], rot_h)            # Flügel hinten
+               + poly([(52, 60), (62, 18), (60, 58)], rot_d, linie=False)
+               + poly([(28, 64), (50, 54), (72, 64), (50, 72)], rot)    # Körper
+               + poly([(50, 54), (72, 64), (50, 72)], rot_d)
+               + poly([(30, 64), (36, 61), (22, 34)], rot)              # Hals
+               + poly([(22, 34), (27, 37), (15, 44)], rot_d)            # Kopf
+               + poly([(70, 64), (64, 61), (86, 36)], rot_h)            # Schwanz
+               + poly([(38, 62), (58, 58), (46, 26)], rot))             # Flügel vorne
+    stern = []
+    for i in range(5):
+        w = math.radians(-90 + 72 * i)
+        w1, w2 = math.radians(-90 + 72 * i - 36), math.radians(-90 + 72 * i + 36)
+        cx, cy, r, ri = 27, 82, 10, 4.2
+        spitze = (round(cx + r * math.cos(w), 1), round(cy + r * math.sin(w), 1))
+        l = (round(cx + ri * math.cos(w1), 1), round(cy + ri * math.sin(w1), 1))
+        rr = (round(cx + ri * math.cos(w2), 1), round(cy + ri * math.sin(w2), 1))
+        stern.append(poly([(cx, cy), l, spitze], gelb, linie=False))
+        stern.append(poly([(cx, cy), spitze, rr], gelb_d, linie=False))
+    umriss = "M" + "L".join(
+        f"{round(27 + (10 if k % 2 == 0 else 4.2) * math.cos(math.radians(-90 + 36 * k)), 1)} "
+        f"{round(82 + (10 if k % 2 == 0 else 4.2) * math.sin(math.radians(-90 + 36 * k)), 1)}"
+        for k in range(10)) + "Z"
+    return ('<ellipse cx="52" cy="80" rx="26" ry="3.2" fill="#000000" fill-opacity=".12"/>'
+            + kranich + "".join(stern) + _pfad(umriss, "none"))
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
           "ouzo": _bild_ouzo, "ordner": _bild_ordner,
           "oblaten": _bild_oblaten, "obstkorb": _bild_obstkorb,
           "hopptimist": _bild_hopptimist, "programmheft": _bild_programmheft,
-          "lupe": _bild_lupe, "osterei": _bild_osterei}
+          "lupe": _bild_lupe, "osterei": _bild_osterei,
+          "origami": _bild_origami}
 
 
 # ---------------------------------------------------------------------------

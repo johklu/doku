@@ -1,0 +1,79 @@
+{
+  "fall": "19_niebuhrstrasse.toml",
+  "titel": "Die nicht ganz so heiligen 7 Faltenden",
+  "gespeichert": "2026-12-07",
+  "uebeltaeter": "Carli",
+  "loesung": {
+    "Carli": "C6",
+    "Leah": "B3",
+    "Kaja": "E1",
+    "Rabea": "D4",
+    "Lloyd": "H2",
+    "Pia": "F8",
+    "Julia": "G5",
+    "Origamis": "A7"
+  },
+  "proben": 5,
+  "hinweise": [
+    {
+      "typ": "Abstand",
+      "p": "Carli",
+      "q": "Rabea",
+      "achse": "z",
+      "d": -2,
+      "betrag": false,
+      "text": "Carli war genau zwei Zeilen unter Rabea."
+    },
+    {
+      "typ": "NebenObjekt",
+      "p": "Leah",
+      "k": "Pf",
+      "text": "Leah war direkt neben der Pflanze und faltete einen Tannenbaum."
+    },
+    {
+      "typ": "AufObjekt",
+      "p": "Kaja",
+      "k": "St",
+      "text": "Kaja saß auf einem Stuhl und schnitt Papier in Quadrate."
+    },
+    {
+      "typ": "Abstand",
+      "p": "Rabea",
+      "q": "Carli",
+      "achse": "s",
+      "d": -1,
+      "betrag": false,
+      "text": "Rabea war genau eine Spalte rechts von Carli."
+    },
+    {
+      "typ": "NebenObjekt",
+      "p": "Lloyd",
+      "k": "Wa",
+      "text": "Lloyd war direkt neben einem Waschbecken und wusch sich die Hände."
+    },
+    {
+      "typ": "ImBereich",
+      "p": "Pia",
+      "b": "E",
+      "text": "Pia war im Flur und suchte neues Faltpapier."
+    },
+    {
+      "typ": "NebenObjekt",
+      "p": "Julia",
+      "k": "Bw",
+      "text": "Julia war direkt neben der Badewanne und flocht die Zöpfe neu."
+    }
+  ],
+  "loesungsweg": [
+    "Julia war direkt neben der Badewanne, also auf G5 oder H5, auf jeden Fall in Zeile 5. Lloyd war direkt neben einem Waschbecken, also auf H2, G5 oder H6. G5 liegt in Zeile 5, also war Lloyd in Spalte H, und Julia war auf G5.",
+    "Angenommen, Lloyd wäre auf H6. Dann blieben im Schlafzimmer nur die Zeilen 7 und 8, für die Origamis und genau eine weitere Person. Leah, Kaja und Pia waren nicht im Schlafzimmer. Carli war zwei Zeilen unter Rabea: Carli in Zeile 7 oder 8 hieße Rabea in Zeile 5 oder 6, und unter Rabea in Zeile 7 oder 8 wäre kein Platz für Carli. Die Origamis wären allein im Schlafzimmer. Also war Lloyd auf H2.",
+    "Leah war direkt neben der Pflanze. A2 liegt in Zeile 2, also war Leah auf B3 oder A4.",
+    "Carli war genau zwei Zeilen unter Rabea. Ohne die Zeilen 2 und 5 bleiben für Rabea und Carli nur die Zeilen 1 und 3, 4 und 6 oder 6 und 8.",
+    "Bei 1 und 3 wären beide Zeilen mit Stühlen besetzt, und Kaja hätte keinen Stuhl.",
+    "Bei 6 und 8 wäre Carli auf D8, E8 oder F8 und Rabea eine Spalte weiter rechts auf E6 oder F6, also im Flur. Die Origamis lägen in Zeile 7, und die zweite Person im Schlafzimmer müsste Carli auf D8 sein. Dann wäre Rabea auf E6, die Spalten D und E wären besetzt, und Kaja hätte wieder keinen Stuhl.",
+    "Also war Rabea in Zeile 4 und Carli in Zeile 6. Leah war damit auf B3, und Kaja saß in Zeile 1. Für Pia und die Origamis bleiben die Zeilen 7 und 8.",
+    "Wer war in Spalte A? Kaja und Pia nicht, und Rabea war rechts von Carli. Carli auch nicht, sonst wäre Rabea in Spalte B wie Leah. Also lagen die Origamis in Spalte A, auf A7, denn A8 ist der Schrank. Pia war damit in Zeile 8.",
+    "In Spalte C kann nur noch Carli gewesen sein, denn Rabea war rechts von Carli. Also war Carli auf C6 und Rabea auf D4. Kaja saß auf E1, und Pia war auf F8.",
+    "Im Schlafzimmer war außer den Origamis nur Carli. Also: Carli hat die Origamis plattgedrückt!"
+  ]
+}

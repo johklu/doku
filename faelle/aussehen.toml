@@ -29,7 +29,7 @@
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano | ouzo |
-#                                   ordner | oblaten | obstkorb | hopptimist | programmheft | lupe | osterei
+#                                   ordner | oblaten | obstkorb | hopptimist | programmheft | lupe | osterei | origami
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -379,11 +379,11 @@ frisur = "pixie_lang"
 [Osterei]
 bild = "osterei"
 
-# --- Fall 19 ---
+# --- Fall 19: Niebuhrstraße ---
 [Kaja]
 haut = "hell"
-frisur = "keine"
-extras = ["kopftuch:bunt"]
+haare = "dunkel"
+frisur = "lang"
 
 [Rabea]
 haut = "hell"
@@ -404,3 +404,6 @@ frisur = "dutt"
 haut = "hell"
 haare = "blond"
 frisur = "zoepfe"
+
+[Origamis]
+bild = "origami"
