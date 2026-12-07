@@ -1,0 +1,97 @@
+# Fall 18: Ostern? (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 18
+titel = "Ostern?"
+ort = "Lennéstraße"
+schwierigkeit = "mittel"
+seed = 1
+kleidung = "bunt"          # Familientreffen: bunte Oberteile
+
+frage = "Wer hat das Osterei versteckt?"
+tat = "hat das Osterei versteckt"
+
+intro = """
+Familienzusammenkunft in Bonn. Steffi hat alle zu einem vorweihnachtlichen Beisammensein
+eingeladen. Es soll zusammen geschmückt werden. Doch irgendwer hat sich hier einen Spaß erlaubt
+und statt eines Mistelzweiges ein Osterei aufgehängt. Wer war hier wohl ganz besonders lustig?
+"""
+
+plan = """
+EEEBBAAA
+EEEBBAAA
+EEEBBAAA
+HHCCCAAA
+GGCCCAAA
+GGCDDAAA
+FFFDDAAA
+FFFDDAAA
+"""
+
+objekte = """
+Ti .. .. Sov@2 Rg .. St ..
+Be> Be< .. So^ Sd Rg Tiv St
+Sr Sr .. Rg .. Rg Ti^ St
+.. .. .. .. .. .. St Sd
+Du Wa .. Ti> Ti< Sov@2 Se Sov
+Wc Ws .. Sr Sr So^ Ti So^
+Bo Wa .. Be>@2 Be< Fe .. ..
+He .. Kü .. Sh Pf Sh So@1
+"""
+
+[stil]
+akzent = "#c2407a"           # Ostereier-Pink
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Wohnzimmer", praep = "im Wohnzimmer", farbe = "#f0dfad" }
+B = { name = "Arbeitszimmer", praep = "im Arbeitszimmer", farbe = "#b0a682" }
+C = { name = "Flur", praep = "im Flur", farbe = "#ffced3" }
+D = { name = "Schlafzimmer", praep = "im Schlafzimmer", farbe = "#cde5bf" }
+E = { name = "Gästezimmer", praep = "im Gästezimmer", farbe = "#dbcee9" }
+F = { name = "Küche", praep = "in der Küche", farbe = "#bce8f6" }
+G = { name = "Bad", praep = "im Bad", farbe = "#9ac4ea" }
+H = { name = "Treppenhaus", praep = "im Treppenhaus", farbe = "#7f7b73" }
+
+[[personen]]
+name = "Steffi"
+bereich = "A"
+aussehen = { oberteil_farbe = "lila" }                               # wie in Fall 17
+
+[[personen]]
+name = "Oskar"
+bereich = "A"
+aussehen = { oberteil_farbe = "schwarz" }                            # wie in Fall 17
+
+[[personen]]
+name = "Keke"
+bereich = "B"
+aussehen = { oberteil_farbe = "#e9a23b" }                            # nicht lila wie Steffi
+
+[[personen]]
+name = "Leah"
+bereich = "A"
+
+[[personen]]
+name = "Johann"
+bereich = "F"
+
+[[personen]]
+name = "Rolf"
+bereich = "C"
+aussehen = { oberteil = "pulli_hemd", oberteil_farbe = "#3f7d4e" }   # wie in Fall 17
+
+[[personen]]
+name = "Hanna"
+bereich = "G"
+aussehen = { oberteil_farbe = "#2a9d8f" }                            # wie in Fall 17
+
+[opfer]
+name = "Osterei"
+kurz = "Ei"
+bereich = "C"
+nominativ = "das Osterei"
+dativ = "dem Osterei"
+akkusativ = "das Osterei"

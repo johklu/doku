@@ -24,7 +24,7 @@
 #
 # Gegenstände und Tiere als "Opfer":  bild = oliven | objektiv | ovomaltine | obstler | oel | dose |
 #                                   ottakringer | hund | oregano | ouzo |
-#                                   ordner | oblaten | obstkorb | hopptimist | programmheft | lupe
+#                                   ordner | oblaten | obstkorb | hopptimist | programmheft | lupe | osterei
 
 # --- Fall 1: Stadion ---
 [Leah]
@@ -368,3 +368,12 @@ frisur = "locken_kinn"
 
 ["Opas Lupe"]
 bild = "lupe"
+
+# --- Fall 18: Lennéstraße ---
+[Keke]
+haut = "hell"
+haare = "rot"
+frisur = "kurz"
+
+[Osterei]
+bild = "osterei"

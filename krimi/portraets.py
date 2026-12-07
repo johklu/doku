@@ -1136,13 +1136,39 @@ def _bild_lupe(uid: str) -> str:
             + '</g>')
 
 
+def _bild_osterei(uid: str) -> str:
+    """Bunt bemaltes Osterei, an einem roten Band aufgehängt."""
+    clip = f"oe{uid}"
+    ei = "M50 33C61 33 70 51 70 66C70 79 61 87 50 87C39 87 30 79 30 66C30 51 39 33 50 33Z"
+    zacken = "".join(f"L{x + 3.3:.1f} 57.5L{x + 6.6:.1f} 62" for x in range(26, 74, 7))
+    punkte = "".join(f'<circle cx="{x}" cy="{y}" r="2.4" fill="{c}"/>'
+                     for x, y, c in [(40, 47, "#f2c230"), (50, 43, "#3a86ff"), (60, 47, "#f2c230"),
+                                     (36, 76, "#ffffff"), (46, 79, "#ffffff"), (56, 79, "#ffffff"),
+                                     (64, 75, "#ffffff")])
+    return ('<ellipse cx="50" cy="92" rx="18" ry="2.8" fill="#000000" fill-opacity=".12"/>'
+            + '<path d="M50 6L50 33" stroke="#d7322b" stroke-width="2.6"/>'
+            + _pfad("M50 12C45 6 39 8 41 12C43 15 47 13 50 12C53 13 57 15 59 12C61 8 55 6 50 12Z", "#d7322b")
+            + f'<defs><clipPath id="{clip}"><path d="{ei}"/></clipPath></defs>'
+            + _pfad(ei, "#ff6f91", linie=False)
+            + f'<g clip-path="url(#{clip})">'
+            + '<rect x="20" y="52" width="60" height="16" fill="#2a9d8f"/>'
+            + f'<path d="M24 62L26 62{zacken}" fill="none" stroke="#f2c230" stroke-width="2.4" '
+              'stroke-linejoin="round"/>'
+            + '<rect x="20" y="70" width="60" height="20" fill="#8e5cc6"/>'
+            + punkte
+            + '<ellipse cx="42" cy="42" rx="3.4" ry="6" fill="#ffffff" fill-opacity=".45" transform="rotate(25 42 42)"/>'
+            + '</g>'
+            + _pfad(ei, "none")
+            + _pfad("M50 30.6L53.6 33.4L46.4 33.4Z", "#d7322b"))
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
           "ouzo": _bild_ouzo, "ordner": _bild_ordner,
           "oblaten": _bild_oblaten, "obstkorb": _bild_obstkorb,
           "hopptimist": _bild_hopptimist, "programmheft": _bild_programmheft,
-          "lupe": _bild_lupe}
+          "lupe": _bild_lupe, "osterei": _bild_osterei}
 
 
 # ---------------------------------------------------------------------------
