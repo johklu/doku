@@ -13,17 +13,17 @@ FALL = Path(__file__).resolve().parent.parent / "faelle" / "20_pridevillage.toml
 f = lade_fall(FALL)
 Mi, St, So, Ni, Bi, Le, Al, Ka, Op = range(9)
 
-# Aufstellung: Leah G1, Karlo H2, Michi D3, Alex F4, Stefan C5, Sophie A6, Niki B7, Bindi E8,
-# Ordnerweste I9.
+# Aufstellung: Leah C1, Karlo H2, Michi D3, Alex F4, Sophie A5, Niki B6, Bindi E7,
+# Ordnerweste G8, Stefan I9 (Weste und Stefan auf derselben Rasenfläche unten rechts).
 HINWEISE = [
     (H.NebenObjekt(Mi, "Ka"),
      "Michi war direkt neben der Kamera und winkte in den Livestream."),
-    (H.NebenObjekt(St, "Su"),
-     "Stefan war direkt neben einem Strauch und pflückte Blüten für den Kranz."),
-    (H.Und([H.ImBereich(So, "D"), H.Oben(So, Ni)], So),
-     "Sophie war in der Regenbogenparaden-Ausstellung, weiter oben als Niki."),
-    (H.Abstand(Ni, St, "s", 1),
-     "Niki war genau eine Spalte links von Stefan."),
+    (H.Abstand(St, Bi, "z", -2),
+     "Stefan war genau zwei Zeilen unter Bindi und flocht am Blumenkranz weiter."),
+    (H.Und([H.Schraeg(So, Ni), H.Oben(So, Ni)], So),
+     "Sophie war schräg neben Niki, weiter oben."),
+    (H.ImBereich(Ni, "D"),
+     "Niki war in der Regenbogenparaden-Ausstellung und las die Schautafeln."),
     (H.NebenAnzahl(Bi, "Vs", 2),
      "Bindi war direkt neben zwei Ständen und kaufte Glitzer."),
     (H.ImBereich(Le, "E"),
@@ -35,25 +35,24 @@ HINWEISE = [
 ]
 
 LOESUNGSWEG = [
-    "Stefan war direkt neben einem Strauch, also auf A4, C5 oder B9. Niki war eine Spalte links "
-    "von Stefan, also war Stefan nicht in Spalte A. Sophie war in der Ausstellung, also in "
-    "Spalte A oder B. Auf B9 bliebe für Niki nur Spalte A, und Sophie hätte keinen Platz. Also "
-    "war Stefan auf C5, Niki in Spalte B und Sophie in Spalte A.",
-    "Sophie war damit auf A6 oder A7, denn A5 liegt in Stefans Zeile. Niki war weiter unten als "
-    "Sophie, also auf B7, B8 oder B9.",
-    "Wer war in Spalte I? Dort sind nur die WCs und I9 frei. Karlo war eine Zeile unter Leah, "
-    "also in Zeile 2, 3 oder 4, wo Spalte I zugestellt ist. Auch zu allen anderen passt Spalte I "
-    "nicht. Also lag die Ordnerweste in Spalte I.",
-    "In den WCs wäre die Weste allein gewesen, denn auf H6 und H7 passt niemand. Also lag sie "
-    "auf I9, auf einer Rasenfläche. Dort war außer ihr nur Stefan. Niki war also nicht auf B8 "
-    "oder B9, sondern auf B7, und Sophie war auf A6.",
-    "Bindi war direkt neben zwei Ständen, also auf E5, E7, E8, D6, F6, D9 oder F9. Die Zeilen 5, "
-    "6, 7 und 9 sind vergeben, also war Bindi auf E8.",
-    "Alex war in Spalte F, ohne die Zeilen 6 und 9 also auf F2, F3 oder F4. Michi war in Zeile 2 "
-    "oder 3, Karlo in Zeile 2, 3 oder 4. In Zeile 1 kann damit nur Leah gewesen sein, auf G1, "
-    "denn C1 liegt in Stefans Spalte. Karlo war also in Zeile 2.",
-    "In Zeile 4 bleibt nur Alex, auf F4. Michi war direkt neben der Kamera: E2 liegt in Bindis "
-    "Spalte, F3 in Alex' Spalte, also war Michi auf D3. Für Karlo bleibt in Zeile 2 nur H2.",
+    "Niki war in der Ausstellung. Sophie war schräg neben Niki und weiter oben, also auch dort: "
+    "auf A5 und B6, auf A6 und B7 oder auf B6 und A7. Die Spalten A und B gehören den beiden, "
+    "und Zeile 6 ist in jedem Fall dabei.",
+    "Alex war in Spalte F. Michi war direkt neben der Kamera, also auf E2 oder D3, denn F3 liegt "
+    "in Alex' Spalte. Bindi war direkt neben zwei Ständen, ohne Spalte F und Zeile 6 also auf "
+    "E5, E7, E8 oder D9. Die Spalten D und E gehören damit Michi und Bindi.",
+    "Leah war an der Vienna Pride Stage. Ohne die Spalten D, E und F bleiben C1, C2, G1 und G2. "
+    "Karlo war eine Zeile tiefer, also in Zeile 2 oder 3, genau wie Michi. Also war Leah in "
+    "Zeile 1, Karlo in Zeile 2 und Michi auf D3. Bindi war damit in Spalte E.",
+    "Stefan war genau zwei Zeilen unter Bindi. Unter E8 gibt es keine zwei Zeilen mehr, also war "
+    "Bindi auf E5 oder E7 und Stefan in Zeile 7 oder 9.",
+    "Sophie und Niki brauchen Zeile 6 und dazu Zeile 5 oder 7. Mit Bindi auf E5 wäre Zeile 5 "
+    "besetzt und Stefan in Zeile 7. Also war Bindi auf E7, Stefan in Zeile 9, Sophie auf A5 und "
+    "Niki auf B6.",
+    "In Zeile 9 liegen B9 und D9 bis F9 in vergebenen Spalten, also war Stefan auf I9. Alex war "
+    "in Spalte F, und die Zeilen 2, 3, 6 und 9 sind vergeben, also war Alex auf F4.",
+    "Für Leah, Karlo und die Ordnerweste bleiben die Spalten C, G und H. Die Weste lag in Zeile "
+    "8, und dort kommt davon nur G8 in Frage. Leah war damit auf C1 und Karlo auf H2.",
     "Auf den Rasenflächen war außer der Ordnerweste nur Stefan. Also: Stefan hat sich als "
     "Ordner verkleidet!",
 ]

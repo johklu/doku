@@ -13,12 +13,12 @@ FALL = Path(__file__).resolve().parent.parent / "faelle" / "19_niebuhrstrasse.to
 f = lade_fall(FALL)
 Ca, Le, Ka, Ra, Ll, Pi, Ju, Op = range(8)
 
-# Aufstellung: Kaja E1, Lloyd H2, Leah B3, Rabea D4, Julia G5, Carli C6, Origamis A7, Pia F8.
+# Aufstellung: Kaja E1, Lloyd H2, Leah B3, Rabea D4, Julia G5, Carli C6, Origami A7, Pia F8.
 HINWEISE = [
     (H.Abstand(Ca, Ra, "z", -2),
      "Carli war genau zwei Zeilen unter Rabea."),
     (H.NebenObjekt(Le, "Pf"),
-     "Leah war direkt neben der Pflanze und faltete einen Tannenbaum."),
+     "Leah war direkt neben der Pflanze und faltete einen Stern."),
     (H.AufObjekt(Ka, "St"),
      "Kaja saß auf einem Stuhl und schnitt Papier in Quadrate."),
     (H.Abstand(Ra, Ca, "s", -1),
@@ -48,13 +48,13 @@ LOESUNGSWEG = [
     "das Waschbecken ist. Rabea wäre also auf E6 oder F6. Kaja saß in Spalte D oder E, und Pia war "
     "im Flur in Spalte E oder F. Vier Personen passen aber nicht in die drei Spalten D, E und F.",
     "Also war Rabea in Zeile 4 und Carli in Zeile 6. Leah war damit auf B3, und Kaja saß in "
-    "Zeile 1. Für Pia und die Origamis bleiben die Zeilen 7 und 8.",
+    "Zeile 1. Für Pia und das Origami bleiben die Zeilen 7 und 8.",
     "Wer war in Spalte A? Kaja und Pia nicht, und Rabea war rechts von Carli. Carli auch "
-    "nicht, sonst wäre Rabea in Spalte B wie Leah. Also lagen die Origamis in Spalte A, auf "
+    "nicht, sonst wäre Rabea in Spalte B wie Leah. Also lag das Origami in Spalte A, auf "
     "A7, denn A8 ist der Schrank. Pia war damit in Zeile 8.",
     "In Spalte C kann nur noch Carli gewesen sein, denn Rabea war rechts von Carli. Also war "
     "Carli auf C6 und Rabea auf D4. Kaja saß auf E1, und Pia war auf F8.",
-    "Im Schlafzimmer war außer den Origamis nur Carli. Also: Carli hat die Origamis "
+    "Im Schlafzimmer war außer dem Origami nur Carli. Also: Carli hat das Origami "
     "plattgedrückt!",
 ]
 

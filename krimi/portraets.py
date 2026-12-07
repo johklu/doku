@@ -1376,38 +1376,28 @@ def _bild_osterei(uid: str) -> str:
 
 
 def _bild_origami(uid: str) -> str:
-    """Gefalteter Papierkranich mit hellen und dunklen Facetten, daneben ein Papierstern."""
-    rot, rot_d, rot_h = "#d7322b", "#a5221d", "#ec6a5f"
-    gelb, gelb_d = "#f2c230", "#c99a14"
+    """Gefalteter Papier-Tannenbaum aus drei Etagen mit hellen und dunklen Facetten."""
+    gruen, gruen_d, gruen_h = "#3f9a4f", "#2b7039", "#6cbf6e"
+    braun, braun_d = "#a8743f", "#7d5228"
 
     def poly(punkte, farbe, linie=True):
         d = "M" + "L".join(f"{x} {y}" for x, y in punkte) + "Z"
         return _pfad(d, farbe, linie=linie)
 
-    kranich = (poly([(46, 60), (62, 18), (60, 58)], rot_h)            # Flügel hinten
-               + poly([(52, 60), (62, 18), (60, 58)], rot_d, linie=False)
-               + poly([(28, 64), (50, 54), (72, 64), (50, 72)], rot)    # Körper
-               + poly([(50, 54), (72, 64), (50, 72)], rot_d)
-               + poly([(30, 64), (36, 61), (22, 34)], rot)              # Hals
-               + poly([(22, 34), (27, 37), (15, 44)], rot_d)            # Kopf
-               + poly([(70, 64), (64, 61), (86, 36)], rot_h)            # Schwanz
-               + poly([(38, 62), (58, 58), (46, 26)], rot))             # Flügel vorne
-    stern = []
-    for i in range(5):
-        w = math.radians(-90 + 72 * i)
-        w1, w2 = math.radians(-90 + 72 * i - 36), math.radians(-90 + 72 * i + 36)
-        cx, cy, r, ri = 27, 82, 10, 4.2
-        spitze = (round(cx + r * math.cos(w), 1), round(cy + r * math.sin(w), 1))
-        l = (round(cx + ri * math.cos(w1), 1), round(cy + ri * math.sin(w1), 1))
-        rr = (round(cx + ri * math.cos(w2), 1), round(cy + ri * math.sin(w2), 1))
-        stern.append(poly([(cx, cy), l, spitze], gelb, linie=False))
-        stern.append(poly([(cx, cy), spitze, rr], gelb_d, linie=False))
-    umriss = "M" + "L".join(
-        f"{round(27 + (10 if k % 2 == 0 else 4.2) * math.cos(math.radians(-90 + 36 * k)), 1)} "
-        f"{round(82 + (10 if k % 2 == 0 else 4.2) * math.sin(math.radians(-90 + 36 * k)), 1)}"
-        for k in range(10)) + "Z"
-    return ('<ellipse cx="52" cy="80" rx="26" ry="3.2" fill="#000000" fill-opacity=".12"/>'
-            + kranich + "".join(stern) + _pfad(umriss, "none"))
+    teile = [poly([(45, 72), (55, 72), (55, 85), (45, 85)], braun),          # Stamm
+             poly([(50, 72), (55, 72), (55, 85), (50, 85)], braun_d, linie=False),
+             poly([(45, 72), (55, 72), (55, 85), (45, 85)], "none")]
+    for spitze, unten, halb in ((40, 76, 28), (27, 59, 21), (13, 41, 14)):   # Etagen von unten
+        links, rechts = (50 - halb, unten), (50 + halb, unten)
+        falz = (50, unten - 4)                                                # eingeschlagene Kante
+        teile += [poly([(50, spitze), links, falz], gruen_h, linie=False),
+                  poly([(50, spitze), falz, rechts], gruen_d, linie=False),
+                  poly([links, falz, rechts], gruen, linie=False),
+                  poly([(50, spitze), links, rechts], "none"),
+                  f'<path d="M50 {spitze}L50 {unten - 4}M{50 - halb} {unten}L50 {unten - 4}L{50 + halb} {unten}" '
+                  f'fill="none" stroke="#1f4d29" stroke-width=".9" stroke-opacity=".7"/>']
+    return ('<ellipse cx="50" cy="86" rx="26" ry="3.2" fill="#000000" fill-opacity=".12"/>'
+            + "".join(teile))
 
 
 def _bild_weste(uid: str) -> str:

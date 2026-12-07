@@ -8,14 +8,14 @@ schwierigkeit = "schwer"
 seed = 1
 # Kleidung: ruhige, moderne Farben statt bunter Shirts (pro Person unten)
 
-frage = "Wer hat die Origamis zerquetscht?"
-tat = "hat die Origamis plattgedrückt"
+frage = "Wer hat das Origami zerquetscht?"
+tat = "hat das Origami plattgedrückt"
 
 intro = """
 Auch Carli kann im Kindergarten noch lernen. So zum Beispiel, wie man schönen Weihnachtsschmuck
 faltet. Doch da alleine Basteln nur halb so viel Spaß macht, lädt sie sich ordentlich
 Verstärkung ein. Zu siebt kommen die Freunde gut voran. Doch jemand scheint das Vorhaben
-unbewusst zu sabotieren. Irgendwer ist auf die fertigen Origamis draufgelatscht und hat diese
+unbewusst zu sabotieren. Irgendwer ist auf das fertige Origami draufgelatscht und hat es
 unter sich zerquetscht. Aber wer war hier so tollpatschig?
 """
 
@@ -91,9 +91,8 @@ bereich = "D"
 aussehen = { oberteil = "pullover", oberteil_farbe = "#9caf94" }                     # Salbei
 
 [opfer]
-name = "Origamis"
+name = "Origami"
 bereich = "B"
-nominativ = "die Origamis"
-dativ = "den Origamis"
-akkusativ = "die Origamis"
-mehrzahl = true
+nominativ = "das Origami"
+dativ = "dem Origami"
+akkusativ = "das Origami"
