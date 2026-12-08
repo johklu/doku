@@ -347,7 +347,8 @@ def _legende_bereiche(f: Fall) -> str:
         f'<li><span class="farbfeld" style="background:{b.farbe}"></span>'
         f'<span>{_e(b.name)}{f" <i>({_t(f, 'gesperrt')})</i>" if b.gesperrt else ""}</span></li>'
         for b in f.bereiche.values())
-    return f'<div class="bereichsliste"><h3>{_t(f, "bereiche")}</h3><ul>{eintraege}</ul></div>'
+    klasse = "bereichsliste zweispaltig" if len(f.bereiche) > 14 else "bereichsliste"
+    return f'<div class="{klasse}"><h3>{_t(f, "bereiche")}</h3><ul>{eintraege}</ul></div>'
 
 
 def _legende(f: Fall) -> str:
@@ -604,6 +605,11 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .bereichsliste li { display: flex; align-items: center; gap: 2.6mm; margin-bottom: 1.8mm;
                     line-height: 1.15; }
 .bereichsliste .farbfeld { width: 7.5mm; height: 5.2mm; flex: none; }
+/* viele Bereiche: Liste in zwei Spalten, etwas kleiner */
+.rechts .unten:has(.zweispaltig) { gap: 8mm; }
+.bereichsliste.zweispaltig ul { columns: 2; column-gap: 5mm; font-size: 10pt; }
+.bereichsliste.zweispaltig li { break-inside: avoid; gap: 2mm; margin-bottom: 1.4mm; }
+.bereichsliste.zweispaltig .farbfeld { width: 6.2mm; height: 4.4mm; }
 
 /* dichter Satz für volle linke Seiten (setzt werkzeuge/pdf.cjs bei Bedarf) */
 .links.eng .intro { font-size: 11.3pt; line-height: 1.28; }

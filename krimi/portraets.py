@@ -1578,6 +1578,30 @@ def _bild_orangenpunsch(uid: str) -> str:
               'stroke-width="1.2" stroke-opacity=".9"/>')
 
 
+def _bild_orangen(uid: str) -> str:
+    """Eine Holzsteige voller Orangen, die mittlere mit Blatt."""
+    orange, hell, dunkel = "#f39a2b", "#f9c66a", "#c9651a"
+    holz, holz_d = "#c48b55", "#8a5a32"
+
+    def frucht(cx: float, cy: float, r: float) -> str:
+        return (f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{orange}" class="l"/>'
+                f'<path d="M{cx - r * .62:.1f} {cy - r * .05:.1f}A{r * .62:.1f} {r * .62:.1f} 0 0 1 '
+                f'{cx - r * .1:.1f} {cy - r * .6:.1f}" fill="none" stroke="{hell}" stroke-width="2.4" '
+                f'stroke-linecap="round"/>'
+                + "".join(f'<circle cx="{cx + dx * r:.1f}" cy="{cy + dy * r:.1f}" r=".8" fill="{dunkel}"/>'
+                          for dx, dy in ((.35, .1), (.15, .4), (.5, .45), (-.2, .3))))
+    return ('<ellipse cx="50" cy="88" rx="34" ry="3" fill="#000000" fill-opacity=".12"/>'
+            + frucht(30, 53, 13) + frucht(70, 53, 13) + frucht(50, 47, 14.5)
+            + '<path d="M50 32.6L51.4 28.4" fill="none" stroke="#6b4a2a" stroke-width="2.2" stroke-linecap="round"/>'
+            + _pfad("M51.2 29.6C55 24 62.4 22.8 66 25.6C62.4 30.8 55.6 32 51.2 29.6Z", "#5fae5a")
+            + '<path d="M53.6 29C57 27.6 60.4 26.6 63.4 26.2" fill="none" stroke="#3f7d4e" stroke-width="1.1" stroke-linecap="round"/>'
+            + _pfad("M16 59H84V86H16Z", holz)
+            + f'<path d="M16 68H84M16 77H84" stroke="{holz_d}" stroke-width="1.6"/>'
+            + _pfad("M16 59H24V86H16Z", holz_d) + _pfad("M76 59H84V86H76Z", holz_d)
+            + "".join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="#5a3a22"/>'
+                      for x in (20, 80) for y in (63.5, 72.5, 81.5)))
+
+
 BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bild_ovomaltine,
           "obstler": _bild_obstler, "oel": _bild_oel,
           "ottakringer": _bild_ottakringer, "hund": _bild_hund, "oregano": _bild_oregano,
@@ -1587,7 +1611,7 @@ BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bil
           "lupe": _bild_lupe, "osterei": _bild_osterei,
           "origami": _bild_origami, "weste": _bild_weste,
           "oachkatzl": _bild_oachkatzl, "opferkerze": _bild_opferkerze,
-          "orangenpunsch": _bild_orangenpunsch}
+          "orangenpunsch": _bild_orangenpunsch, "orangen": _bild_orangen}
 
 
 # ---------------------------------------------------------------------------
