@@ -32,11 +32,11 @@ GGHHII
 """
 
 objekte = """
-Ei .. Vs .. Rs Lk
-.. Ei .. Vs .. Wg
-Vs .. Wb Ba .. Vs
+Ei .. Ht .. Rs Lk
+.. Ei .. Ht .. Wg
+Ht .. Wb Ba .. Ht
 .. Mb Ba .. Sh ..
-Ti Bh .. Vs Th Ti
+Ti Bh .. Ht Th Ti
 Th Bh .. .. .. Ba
 """
 
@@ -61,30 +61,30 @@ I = { name = "Josefinenalm", praep = "in der Josefinenalm", farbe = "#d9c3a0" }
 name = "Jessica"
 kurz = "Je"
 bereich = "B"
-aussehen = { oberteil = "jacke", oberteil_farbe = "#8b1e3f", extras = ["baskenmuetze:#2c3a55"] }
+aussehen = { oberteil = "parka", oberteil_farbe = "#2e3034" }
 
 [[personen]]
 name = "Robert"
 kurz = "Ro"
 bereich = "H"
-aussehen = { oberteil = "jacke", oberteil_farbe = "#2c3a55", extras = ["schiebermuetze"] }
+aussehen = { oberteil = "jacke", oberteil_farbe = "#25345a" }
 
 [[personen]]
 name = "Rene"
 kurz = "Re"
 bereich = "F"
-aussehen = { oberteil = "pullover", oberteil_farbe = "#3f7d4e" }
+aussehen = { oberteil = "jacke", oberteil_farbe = "#25345a" }
 
 [[personen]]
 name = "Leah"
 bereich = "G"
-aussehen = { oberteil = "jacke", oberteil_farbe = "#d6c6a8" }
+aussehen = { oberteil = "mantel", oberteil_farbe = "#7a4f2e", extras = ["bommelmuetze:#eadfca"] }
 
 [[personen]]
 name = "Johann"
 kurz = "Jo"
 bereich = "A"
-aussehen = { oberteil = "jacke", oberteil_farbe = "#2f6b45" }
+aussehen = { oberteil = "parka", oberteil_farbe = "#2e3034", extras = ["muetze:#9cc6e8"] }
 
 [opfer]
 name = "Orangenpunsch"

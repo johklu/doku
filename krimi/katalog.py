@@ -556,6 +556,27 @@ _RINGELSPIEL = """
 <path style="stroke-width:3" d="M26 70v8M36 70v8M62 64v8M72 64v8"/>
 <rect class="f" style="fill:#2f5d9e;fill-opacity:1" x="6" y="82" width="88" height="9" rx="3"/>"""
 
+_HUETTE = """
+<rect class="f" style="fill:#c48b55;fill-opacity:1" x="14" y="38" width="72" height="50"/>
+<rect class="f" style="fill:#f7d58b;fill-opacity:1" x="23" y="45" width="54" height="22"/>
+<path style="stroke-width:2.2" d="M36 45v6M64 45v6"/>
+<path class="f" style="fill:#b5452f;fill-opacity:1;stroke-width:2.4" d="M36 61c-5-3.4-7-6-5.4-8.2c1.4-1.8 4-1.4 5.4.6c1.4-2 4-2.4 5.4-.6c1.6 2.2-.4 4.8-5.4 8.2z"/>
+<path class="f" style="fill:#b5452f;fill-opacity:1;stroke-width:2.4" d="M64 61c-5-3.4-7-6-5.4-8.2c1.4-1.8 4-1.4 5.4.6c1.4-2 4-2.4 5.4-.6c1.6 2.2-.4 4.8-5.4 8.2z"/>
+<rect class="f" style="fill:#8a5a32;fill-opacity:1" x="18" y="65" width="64" height="7" rx="1.5"/>
+<path class="f" style="fill:#9c3b2a;fill-opacity:1" d="M6 40L19 12h62l13 28z"/>
+<path class="f" style="fill:#fbfbf8;fill-opacity:1;stroke-width:3.4" d="M19 12h62l5.4 11.5c-2 5-7.8 5-9.6 0c-2 5-8.2 5-10 0c-2 5-8.2 5-10 0c-2 5-8.2 5-10 0c-2 5-8.2 5-10 0c-2 5-8.2 5-10 0c-1.8 5-7.6 5-9.6 0z"/>
+<path style="stroke:#2f6b45;stroke-width:6" d="M6 40c0 6 11 6 11 0c0 6 11 6 11 0c0 6 11 6 11 0c0 6 11 6 11 0c0 6 11 6 11 0c0 6 11 6 11 0c0 6 11 6 11 0c0 6 11 6 11 0"/>
+<circle class="f" style="fill:#e8473a;fill-opacity:1;stroke-width:1.8" cx="11.5" cy="44.5" r="3.2"/>
+<circle class="f" style="fill:#f2c14e;fill-opacity:1;stroke-width:1.8" cx="22.5" cy="44.5" r="3.2"/>
+<circle class="f" style="fill:#3b7dd8;fill-opacity:1;stroke-width:1.8" cx="33.5" cy="44.5" r="3.2"/>
+<circle class="f" style="fill:#e8473a;fill-opacity:1;stroke-width:1.8" cx="44.5" cy="44.5" r="3.2"/>
+<circle class="f" style="fill:#f2c14e;fill-opacity:1;stroke-width:1.8" cx="55.5" cy="44.5" r="3.2"/>
+<circle class="f" style="fill:#3b7dd8;fill-opacity:1;stroke-width:1.8" cx="66.5" cy="44.5" r="3.2"/>
+<circle class="f" style="fill:#e8473a;fill-opacity:1;stroke-width:1.8" cx="77.5" cy="44.5" r="3.2"/>
+<circle class="f" style="fill:#f2c14e;fill-opacity:1;stroke-width:1.8" cx="88.5" cy="44.5" r="3.2"/>
+<circle style="stroke:#2f6b45;stroke-width:5.4" cx="50" cy="79.6" r="5.8"/>
+<path class="f" style="fill:#e8473a;fill-opacity:1;stroke-width:1.8" d="M50 74.4l-4.6-3v6zM50 74.4l4.6-3v6z"/>"""
+
 
 KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     # besetzbar
@@ -680,6 +701,7 @@ KATALOG: dict[str, Objekt] = {o.kuerzel: o for o in [
     _o("Ei", "Eisstock", False, "einem Eisstock", "dem Eisstock", icon=_EISSTOCK),
     _o("Mb", "Maronibrater", False, "einem Maronibrater", "dem Maronibrater", icon=_MARONIBRATER),
     _o("Rs", "Ringelspiel", False, "einem Ringelspiel", "dem Ringelspiel", icon=_RINGELSPIEL),
+    _o("Ht", "Hütte", False, "einer Hütte", "der Hütte", icon=_HUETTE),
 ]}
 
 # Diese Gegenstände dürfen 1 oder 2 Felder groß sein

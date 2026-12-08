@@ -161,6 +161,50 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                  + '<path d="M61.2 89.4L61.2 93.6" stroke="#2468c9" stroke-width="1.8" '
                    'stroke-linecap="round"/>')
         return unten, ""
+    if art == "parka":                   # Winterparka: Fellkragen der Kapuze, Knopfleiste, Brusttaschen
+        grund = farbe or "#2e3034"
+        fell = farbe2 or "#cbbba3"
+        naht = mische(grund, "#ffffff", 0.32) if _helligkeit(grund) < 0.25 else mische(grund, "#000000", 0.3)
+        punkte = [(50 + 22 * math.cos(math.radians(a)), 81 + 13.5 * math.sin(math.radians(a)))
+                  for a in range(180, 361, 15)]
+        d = f"M{punkte[0][0]:.1f} 90L{punkte[0][0]:.1f} {punkte[0][1]:.1f}"
+        for (x1, y1), (x2, y2) in zip(punkte, punkte[1:]):
+            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+            nx, ny = mx - 50, (my - 81) * 22 / 13.5
+            n = math.hypot(nx, ny) or 1
+            d += f"Q{mx + 3.4 * nx / n:.1f} {my + 3.4 * ny / n:.1f} {x2:.1f} {y2:.1f}"
+        d += f"L{punkte[-1][0]:.1f} 90Z"
+        fell_dunkel = mische(fell, "#000000", 0.22)
+        zotteln = (f'<path d="M33.6 74.6l2.6 2.4M37.8 71.4l1.8 2.8M62.2 71.4l-1.8 2.8M66.4 74.6l-2.6 2.4" '
+                   f'fill="none" stroke="{fell_dunkel}" stroke-width="1.2" stroke-linecap="round"/>')
+        taschen = "".join(_pfad(f"M{x} 89.4L{x + 9} 89.4L{x + 9} 92.8Q{x + 4.5} 94.2 {x} 92.8Z", grund)
+                          + f'<circle cx="{x + 4.5}" cy="91.9" r=".9" fill="{naht}"/>'
+                          for x in (33.4, 57.6))
+        unten = (_pfad(d, fell) + zotteln
+                 + _pfad(SCHULTER, grund)
+                 + f'<path d="M47.4 84.6L47.4 114M52.6 84.6L52.6 114" stroke="{naht}" stroke-width="1.2"/>'
+                 + "".join(f'<circle cx="50" cy="{y}" r="1.25" fill="{naht}"/>' for y in (89.6, 96.4))
+                 + taschen)
+        oben = (_pfad("M41.4 73.2C40.8 76.8 40.9 79.8 41.6 81.6Q50 85.8 58.4 81.6"
+                      "C59.1 79.8 59.2 76.8 58.6 73.2Q50 77 41.4 73.2Z", grund)
+                + f'<path d="M50 77L50 84.8" stroke="{naht}" stroke-width="1.4"/>')
+        return unten, oben
+    if art == "mantel":                  # Wollmantel mit breitem Revers über einem Rollkragenpulli
+        grund = farbe or "#7a4f2e"
+        innen = farbe2 or "#efe7d8"
+        dunkel = mische(grund, "#000000", 0.32)
+        revers = mische(grund, "#ffffff", 0.12)
+        unten = (_pfad(SCHULTER, grund)
+                 + _pfad("M42.6 78.9L50 93L57.4 78.9Z", innen)
+                 + _pfad("M42.4 78.6L34.4 86.6L39.8 88.8L35.8 92.6L48.6 99.4L50 93Z", revers)
+                 + _pfad("M57.6 78.6L65.6 86.6L60.2 88.8L64.2 92.6L51.4 99.4L50 93Z", revers)
+                 + "".join(f'<circle cx="{x}" cy="97" r="1.9" fill="{dunkel}" class="l"/>'
+                           for x in (41.6, 58.4)))
+        rippen = mische(innen, "#000000", 0.18)
+        oben = (_pfad("M42.2 72.4Q50 76.4 57.8 72.4L58.4 80.4Q50 85.2 41.6 80.4Z", innen)
+                + f'<path d="M45.4 75L45.2 82.4M50 76L50 83.6M54.6 75L54.8 82.4" fill="none" '
+                  f'stroke="{rippen}" stroke-width="1" stroke-linecap="round"/>')
+        return unten, oben
     if art == "jacke":                   # Skijacke mit hohem Kragen und Reißverschluss
         grund = farbe or "#d7322b"
         naht = mische(grund, "#000000", 0.3) if grund.lower() not in ("#2e3034", "#2b2b2b") else "#6a6d72"
@@ -761,6 +805,27 @@ def _zipfelmuetze(farbe: str) -> str:
                   "L74.4 56.4C73.4 50 71 45.6 67 43Z", farbe)
             + _pfad("M33.2 41.6C40 38.2 60 38.2 66.8 41.6L67 46C60 42.6 40 42.6 33 46Z", "#fbfbf8")
             + '<circle cx="76.6" cy="59.4" r="4.4" fill="#fbfbf8" class="l"/>')
+
+
+def _muetze(farbe: str, bommel: bool = False) -> str:
+    """Strickmütze mit umgeschlagenem Rand, auf Wunsch mit Bommel."""
+    dunkler = mische(farbe, "#000000", 0.2)
+    teile = ""
+    if bommel:
+        teile += (f'<circle cx="50" cy="19.6" r="4.6" fill="{farbe}" class="l"/>'
+                  f'<path d="M47.6 18.4l1.2 1M51.4 17.4l.5 1.4M52.6 20.8l-1.2.5" fill="none" '
+                  f'stroke="{dunkler}" stroke-width="1" stroke-linecap="round"/>')
+    teile += (_pfad("M32.6 40C31.6 27.5 40 22 50 22C60 22 68.4 27.5 67.4 40Z", farbe)
+              + f'<path d="M50 24.4L50 34.2M41.6 25.4C40 28.4 39.2 31.4 38.8 35M58.4 25.4C60 28.4 60.8 31.4 61.2 35" '
+                f'fill="none" stroke="{dunkler}" stroke-width="1" stroke-linecap="round"/>'
+              + _pfad("M31 36.6C40 33.6 60 33.6 69 36.6L69.4 43.2C60 40.2 40 40.2 30.6 43.2Z", farbe))
+    rippen = ""
+    for x in range(34, 67, 4):
+        oben = 34.35 + 2.25 * ((x - 50) / 19) ** 2 + 1
+        unten = 40.95 + 2.25 * ((x - 50) / 19.4) ** 2 - 1
+        rippen += f"M{x} {oben:.1f}L{x} {unten:.1f}"
+    return teile + (f'<path d="{rippen}" fill="none" stroke="{dunkler}" stroke-width="1.1" '
+                    f'stroke-linecap="round"/>')
 
 
 def _baskenmuetze(farbe: str) -> str:
@@ -1556,6 +1621,7 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
             k, _, v = str(e).partition(":")
             extra[k] = v
         bedeckt = any(k in extra for k in ("cap", "kopftuch", "zylinder"))
+        mit_muetze = "muetze" in extra or "bommelmuetze" in extra   # Haare an den Seiten bleiben sichtbar
         teile.append('<g transform="translate(-4 -10.8) scale(1.08)">')   # Kopf und Oberkörper
         if not helm:
             if frisur in ("bob", "mittelscheitel", "lang", "mittellang", "locken_lang",
@@ -1590,14 +1656,18 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
             teile.append(_helm(_farbe(helm, FARBEN, HELMFARBEN[0]), uid,
                                _farbe(aussehen.get("helm2"), FARBEN, None)))
         else:
-            if frisur == "dutt" and not bedeckt:
+            if frisur == "dutt" and not bedeckt and not mit_muetze:
                 teile.append(_dutt(haar))
-            if frisur == "manbun" and not bedeckt:
+            if frisur == "manbun" and not bedeckt and not mit_muetze:
                 teile.append(_manbun(haar))
             if not bedeckt:
                 teile.append(_haare_vorne(frisur, haar, name))
             if "cap" in extra:
                 teile.append(_cap(_farbe(extra["cap"] or "rot", FARBEN, FARBEN["rot"])))
+            if mit_muetze:
+                schluessel = "bommelmuetze" if "bommelmuetze" in extra else "muetze"
+                teile.append(_muetze(_farbe(extra[schluessel] or "grau", FARBEN, "#8b9097"),
+                                     bommel=schluessel == "bommelmuetze"))
             if "baskenmuetze" in extra:
                 teile.append(_baskenmuetze(_farbe(extra["baskenmuetze"] or "schwarz", FARBEN, FARBEN["schwarz"])))
             if "schiebermuetze" in extra:
