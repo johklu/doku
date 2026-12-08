@@ -1,0 +1,49 @@
+# Beispielkarte 11x11: Karmelitermarkt, nur die Bereiche. Norden ist oben.
+# Rundherum die vier Gassen, die den Markt begrenzen; welche Gasse auf welcher
+# Seite liegt, ist angenommen. Innen Bauern- und Flohmarkt, die festen
+# Standlzeilen und das Marktamt. Lagen sind ein Schema, siehe Bericht im Chat.
+
+ort = "Karmelitermarkt"
+
+plan = """
+LNNNNNNNNNN
+LCCCCCDDDDK
+LCCCCCDDDDK
+LEEFFGGIIJK
+LEEFFGGIIJK
+LEEFFGGIIJK
+LEEFFGGIIJK
+LEEFFGGIIJK
+LTTHHHHJJJK
+LTTHHHHJJJK
+WWWWWWWWWWK
+"""
+
+objekte = """
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+"""
+
+[bereiche]
+L = { name = "Leopoldsgasse", praep = "in der Leopoldsgasse", farbe = "#b4b7bb" }
+N = { name = "Haidgasse", praep = "in der Haidgasse", farbe = "#c9c4bb" }
+K = { name = "Krummbaumgasse", praep = "in der Krummbaumgasse", farbe = "#bfc6cc" }
+W = { name = "Im Werd", praep = "im Werd", farbe = "#c4bab0" }
+C = { name = "Bauernmarkt", praep = "am Bauernmarkt", farbe = "#dfeac4" }
+D = { name = "Flohmarkt", praep = "am Flohmarkt", farbe = "#e8d6ec" }
+E = { name = "Obst und Gemüse", praep = "beim Obst- und Gemüsestand", farbe = "#f6d7a7" }
+F = { name = "Käse und Feinkost", praep = "bei Käse und Feinkost", farbe = "#f6ecc4" }
+G = { name = "Fleisch und Fisch", praep = "bei Fleisch und Fisch", farbe = "#f2cfcf" }
+I = { name = "Imbissstände", praep = "bei den Imbissständen", farbe = "#f3e0c8" }
+H = { name = "Marktamt", praep = "beim Marktamt", farbe = "#cdd9e3" }
+J = { name = "Schanigärten", praep = "in den Schanigärten", farbe = "#e9d2b8" }
+T = { name = "Garageneinfahrt", praep = "bei der Garageneinfahrt", farbe = "#a9b0b8" }

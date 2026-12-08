@@ -1,0 +1,47 @@
+# Beispielkarte 11x11: Augarten, nur die Bereiche. Norden ist oben.
+# Unten (Süden) liegt die Obere Augartenstraße mit dem Haupteingang beim Palais.
+# Lagen sind ein Schema, siehe Bericht im Chat.
+
+ort = "Augarten"
+
+plan = """
+AAACCFDDEEE
+AAACCFDDEEE
+AACCCFDDDEE
+BBCCCFDDDEE
+BBFFCFDFFLL
+BBBFFFFFLLL
+KKKGGGGGLLL
+KKKGGGGGLLL
+KKKGGGGGJJJ
+IIHHHHHHJJJ
+IIHHHHHHJJJ
+"""
+
+objekte = """
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+"""
+
+[bereiche]
+A = { name = "Kinderfreibad", praep = "im Kinderfreibad", farbe = "#cfe6f3" }
+B = { name = "Gefechtsturm", praep = "beim Gefechtsturm", farbe = "#bdb9b2" }
+C = { name = "Liegewiese", praep = "auf der Liegewiese", farbe = "#d6e8c0" }
+D = { name = "Hundezone", praep = "in der Hundezone", farbe = "#e6dcc6" }
+E = { name = "Leitturm", praep = "beim Leitturm", farbe = "#d3cec6" }
+F = { name = "Alleen", praep = "in den Alleen", farbe = "#efe6cf" }
+G = { name = "Barockgarten", praep = "im Barockgarten", farbe = "#f2cfd4" }
+H = { name = "Palais", praep = "im Palais", farbe = "#f3e2a6" }
+I = { name = "MuTh", praep = "im MuTh", farbe = "#e3d3ee" }
+J = { name = "Porzellanmanufaktur", praep = "in der Porzellanmanufaktur", farbe = "#dbe4f4" }
+K = { name = "Spielplatz", praep = "am Spielplatz", farbe = "#f6d7a7" }
+L = { name = "Sportplätze", praep = "auf den Sportplätzen", farbe = "#c9e2cf" }
