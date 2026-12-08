@@ -13,36 +13,36 @@ FALL = Path(__file__).resolve().parent.parent / "faelle" / "24_altesakh.toml"
 f = lade_fall(FALL)
 Je, Ro, Re, Le, Jo, Op = range(6)
 
-# Aufstellung: Johann A1, Orangenpunsch F2, Jessica C3, Rene E4, Leah B5, Robert D6.
+# Aufstellung: Jessica D1, Johann A2, Orangenpunsch E3, Rene F4, Leah B5, Robert C6.
 HINWEISE = [
-    (H.Oben(Je, Ro),
-     "Jessica war weiter oben als Robert und wärmte sich die Hände."),
-    (H.Abstand(Ro, Le, "s", -2),
-     "Robert war genau zwei Spalten rechts von Leah und zählte sein Kleingeld."),
-    (H.NebenObjekt(Re, "Vs"),
-     "Rene war direkt neben einem Stand und kaufte ein Lebkuchenherz."),
+    (H.Abstand(Je, Re, "s", 2),
+     "Jessica war genau zwei Spalten links von Rene und suchte ein Geschenk."),
+    (H.Abstand(Ro, Le, "z", -1),
+     "Robert war genau eine Zeile unter Leah und zählte sein Kleingeld."),
+    (H.NebenObjekt(Re, "Sh"),
+     "Rene war direkt neben dem Stehtisch und wärmte sich die Hände."),
     (H.AufObjekt(Le, "Bh"),
      "Leah saß auf einem Barhocker und bestellte ein Krügerl."),
-    (H.NebenObjekt(Jo, "Ei"),
-     "Johann war direkt neben einem Eisstock und zielte auf die Daube."),
+    (H.NebenAnzahl(Jo, "Ei", 2),
+     "Johann war direkt neben zwei Eisstöcken und zielte auf die Daube."),
 ]
 
 LOESUNGSWEG = [
-    "Leah saß auf einem Barhocker: B5 oder B6, also in Spalte B. Robert war zwei Spalten weiter "
-    "rechts, also in Spalte D: D2, D4 oder D6.",
-    "Johann war direkt neben einem Eisstock: A1, C1, B2 oder D2. Die Spalten B und D sind "
-    "vergeben, also war Johann in Zeile 1.",
-    "Rene war direkt neben einem Stand: F1 oder E4. Zeile 1 gehört Johann, also war Rene auf E4. "
-    "Für Robert bleiben D2 und D6.",
-    "Jessica war weiter oben als Robert. Mit Robert auf D2 bliebe für Jessica nur Zeile 1, und "
-    "die gehört Johann. Also war Robert auf D6 und Leah damit auf B5.",
-    "In Zeile 3 ist nur noch C3 frei: A3 ist ein Baum, D3 der Weihnachtsbaum, E3 und F3 sind Stand "
-    "und Stehtisch, und Spalte B gehört Leah. Also war Johann nicht auf C1, sondern auf A1. In "
-    "Zeile 2 bleibt damit nur F2.",
-    "Jessica und der Orangenpunsch teilen sich C3 und F2. Stünde Jessica auf F2, wäre der "
-    "Orangenpunsch allein im Hof, ohne eine weitere Person. Also war Jessica auf C3 und der "
-    "Orangenpunsch auf F2.",
-    "Bei den Punschständen war außer dem Orangenpunsch nur Rene. Also: Rene hat den "
+    "Leah saß auf einem Barhocker: B5 oder B6. Robert war eine Zeile unter Leah, und unter "
+    "Zeile 6 gibt es keine mehr. Also war Leah auf B5 und Robert in Zeile 6.",
+    "Johann war direkt neben zwei Eisstöcken: B1 oder A2. Spalte B gehört Leah, also war Johann "
+    "auf A2.",
+    "Rene war direkt neben dem Stehtisch: E3 oder F4. Angenommen, Rene stünde auf E3. Dann wäre "
+    "Jessica in Spalte C, und dort ist nur noch C4 frei. Für Robert und den Orangenpunsch blieben "
+    "die Spalten D und F, und in Zeile 1 ist davon nur D1 frei, denn F1 ist die Lok. Der "
+    "Orangenpunsch stünde dann allein bei den Kunsthandwerkshütten. Das geht nicht, also war Rene "
+    "auf F4.",
+    "Jessica war damit in Spalte D: D1 oder D3. Mit Jessica auf D3 bräuchte der Orangenpunsch "
+    "einen Platz in Zeile 1, doch C1 ist eine Hütte und E1 das Ringelspiel. Also war Jessica auf "
+    "D1.",
+    "Für den Orangenpunsch bleibt Zeile 3. C3 ist der Christbaum, also stand er auf E3, und "
+    "Robert war auf C6.",
+    "Bei den Punschhütten war außer dem Orangenpunsch nur Rene. Also: Rene hat den "
     "Orangenpunsch ausgetrunken!",
 ]
 

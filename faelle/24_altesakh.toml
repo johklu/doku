@@ -1,4 +1,4 @@
-# Fall 24: Leise rieselt der Punsch (Karte selbst entworfen, Norden oben, Haupttor zur Alser Straße unten)
+# Fall 24: Leise rieselt der Punsch (Weihnachtsdorf im Hof 1 des Alten AKH, Karte selbst entworfen)
 # Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
 
 nummer = 24
@@ -11,28 +11,32 @@ frage = "Wer hat den Orangenpunsch ausgetrunken?"
 tat = "hat den Orangenpunsch ausgetrunken"
 
 intro = """
-Advent in Wien heißt Punsch im Alten AKH. Die Bande hat sich am Christkindlmarkt im großen Hof
-verabredet: ein paar Runden Eisstockschießen, heiße Maroni und danach vielleicht noch ein Krügerl
-in der Stiegl-Ambulanz. Ein dampfender Orangenpunsch wurde schon mal besorgt und kurz abgestellt.
-Doch als er gebraucht wird, ist das Häferl leer, und nur noch die Orangenscheibe klebt am Rand.
-Wer hat sich da heimlich aufgewärmt?
+Advent in Wien heißt Punsch im Alten AKH. Rund um den großen Christbaum ziehen sich die Hütten
+sternförmig durch den Hof 1, dazu gibt es Eisstockbahnen, ein Ringelspiel und Kasperl in der
+Josefinenalm. Die Bande trifft sich nach der Uni, und ein dampfender Orangenpunsch wurde schon mal
+besorgt und kurz abgestellt. Doch als er gebraucht wird, ist das Häferl leer, und nur noch die
+Orangenscheibe klebt am Rand. Wer hat sich da heimlich aufgewärmt?
 """
 
+# Hof 1 des Alten AKH, Norden oben: unten das Haupttor zur Alser Straße, rechts die Spitalgasse.
+# In der Mitte der große Christbaum, von dort laufen die Hüttengassen sternförmig nach außen.
+# In den Ecken: Eisstockbahnen, Kinderbereich mit Ringelspiel und Kindereisenbahn,
+# Stiegl-Ambulanz und Josefinenalm.
 plan = """
-BBBBCC
-BBBBCC
-DDDDCC
-DDDDCC
-AADDEE
-AAFFEE
+AABBCC
+AABBCC
+DDEEFF
+DDEEFF
+GGHHII
+GGHHII
 """
 
 objekte = """
-.. Ei .. Ei Vs ..
-.. .. Ei .. Sh ..
-Bm .. .. Wb Vs Sh
-.. Ba Bm .. .. Vs
-Ti Bh .. Bm Mb ..
+Ei .. Vs .. Rs Lk
+.. Ei .. Vs .. Wg
+Vs .. Wb Ba .. Vs
+.. Mb Ba .. Sh ..
+Ti Bh .. Vs Th Ti
 Th Bh .. .. .. Ba
 """
 
@@ -43,45 +47,48 @@ titelschrift = "Special Elite"
 textschrift = "Crimson Pro"
 
 [bereiche]
-A = { name = "Stiegl-Ambulanz", praep = "in der Stiegl-Ambulanz", farbe = "#e6cfae" }
-B = { name = "Eisstockbahn", praep = "auf der Eisstockbahn", farbe = "#d6e8f2" }
-C = { name = "Punschstände", praep = "bei den Punschständen", farbe = "#f3d3cd" }
-D = { name = "Hof", praep = "im Hof", farbe = "#e1e8d3" }
-E = { name = "Maronistand", praep = "beim Maronistand", farbe = "#efdca0" }
-F = { name = "Haupttor", praep = "beim Haupttor", farbe = "#d4cdc0" }
+A = { name = "Eisstockbahnen", praep = "auf den Eisstockbahnen", farbe = "#d6e8f2" }
+B = { name = "Kunsthandwerk", praep = "bei den Kunsthandwerkshütten", farbe = "#e9d9c0" }
+C = { name = "Kinderbereich", praep = "im Kinderbereich", farbe = "#f6e2a6" }
+D = { name = "Süßes", praep = "bei den Süßigkeitenhütten", farbe = "#f3d3cd" }
+E = { name = "Christbaum", praep = "beim Christbaum", farbe = "#dbe9b9" }
+F = { name = "Punschhütten", praep = "bei den Punschhütten", farbe = "#f5c9a8" }
+G = { name = "Stiegl-Ambulanz", praep = "in der Stiegl-Ambulanz", farbe = "#e6cfae" }
+H = { name = "Haupttor", praep = "beim Haupttor", farbe = "#d4cdc0" }
+I = { name = "Josefinenalm", praep = "in der Josefinenalm", farbe = "#d9c3a0" }
 
 [[personen]]
 name = "Jessica"
 kurz = "Je"
-bereich = "D"
+bereich = "B"
 aussehen = { oberteil = "jacke", oberteil_farbe = "#8b1e3f", extras = ["baskenmuetze:#2c3a55"] }
 
 [[personen]]
 name = "Robert"
 kurz = "Ro"
-bereich = "F"
+bereich = "H"
 aussehen = { oberteil = "jacke", oberteil_farbe = "#2c3a55", extras = ["schiebermuetze"] }
 
 [[personen]]
 name = "Rene"
 kurz = "Re"
-bereich = "C"
+bereich = "F"
 aussehen = { oberteil = "pullover", oberteil_farbe = "#3f7d4e" }
 
 [[personen]]
 name = "Leah"
-bereich = "A"
+bereich = "G"
 aussehen = { oberteil = "jacke", oberteil_farbe = "#d6c6a8" }
 
 [[personen]]
 name = "Johann"
 kurz = "Jo"
-bereich = "B"
+bereich = "A"
 aussehen = { oberteil = "jacke", oberteil_farbe = "#2f6b45" }
 
 [opfer]
 name = "Orangenpunsch"
-bereich = "C"
+bereich = "F"
 nominativ = "der Orangenpunsch"
 dativ = "dem Orangenpunsch"
 akkusativ = "den Orangenpunsch"
