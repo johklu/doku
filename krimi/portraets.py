@@ -161,9 +161,10 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                  + '<path d="M61.2 89.4L61.2 93.6" stroke="#2468c9" stroke-width="1.8" '
                    'stroke-linecap="round"/>')
         return unten, ""
-    if art == "parka":                   # Winterparka: Fellkragen der Kapuze, Knopfleiste, Brusttaschen
+    if art in ("parka", "parka_glatt"):  # Winterparka: Kapuze (mit Fellrand oder glatt), Knopfleiste, Taschen
         grund = farbe or "#2e3034"
-        fell = farbe2 or "#cbbba3"
+        glatt = art == "parka_glatt"
+        fell = grund if glatt else (farbe2 or "#cbbba3")
         naht = mische(grund, "#ffffff", 0.32) if _helligkeit(grund) < 0.25 else mische(grund, "#000000", 0.3)
         punkte = [(50 + 22 * math.cos(math.radians(a)), 81 + 13.5 * math.sin(math.radians(a)))
                   for a in range(180, 361, 15)]
@@ -172,11 +173,15 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
             mx, my = (x1 + x2) / 2, (y1 + y2) / 2
             nx, ny = mx - 50, (my - 81) * 22 / 13.5
             n = math.hypot(nx, ny) or 1
-            d += f"Q{mx + 3.4 * nx / n:.1f} {my + 3.4 * ny / n:.1f} {x2:.1f} {y2:.1f}"
+            beule = 0.6 if glatt else 3.4
+            d += f"Q{mx + beule * nx / n:.1f} {my + beule * ny / n:.1f} {x2:.1f} {y2:.1f}"
         d += f"L{punkte[-1][0]:.1f} 90Z"
         fell_dunkel = mische(fell, "#000000", 0.22)
         zotteln = (f'<path d="M33.6 74.6l2.6 2.4M37.8 71.4l1.8 2.8M62.2 71.4l-1.8 2.8M66.4 74.6l-2.6 2.4" '
                    f'fill="none" stroke="{fell_dunkel}" stroke-width="1.2" stroke-linecap="round"/>')
+        if glatt:                        # nur eine Naht entlang der Kapuze
+            zotteln = (f'<path d="M32.6 79C34 74.6 40 71 50 70.4C60 71 66 74.6 67.4 79" fill="none" '
+                       f'stroke="{naht}" stroke-width="1.2" stroke-linecap="round"/>')
         taschen = "".join(_pfad(f"M{x} 89.4L{x + 9} 89.4L{x + 9} 92.8Q{x + 4.5} 94.2 {x} 92.8Z", grund)
                           + f'<circle cx="{x + 4.5}" cy="91.9" r=".9" fill="{naht}"/>'
                           for x in (33.4, 57.6))

@@ -78,13 +78,13 @@ aussehen = { oberteil = "jacke", oberteil_farbe = "#25345a" }
 [[personen]]
 name = "Leah"
 bereich = "G"
-aussehen = { oberteil = "mantel", oberteil_farbe = "#7a4f2e", extras = ["bommelmuetze:#eadfca"] }
+aussehen = { oberteil = "mantel", oberteil_farbe = "#7a4f2e", extras = ["muetze:#eadfca"] }
 
 [[personen]]
 name = "Johann"
 kurz = "Jo"
 bereich = "A"
-aussehen = { oberteil = "parka", oberteil_farbe = "#2e3034", extras = ["muetze:#9cc6e8"] }
+aussehen = { oberteil = "parka_glatt", oberteil_farbe = "#2e3034", extras = ["muetze:#9cc6e8"] }
 
 [opfer]
 name = "Orangenpunsch"
