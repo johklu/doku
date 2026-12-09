@@ -8,7 +8,7 @@
       "Johann": "F4",
       "Ugi": "G1",
       "MA 48er": "C2",
-      "MA 48er 2": "A7",
+      "MA 48erin": "A7",
       "Blumenverkäuferin": "B8",
       "Käseverkäufer": "K5",
       "Birnenverkäuferin": "E9",
@@ -21,7 +21,7 @@
       "Johann war genau eine Spalte links von Ugi und hatte schon ganz kalte Finger.",
       "Ugi war genau eine Zeile über dem MA 48er und grüßte die Stammgäste.",
       "Der MA 48er war direkt neben dem Kompost und leerte die Biotonne.",
-      "Der MA 48er 2 war direkt neben einem Waggon und kehrte das Laub zusammen.",
+      "Die MA 48erin war direkt neben einem Waggon und kehrte das Laub zusammen.",
       "Die Blumenverkäuferin war direkt neben einer Hütte und band einen Adventkranz.",
       "Der Käseverkäufer war genau eine Zeile unter Johann und schnitt ein Stück Bergkäse ab.",
       "Die Birnenverkäuferin war im Marktgebiet, in derselben Zeile wie ein Weihnachtsbaum, und polierte die Birnen.",
@@ -32,14 +32,14 @@
     "loesungsweg": [
       "Der MA 48er war direkt neben dem Kompost: B1 oder C2. Ugi war eine Zeile darüber, also war der MA 48er auf C2 und Ugi in Zeile 1.",
       "Leah war in Spalte H wie der Tisch, der Kartoffelverkäufer also in Spalte I. Dort gehört nur I6 zum Marktgebiet.",
-      "Die Waggons stehen in Spalte A, und „direkt neben“ gilt nur im selben Bereich. Also war der MA 48er 2 in Spalte A.",
+      "Die Waggons stehen in Spalte A, und „direkt neben“ gilt nur im selben Bereich. Also war die MA 48erin in Spalte A.",
       "Neben den Hütten scheiden H4, C7, C9 und D6 wegen Leah, dem MA 48er und dem Kartoffelverkäufer aus. Die Blumenverkäuferin war also auf E7 oder B8, die Birnenverkäuferin auf B8, E8 oder E9. Blumen- und Birnenverkäuferin belegen damit die Spalten B und E.",
       "Neben den Pflanzen liegen nur C8, E8, H10 und J10. Also war die Spinatverkäuferin auf J10.",
       "Johann war eine Spalte links von Ugi. In Zeile 1 sind nur D, F, G und K frei, D1 ist der Kamin, und die Spalten links von F und K sind vergeben. Also war Ugi auf G1 und Johann in Spalte F. Für den Käseverkäufer und die Orangen bleiben die Spalten D und K.",
-      "Angenommen, die Blumenverkäuferin wäre auf E7. Dann wäre die Birnenverkäuferin auf B8, und frei wären die Zeilen 3, 4, 5, 9 und 11. Johann mit dem Käseverkäufer direkt darunter und der MA 48er 2 passen nur in die Zeilen 3 bis 5, Leah und die Orangen bekämen 9 und 11. D9 ist ein Stand, K9 und K11 sind Bereiche mit nur einem Feld, und auf D11 wären die Orangen mit Leah und der Spinatverkäuferin im Südteil. Also war die Blumenverkäuferin auf B8 und die Birnenverkäuferin auf E9.",
-      "In Zeile 7 passt nur noch der MA 48er 2 auf A7, denn auf K7 lägen die Orangen allein in der Weinschenke.",
+      "Angenommen, die Blumenverkäuferin wäre auf E7. Dann wäre die Birnenverkäuferin auf B8, und frei wären die Zeilen 3, 4, 5, 9 und 11. Johann mit dem Käseverkäufer direkt darunter und die MA 48erin passen nur in die Zeilen 3 bis 5, Leah und die Orangen bekämen 9 und 11. D9 ist ein Stand, K9 und K11 sind Bereiche mit nur einem Feld, und auf D11 wären die Orangen mit Leah und der Spinatverkäuferin im Südteil. Also war die Blumenverkäuferin auf B8 und die Birnenverkäuferin auf E9.",
+      "In Zeile 7 passt nur noch die MA 48erin auf A7, denn auf K7 lägen die Orangen allein in der Weinschenke.",
       "In Zeile 5 ist H5 eine Hütte und D5 ein Stand. Johann auf F5 hätte den Käseverkäufer in Zeile 6, und auf K5 lägen die Orangen allein. Also war der Käseverkäufer auf K5 und Johann auf F4.",
-      "Die Orangen bleiben in Spalte D. D3 ist ein Kölschstand, also lagen sie auf D11, und Leah war auf H3.",
+      "Die Orangen bleiben in Spalte D. D3 ist ein Marktstand, also lagen sie auf D11, und Leah war auf H3.",
       "Im Südteil des Markts war außer den Orangen nur die Spinatverkäuferin. Also: Die Spinatverkäuferin hat die Orangen!"
     ]
   }

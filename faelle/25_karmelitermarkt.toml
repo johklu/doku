@@ -46,6 +46,9 @@ Wb Ht .. Vs .. .. Wb .. .. .. ..
 .. .. .. .. .. .. .. .. .. .. ..
 """
 
+[gegenstaende]
+"Kö" = { name = "Marktstand", genus = "m" }    # Kölschstand heißt nur hier so
+
 [stil]
 akzent = "#e07a1f"           # Orange
 tinte = "#231d17"
@@ -102,10 +105,10 @@ bereich = "T"
 aussehen = { haare = "braun", frisur = "kurz", oberteil = "jacke", oberteil_farbe = "#f07c1b", oberteil_saum = "#d9dde0", extras = ["cap:#f07c1b"] }
 
 [[personen]]
-name = "MA 48er 2"
-kurz = "M2"
+name = "MA 48erin"
+kurz = "Mi"
 bereich = "U"
-aussehen = { haare = "blond", frisur = "kurz", oberteil = "jacke", oberteil_farbe = "#f07c1b", oberteil_saum = "#d9dde0", extras = ["muetze:#f07c1b"] }
+aussehen = { haare = "blond", frisur = "zopf", oberteil = "jacke", oberteil_farbe = "#f07c1b", oberteil_saum = "#d9dde0", extras = ["muetze:#f07c1b"] }
 
 [[personen]]
 name = "Blumenverkäuferin"
@@ -117,7 +120,7 @@ aussehen = { haare = "rotbraun", frisur = "lang", oberteil = "cardigan", obertei
 name = "Käseverkäufer"
 kurz = "Kä"
 bereich = "N"
-aussehen = { haare = "grau", frisur = "kurz", bart = "voll", oberteil = "kittel", extras = ["brille"] }
+aussehen = { haare = "grau", frisur = "locken_mittel", bart = "voll", oberteil = "hemd", oberteil_farbe = "#24452f", extras = ["brille"] }
 
 [[personen]]
 name = "Birnenverkäuferin"

@@ -14,7 +14,7 @@ f = lade_fall(FALL)
 Le, Jo, Ug, Ma, M2, Bl, Kae, Bi, Ka, Sp, Op = range(11)
 
 # Aufstellung: Ugi G1, MA 48er C2, Leah H3, Johann F4, Käseverkäufer K5, Kartoffelverkäufer I6,
-# MA 48er 2 A7, Blumenverkäuferin B8, Birnenverkäuferin E9, Spinatverkäuferin J10, Orangen D11.
+# MA 48erin A7, Blumenverkäuferin B8, Birnenverkäuferin E9, Spinatverkäuferin J10, Orangen D11.
 HINWEISE = [
     (H.InLinieMit(Le, "Ti", "s"),
      "Leah war in derselben Spalte wie der Tisch und strich die Einkaufsliste durch."),
@@ -25,7 +25,7 @@ HINWEISE = [
     (H.NebenObjekt(Ma, "Ko"),
      "Der MA 48er war direkt neben dem Kompost und leerte die Biotonne."),
     (H.NebenObjekt(M2, "Wg"),
-     "Der MA 48er 2 war direkt neben einem Waggon und kehrte das Laub zusammen."),
+     "Die MA 48erin war direkt neben einem Waggon und kehrte das Laub zusammen."),
     (H.NebenObjekt(Bl, "Ht"),
      "Die Blumenverkäuferin war direkt neben einer Hütte und band einen Adventkranz."),
     (H.Abstand(Kae, Jo, "z", -1),
@@ -46,7 +46,7 @@ LOESUNGSWEG = [
     "Leah war in Spalte H wie der Tisch, der Kartoffelverkäufer also in Spalte I. Dort gehört nur "
     "I6 zum Marktgebiet.",
     "Die Waggons stehen in Spalte A, und \u201edirekt neben\u201c gilt nur im selben Bereich. Also "
-    "war der MA 48er 2 in Spalte A.",
+    "war die MA 48erin in Spalte A.",
     "Neben den Hütten scheiden H4, C7, C9 und D6 wegen Leah, dem MA 48er und dem "
     "Kartoffelverkäufer aus. Die Blumenverkäuferin war also auf E7 oder B8, die "
     "Birnenverkäuferin auf B8, E8 oder E9. Blumen- und Birnenverkäuferin belegen damit die "
@@ -57,16 +57,16 @@ LOESUNGSWEG = [
     "Spalte F. Für den Käseverkäufer und die Orangen bleiben die Spalten D und K.",
     "Angenommen, die Blumenverkäuferin wäre auf E7. Dann wäre die Birnenverkäuferin auf B8, und "
     "frei wären die Zeilen 3, 4, 5, 9 und 11. Johann mit dem Käseverkäufer direkt darunter und "
-    "der MA 48er 2 passen nur in die Zeilen 3 bis 5, Leah und die Orangen bekämen 9 und 11. D9 ist "
+    "die MA 48erin passen nur in die Zeilen 3 bis 5, Leah und die Orangen bekämen 9 und 11. D9 ist "
     "ein Stand, K9 und K11 sind Bereiche mit nur einem Feld, und auf D11 wären die Orangen mit "
     "Leah und der Spinatverkäuferin im Südteil. Also war die Blumenverkäuferin auf B8 und die "
     "Birnenverkäuferin auf E9.",
-    "In Zeile 7 passt nur noch der MA 48er 2 auf A7, denn auf K7 lägen die Orangen allein in der "
+    "In Zeile 7 passt nur noch die MA 48erin auf A7, denn auf K7 lägen die Orangen allein in der "
     "Weinschenke.",
     "In Zeile 5 ist H5 eine Hütte und D5 ein Stand. Johann auf F5 hätte den Käseverkäufer in "
     "Zeile 6, und auf K5 lägen die Orangen allein. Also war der Käseverkäufer auf K5 und Johann "
     "auf F4.",
-    "Die Orangen bleiben in Spalte D. D3 ist ein Kölschstand, also lagen sie auf D11, und Leah "
+    "Die Orangen bleiben in Spalte D. D3 ist ein Marktstand, also lagen sie auf D11, und Leah "
     "war auf H3.",
     "Im Südteil des Markts war außer den Orangen nur die Spinatverkäuferin. Also: Die "
     "Spinatverkäuferin hat die Orangen!",
