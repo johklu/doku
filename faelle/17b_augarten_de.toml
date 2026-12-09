@@ -7,15 +7,14 @@ ort = "Untere Augartenstraße"
 schwierigkeit = "mittel"
 seed = 1
 
-frage = "Wer hat das Omino di neve geklaut?"
-tat = "hat das Omino di neve geklaut"
+frage = "Wer hat den Omino di neve geklaut?"
+tat = "hat den Omino di neve geklaut"
 
 intro = """
 Maxi und Moro haben wie jedes Jahr alle zu ihrer legendären Christmas Party eingeladen. Weder
 Kosten noch Mühen wurden gescheut: Es gibt mehr Vin brulé, als irgendwer je trinken könnte,
 Mistelzweige in Hülle und Fülle, einen Weihnachts- und einen Techno-Floor und sogar in jedem
-Zimmer einen kleinen Weihnachtsbaum und ein Omino di ne... Moment mal. Wo ist denn das Omino
-di neve hin, das eben noch in der Küche stand?? Das hat doch wohl niemand eingesteckt, oder?
+Zimmer einen kleinen Weihnachtsbaum und einen Omino di ne... Moment mal. Wo ist denn der Omino di neve hin, der eben noch in der Küche stand?? Den hat doch wohl niemand eingesteckt, oder?
 """
 
 plan = """
@@ -114,6 +113,6 @@ aussehen = { oberteil = "pullover", oberteil_farbe = "#1d1d21", extras = ["zipfe
 [opfer]
 name = "Omino di neve"
 bereich = "D"
-nominativ = "das Omino di neve"
+nominativ = "der Omino di neve"
 dativ = "dem Omino di neve"
-akkusativ = "das Omino di neve"
+akkusativ = "den Omino di neve"

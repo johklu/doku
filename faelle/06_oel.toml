@@ -6,7 +6,7 @@ titel = "Zu viel Öl im Getriebe"
 ort = "Supercycle"
 schwierigkeit = "leicht"
 seed = 1
-kleidung = "sport"         # bunte Sport-Tanktops mit Trägern
+kleidung = "sport"         # bunte Farben; Sport-Tanktops nur für Leah und Jessica, sonst T-Shirts
 nur_fuer = { Tr = "Leon" }  # auf die Trainerräder darf nur Leon
 
 frage = "Wer hat das Öl verschüttet?"
@@ -55,19 +55,22 @@ aussehen = { oberteil_farbe = "beige", oberteil_farbe2 = "#7a5c3a" }
 [[personen]]
 name = "Michi"
 bereich = "A"
+aussehen = { oberteil = "shirt" }
 
 [[personen]]
 name = "Stefan"
 bereich = "C"
+aussehen = { oberteil = "shirt" }
 
 [[personen]]
 name = "Anna"
 bereich = "B"
+aussehen = { oberteil = "shirt" }
 
 [[personen]]
 name = "Leon"
 bereich = "E"
-aussehen = { oberteil_farbe = "schwarz" }
+aussehen = { oberteil = "shirt", oberteil_farbe = "schwarz" }
 
 [[personen]]
 name = "Jessica"

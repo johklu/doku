@@ -57,11 +57,11 @@ LOESUNGSWEG = [
     "Pier nicht auf D1, sondern auf H1. Für Joni fallen Zeile 9 und Spalte I weg, also war "
     "Joni auf J8.",
     "Frei sind nur noch die Zeilen 7 und 10 und die Spalten A und K. Miri in Spalte C war "
-    "also auf C7 oder C10, Hanni in Zeile 4 auf A4 oder K4. Das Omino di neve belegt die "
+    "also auf C7 oder C10, Hanni in Zeile 4 auf A4 oder K4. Der Omino di neve belegt die "
     "übrige Zeile und Spalte: K7 oder A10, denn A7 und K10 sind nicht frei.",
-    "Wäre das Omino auf K7, wären mit ihm Leni und Joni im Flur. Im Bereich des „Opfers“ war "
-    "aber genau eine weitere Person. Also war das Omino auf A10, Hanni auf K4 und Miri auf C7.",
-    "Im Bad war außer dem Omino di neve nur Flo. Also: Flo hat das Omino di neve geklaut!",
+    "Wäre der Omino auf K7, wären mit ihm Leni und Joni im Flur. Im Bereich des „Opfers“ war "
+    "aber genau eine weitere Person. Also war der Omino auf A10, Hanni auf K4 und Miri auf C7.",
+    "Im Bad war außer dem Omino di neve nur Flo. Also: Flo hat den Omino di neve geklaut!",
 ]
 
 if __name__ == "__main__":

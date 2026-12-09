@@ -50,8 +50,8 @@ titelschrift = "Special Elite"
 textschrift = "Crimson Pro"
 
 [bereiche]
-A = { name = "Blaue Piste Nr. 14", praep = "auf der Blauen Piste Nr. 14", farbe = "#bcdcf6" }
-B = { name = "Blaue Piste Nr. 15", praep = "auf der Blauen Piste Nr. 15", farbe = "#5f93dd" }
+A = { name = "Blaue Piste Nr. 15", praep = "auf der Blauen Piste Nr. 15", farbe = "#bcdcf6" }
+B = { name = "Blaue Piste Nr. 14", praep = "auf der Blauen Piste Nr. 14", farbe = "#5f93dd" }
 D = { name = "Lift", praep = "im Lift", farbe = "#f1c47e" }
 E = { name = "La Brancia", praep = "in der La Brancia", farbe = "#a89885" }
 F = { name = "Unpräparierter Bereich", praep = "im unpräparierten Bereich", farbe = "#ffffff" }

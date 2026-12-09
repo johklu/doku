@@ -38,7 +38,7 @@ LOESUNGSWEG = [
     "Ralf stand auf einer Schanze, also auf A6 oder H8. A6 liegt im unpräparierten "
     "Bereich und dort war nur Moritz unterwegs. Also stand Ralf auf H8.",
     "Leah saß auf I7 oder I8. I8 liegt in Ralfs Zeile, also saß sie auf I7. Daniela stand "
-    "schräg neben Ralf auf der Blauen Piste Nr. 15, auf G7 oder G9. Zeile 7 gehört Leah, also "
+    "schräg neben Ralf auf der Blauen Piste Nr. 14, auf G7 oder G9. Zeile 7 gehört Leah, also "
     "stand Daniela auf G9.",
     "Spalte A gehört ganz zum unpräparierten Bereich. Dessen übrige Felder liegen in den "
     "Zeilen 8 und 9 oder in den Spalten H und I, sind also nicht mehr frei. Moritz stand "
@@ -48,19 +48,19 @@ LOESUNGSWEG = [
     "auf D1 oder C2, denn die Spalten G, H und I sind vergeben.",
     "Britta stand auf C3 oder B4, denn D8 und H9 liegen in Ralfs Zeile und Spalte. Rüdiger "
     "stand auf D4, E3 oder D5. E6 ist zu tief, weil Moritz höchstens in Zeile 6 stand.",
-    "Auf der Blauen Piste Nr. 15 waren schon Ralf und Daniela. Der Oregano lag also auf der Blauen "
-    "Piste Nr. 14 bei Britta oder im Lift bei Leah.",
+    "Auf der Blauen Piste Nr. 14 waren schon Ralf und Daniela. Der Oregano lag also auf der Blauen "
+    "Piste Nr. 15 bei Britta oder im Lift bei Leah.",
     "Angenommen, Moritz stand auf A5. Dann stand Rüdiger weiter oben auf D4 oder E3, also "
-    "mit Britta auf der Blauen Piste Nr. 14 und der Oregano passte dort nicht mehr hin. Zeile 6 "
-    "bliebe leer: Auf die Blaue Piste Nr. 15 passt nur Rüdiger und G6, H6 und I6 liegen in den "
+    "mit Britta auf der Blauen Piste Nr. 15 und der Oregano passte dort nicht mehr hin. Zeile 6 "
+    "bliebe leer: Auf die Blaue Piste Nr. 14 passt nur Rüdiger und G6, H6 und I6 liegen in den "
     "Spalten von Daniela, Ralf und Leah. Also stand Moritz auf A6.",
     "In Spalte E ist nur noch E3 frei, für Rüdiger oder den Oregano. Angenommen, Rüdiger "
     "stand dort. Dann müsste der Oregano zu Leah in den Lift, auf F4 oder F5. Spalte F wäre "
     "belegt, Jule müsste auf D2 sitzen und für Carli bliebe kein Feld. Also lag der "
     "Oregano auf E3.",
-    "Rüdiger durfte nicht auch noch auf die Blaue Piste Nr. 14, also stand er auf D5. Britta stand "
+    "Rüdiger durfte nicht auch noch auf die Blaue Piste Nr. 15, also stand er auf D5. Britta stand "
     "auf B4, denn Zeile 3 ist belegt. Carli stand auf C2 und Jule saß auf F1.",
-    "Auf der Blauen Piste Nr. 14 war außer dem Oregano nur Britta. "
+    "Auf der Blauen Piste Nr. 15 war außer dem Oregano nur Britta. "
     "Also: Britta hat die Piste mit Oregano beschneit!",
 ]
 
