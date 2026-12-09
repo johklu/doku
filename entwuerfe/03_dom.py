@@ -16,7 +16,7 @@ Le, La, Mc, Jo, Op = range(5)
 # Aufstellung: Lari B1, Johann E2, Opferkerze C3, Marco A4, Leah D5.
 HINWEISE = [
     (H.Und([H.NebenObjekt(Le, "Ba"), H.AmRand(Le)], Le),
-     "Leah war direkt neben einer Bank, am äußeren Rand des Plans, und schaute zum Gewölbe hoch."),
+     "Leah war direkt neben einer Bank, am äußeren Rand des Plans und schaute zum Gewölbe hoch."),
     (H.Und([H.ImBereich(La, "A"), H.AufObjekt(La, "Ba")], La),
      "Lari saß im Chor auf einer Bank und betete für ein freies Kölsch."),
     (H.AufObjekt(Mc, "Bc"),
@@ -26,12 +26,12 @@ HINWEISE = [
 ]
 
 LOESUNGSWEG = [
-    "Lari saß im Chor auf einer Bank: B1 oder D1. Johann war drei Spalten weiter rechts, und "
+    "Lari saß im Chor auf einer Bank: B1 oder D1. Johann war drei Spalten weiter rechts und "
     "rechts von D gibt es nur noch eine Spalte. Also war Lari auf B1 und Johann in Spalte E.",
     "Marco saß in einem Beichtstuhl: A4 oder E4. Spalte E gehört Johann, also war Marco auf A4.",
     "In Spalte E sind E2 und E4 frei, Zeile 4 gehört aber Marco. Also war Johann auf E2.",
     "Für Leah und die Opferkerze bleiben die Zeilen 3 und 5 und die Spalten C und D. Am äußeren "
-    "Rand liegen davon nur C5 und D5, und nur D5 ist direkt neben einer Bank. Also war Leah auf "
+    "Rand liegen davon nur C5 und D5 und nur D5 ist direkt neben einer Bank. Also war Leah auf "
     "D5 und die Opferkerze auf C3.",
     "Im Mittelschiff war außer der Opferkerze nur Leah. Also: Leah hat die Opferkerze ausgepustet!",
 ]

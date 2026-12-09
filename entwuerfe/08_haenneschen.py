@@ -13,7 +13,8 @@ FALL = Path(__file__).resolve().parent.parent / "faelle" / "08_haenneschen.toml"
 f = lade_fall(FALL)
 Tu, Ra, Le, Ha, Ba, Sc, OB = range(7)
 
-# Aufstellung: Bärbelchen D1, Schäl G2, OB E3, Leah A4, Tünnes C5, Hännesche B6, Ralf F7.
+# Aufstellung (an Spalte D gespiegelt): Bärbelchen D1, Schäl A2, OB C3, Leah G4, Tünnes E5,
+# Hännesche F6, Ralf B7.
 HINWEISE = [
     (H.NebenObjekt(Tu, "Kö"),
      "Tünnes stand direkt neben dem Kölschstand."),
@@ -21,8 +22,8 @@ HINWEISE = [
      "Ralf stand im Backstage, direkt neben einem Regal."),
     (H.Und([H.AufObjekt(Le, "Ba"), H.Abstand(Ba, Le, "z", 3)], Le),
      "Leah saß auf einer Bank, genau drei Zeilen unter Bärbelchen."),
-    (H.Und([H.ImBereich(Ha, "B"), H.Links(Ha, Tu)], Ha),
-     "Hännesche stand auf der Bühne, weiter links als Tünnes."),
+    (H.Und([H.ImBereich(Ha, "B"), H.Links(Tu, Ha, True)], Ha),
+     "Hännesche stand auf der Bühne, weiter rechts als Tünnes."),
     (H.Und([H.ImBereich(Ba, "D"), H.NichtAufObjekt(Ba, "Ba")], Ba),
      "Bärbelchen war im Saal, aber nicht auf einer Bank."),
     (H.Und([H.ImBereich(Sc, "C"), H.NebenObjekt(Sc, "Wb")], Sc),
@@ -30,21 +31,21 @@ HINWEISE = [
 ]
 
 LOESUNGSWEG = [
-    "Tünnes stand neben dem Kölschstand: B6 oder C5. Hännesche war weiter links als "
-    "Tünnes, ebenfalls auf der Bühne. Stünde Tünnes auf B6, bliebe für Hännesche nur "
-    "Spalte A, und dort stehen auf der Bühne der Schneemann und der Weihnachtsbaum. Also "
-    "stand Tünnes auf C5. Hännesche stand dann auf B5 oder B6, und B5 liegt in Tünnes' "
-    "Zeile: Hännesche stand auf B6.",
+    "Tünnes stand neben dem Kölschstand: E5 oder F6. Hännesche war weiter rechts als "
+    "Tünnes, ebenfalls auf der Bühne. Stünde Tünnes auf F6, bliebe für Hännesche nur "
+    "Spalte G und dort stehen auf der Bühne der Schneemann und der Weihnachtsbaum. Also "
+    "stand Tünnes auf E5. Hännesche stand dann auf F5 oder F6 und F5 liegt in Tünnes' "
+    "Zeile: Hännesche stand auf F6.",
     "Bärbelchen war im Saal, aber nicht auf einer Bank, also in Spalte D: D1 bis D4. Leah "
     "saß genau drei Zeilen tiefer auf einer Bank. Das geht nur mit Bärbelchen in Zeile 1 "
     "und Leah in Zeile 4. Bärbelchen stand also auf D1. Von den Bänken in Zeile 4 liegen "
-    "B4 und C4 in den Spalten von Hännesche und Tünnes, also saß Leah auf A4.",
-    "Schäl stand im Foyer neben einem Weihnachtsbaum: F1 oder G2. Zeile 1 gehört "
-    "Bärbelchen, also stand Schäl auf G2.",
-    "Ralf stand im Backstage neben einem Regal: D6, G6, E7 oder F7. Die Zeilen 5 und 6 "
+    "E4 und F4 in den Spalten von Tünnes und Hännesche, also saß Leah auf G4.",
+    "Schäl stand im Foyer neben einem Weihnachtsbaum: B1 oder A2. Zeile 1 gehört "
+    "Bärbelchen, also stand Schäl auf A2.",
+    "Ralf stand im Backstage neben einem Regal: A6, D6, B7 oder C7. Die Zeilen 5 und 6 "
     "sind schon belegt, also war Ralf in Zeile 7. Für den OB bleiben Zeile 3 und die "
-    "Spalten E und F. F3 ist ein Stehtisch, also stand der OB auf E3, und Ralf auf F7.",
-    "Der OB stand im Foyer, und dort war außer ihm nur der Schäl. "
+    "Spalten B und C. B3 ist ein Stehtisch, also stand der OB auf C3 und Ralf auf B7.",
+    "Der OB stand im Foyer und dort war außer ihm nur der Schäl. "
     "Also: Schäl hätt däm OB de Ungerbotz huhjetrocke!",
 ]
 

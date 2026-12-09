@@ -37,7 +37,7 @@ HINWEISE = [
 LOESUNGSWEG = [
     "Britta war in der Zeile des Fernsehers, also in Zeile 3. Damit scheidet G3 für "
     "Melina aus und F3 für Leah.",
-    "Angenommen, Stephan spielte auf dem Bass auf B1. Dann wäre Zeile 1 belegt, und "
+    "Angenommen, Stephan spielte auf dem Bass auf B1. Dann wäre Zeile 1 belegt und "
     "Biggi säße auf E2. Für Leah bliebe nur G4, denn Zeile 2 und Spalte B wären vergeben. "
     "Britta stünde weiter rechts als Biggi, aber nicht in Leahs Spalte, also auf F3. Dann "
     "fände Peter im Bad keinen Platz, denn Spalte E gehörte Biggi und Spalte F Britta. "
@@ -46,19 +46,19 @@ LOESUNGSWEG = [
     "und B8, für Biggi C1 und D1.",
     "Ins Schlafzimmer passt laut den Hinweisen niemand. Also war auch Ozzy nicht dort, "
     "denn dann wäre niemand bei ihm gewesen. In den Spalten H und I bleiben damit nur "
-    "Flur und Küche. Den Flur hatte Johann für sich allein (H5 oder I5), und in die Küche "
+    "Flur und Küche. Den Flur hatte Johann für sich allein (H5 oder I5) und in die Küche "
     "passt nur Carli (H8, denn G9 liegt in Melinas Spalte).",
-    "Angenommen, Ozzy war in der Küche. Dann müsste Carli auf H8 bei ihm sein, und für "
+    "Angenommen, Ozzy war in der Küche. Dann müsste Carli auf H8 bei ihm sein und für "
     "Ozzy bliebe kein Feld: G9 liegt in Melinas Spalte, H6 und H7 in Carlis Spalte und I8 "
     "in Carlis Zeile. Die Spalten H und I teilen sich also Carli und Johann: Carli stand "
     "auf H8 und Johann auf I5.",
     "Zeile 8 gehört Carli, also stand Leah auf B7. Im Bad liegen E7, E8 und F8 in den "
     "Zeilen von Leah und Carli, also war Peter auf F9.",
     "Frei sind noch die Zeilen 1, 3 und 6 und die Spalten C, D und E. Biggi braucht Zeile 1 "
-    "und Britta Zeile 3, also war Ozzy in Zeile 6. D6 gehört zu Johanns Flur, und auf E6 "
-    "steht ein Waschbecken. Also war Ozzy auf C6. Biggi saß dann auf D1, und Britta stand "
+    "und Britta Zeile 3, also war Ozzy in Zeile 6. D6 gehört zu Johanns Flur und auf E6 "
+    "steht ein Waschbecken. Also war Ozzy auf C6. Biggi saß dann auf D1 und Britta stand "
     "weiter rechts auf E3.",
-    "Ozzy war in Brittas Arbeitszimmer, und dort war außer ihm nur Leah. "
+    "Ozzy war in Brittas Arbeitszimmer und dort war außer ihm nur Leah. "
     "Also: Leah hat Ozzy hereingelassen!",
 ]
 

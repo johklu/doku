@@ -3,7 +3,7 @@
 
 nummer = 25
 titel = "Im Prater blüh'n wieder die Bäume"
-ort = "Wiener Prater"
+ort = "Prater"
 schwierigkeit = "schwer"
 seed = 1
 
@@ -11,7 +11,7 @@ frage = "Wer hat das Oachkatzl gefüttert?"
 tat = "hat das Oachkatzl mit Langos gefüttert"
 
 intro = """
-Endlich Frühling in Wien, und die ganze Bande zieht es in den Prater: Riesenrad, Hochschaubahn,
+Endlich Frühling in Wien und die ganze Bande zieht es in den Prater: Riesenrad, Hochschaubahn,
 Autodrom, eine Runde mit der Liliputbahn und zum Abschluss Stelze und Budweiser im Schweizerhaus.
 Zwischendurch gibt es für alle einen Langos mit extra viel Knoblauch. Doch dann sitzt da plötzlich
 ein kugelrundes, sehr zufriedenes Oachkatzl mit Knoblauchfahne. Und das, obwohl überall Schilder
@@ -99,7 +99,7 @@ aussehen = { oberteil = "hemd_offen", oberteil_muster = "uni", oberteil_farbe = 
 [[personen]]
 name = "Flo"
 bereich = "F"
-aussehen = { oberteil_farbe = "#1d1d21", aufdruck = "WIEN", aufdruck_farbe = "#f2c14e" }
+aussehen = { oberteil_farbe = "#1d1d21" }
 
 [[personen]]
 name = "Seli"

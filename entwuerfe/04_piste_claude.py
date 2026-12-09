@@ -23,7 +23,7 @@ HINWEISE = [
     (H.Und([H.AufObjekt(Le, "Ts")]),
      "Leah stand im Tiefschnee."),
     (H.Und([H.NebenAnzahl(Jo, "Sn", 3), H.Abstand(Jo, Ca, "z", 2)]),
-     "Johann hatte genau dreimal Schnee direkt neben sich, und Calzi saß genau zwei "
+     "Johann hatte genau dreimal Schnee direkt neben sich und Calzi saß genau zwei "
      "Zeilen tiefer als er."),
     (H.Und([H.NebenAnzahl(Eq, "Sn", 2), H.Oben(Tr, Eq)], Eq),
      "Equi hatte genau zweimal Schnee direkt neben sich und stand weiter unten als "
@@ -56,7 +56,7 @@ LOESUNGSWEG = [
     "sitzt Hosen auf C8.",
     "Trilling stand neben einem Felsen, Pete genau drei Zeilen tiefer in einer Spalte mit "
     "Buckeln (G oder H). Am Felsen I6 kämen I5, I7 und H6 infrage – Spalte I gehört aber "
-    "Leah, und von H6 aus müsste Pete in Zeile 9 stehen. Bleiben die Felder am Felsen F4: "
+    "Leah und von H6 aus müsste Pete in Zeile 9 stehen. Bleiben die Felder am Felsen F4: "
     "F3, G4 und F5. F5 geht nicht: Pete müsste in Zeile 8 – dort sitzt Hosen. "
     "F3 geht auch nicht: Dann wäre Zeile 3 belegt, Johann müsste auf D4 und Calzi auf A6 "
     "– aber Pete stünde ebenfalls in Zeile 6. Also: Trilling auf G4 und Pete auf H7 (G7 "
@@ -69,8 +69,8 @@ LOESUNGSWEG = [
     "Ranges und die Ovomaltine teilen sich die Spalten B und E sowie die Zeilen 1 und 9. "
     "B9 ist der Kamin – also liegt eine der beiden auf B1, die andere auf E9. Läge die "
     "Ovomaltine auf B1, wäre sie allein auf dem Stein, ohne TäterIn. Also sitzt Ranges "
-    "auf B1, und die Ovomaltine lag auf E9.",
-    "Die Ovomaltine lag auf der blauen Piste, und dort war sonst nur Johann. "
+    "auf B1 und die Ovomaltine lag auf E9.",
+    "Die Ovomaltine lag auf der blauen Piste und dort war sonst nur Johann. "
     "Also: Johann hat die Ovomaltine geklaut!",
 ]
 

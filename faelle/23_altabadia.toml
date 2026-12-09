@@ -3,7 +3,7 @@
 
 nummer = 23
 titel = "Schabernack im Skigebiet"
-ort = "Carezza"
+ort = "Alta Badia"
 schwierigkeit = "mittel"
 seed = 1
 portraets = "ski"          # alle Verdächtigen mit Helmen und Skibrillen
@@ -14,8 +14,8 @@ tat = "hat die Piste mit Oregano beschneit"
 intro = """
 Die Sonne scheint nach einer Nacht voller Schneefall. Perfekte Bedingungen für einen
 Skitag wie aus dem Bilderbuch. Die Kölner KurvenartistInnen befahren elegant alles, was
-präpariert ist, und teilweise auch noch mehr … Doch der Tag nimmt eine freche Wendung:
-Irgendwer streut ständig Oregano aus dem Lift über die „König Laurin“ und deren
+präpariert ist und teilweise auch noch mehr … Doch der Tag nimmt eine freche Wendung:
+Irgendwer streut ständig Oregano aus dem Lift über die blauen Pisten und deren
 AbfahrerInnen. Wer erlaubt sich hier wohl einen Scherz mit den anderen?
 """
 
@@ -50,10 +50,10 @@ titelschrift = "Special Elite"
 textschrift = "Crimson Pro"
 
 [bereiche]
-A = { name = "Rote Piste", praep = "auf der Roten Piste", farbe = "#ec9ea2" }
-B = { name = "Schwarze Piste", praep = "auf der Schwarzen Piste", farbe = "#a3a4a4" }
-D = { name = "Lift", praep = "im Lift", farbe = "#8e93e3" }
-E = { name = "Laurins Lounge", praep = "in Laurins Lounge", farbe = "#a89885" }
+A = { name = "Blaue Piste Nr. 14", praep = "auf der Blauen Piste Nr. 14", farbe = "#bcdcf6" }
+B = { name = "Blaue Piste Nr. 15", praep = "auf der Blauen Piste Nr. 15", farbe = "#5f93dd" }
+D = { name = "Lift", praep = "im Lift", farbe = "#f1c47e" }
+E = { name = "La Brancia", praep = "in der La Brancia", farbe = "#a89885" }
 F = { name = "Unpräparierter Bereich", praep = "im unpräparierten Bereich", farbe = "#ffffff" }
 
 [[personen]]

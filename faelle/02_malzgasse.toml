@@ -15,10 +15,9 @@ intro = """
 Die Malzgasse: Was hat sich Leah hier wohlgefühlt! Viele Jahre der Erinnerung an FreundInnen & Familie, Spaß und Leid, Wien, die Arbeit, das Vergnügen und so viel mehr stecken in diesen
 Wänden. Doch irgendwann ist Schluss. Vor dem Einzug in die neue Castigasse muss man erst mal
 aus der alten Malzgasse ausziehen, aber dalli dalli! Stephan, Carli und Mama sind extra aus
-Köln zu Besuch gekommen, um zu helfen, und Johann turnt auch noch rum. Genau heute hat sich
+Köln zu Besuch gekommen, um zu helfen und Johann turnt auch noch rum. Genau heute hat sich
 auch noch Bruno für eine weitere Besichtigung angekündigt. Aber wo zum Teufel ist jetzt noch
-mal der Ordner mit dem Mietvertrag?? Der lag doch vorhin noch auf dem Tisch! Wer hat ihn
-versehentlich verschlampt?
+mal der Ordner mit dem Mietvertrag?? Der lag doch vorhin noch auf dem Tisch!
 """
 
 plan = """
@@ -38,7 +37,7 @@ Rg .. .. .. .. Sr ..
 Se St Ti Uk .. Sr Uk
 Kü .. .. .. .. .. ..
 He .. Uk Bo .. Uk Fa
-Wa Ti> Ti< Du Wa Wc ..
+Ti> Ti< Ws Du Wa Wc ..
 """
 
 [stil]

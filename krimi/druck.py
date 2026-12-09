@@ -271,7 +271,7 @@ def _seite_regeln(fall: Fall | None) -> str:
     <li><b>Ein Hinweis pro Person.</b> Zu jeder verdächtigen Person gibt es genau
         einen Hinweis. In großen Fällen gibt es manchmal auch einen zum „Opfer“.
         Kein Hinweis kommt doppelt vor. Alle Hinweise sind wahr.
-        Jeder Fall hat genau eine Lösung, und sie lässt sich ohne Raten finden.</li>
+        Jeder Fall hat genau eine Lösung und sie lässt sich ohne Raten finden.</li>
   </ol>
 
   <p class="aufbau">Jeder Fall steht auf einer Doppelseite. Links findest du die Geschichte,
@@ -282,7 +282,7 @@ def _seite_regeln(fall: Fall | None) -> str:
   <h2>Kleines Wörterbuch</h2>
   <dl class="woerter">
     <dt>direkt neben</dt><dd>auf einem Nachbarfeld links, rechts, darüber oder darunter,
-      nicht schräg, und <i>im selben Bereich</i>. Bereichsgrenzen sind Wände:
+      nicht schräg und <i>im selben Bereich</i>. Bereichsgrenzen sind Wände:
       Wer auf der Tribüne steht, ist nie „neben dem Tor“.</dd>
     <dt>schräg nebeneinander</dt><dd>zwei Personen auf diagonal benachbarten Feldern im
       selben Bereich.</dd>
@@ -411,7 +411,7 @@ def _seite_links(r: Raetsel) -> str:
     return f"""
 <section class="seite fall links" {_stil_attr(f)}>
   <div class="kopf">
-    <div class="akte">{_t(f, "fall")} {f.nummer:02d} · {_e(_t(f, "stufen").get(f.schwierigkeit, f.schwierigkeit))}</div>
+    <div class="akte">{_t(f, "fall")} {f.nummer_text} · {_e(_t(f, "stufen").get(f.schwierigkeit, f.schwierigkeit))}</div>
     <h1>{_e(f.titel)}</h1>
     <div class="ort">{_e(f.ort)}</div>
   </div>
@@ -445,7 +445,7 @@ def _block_loesung(r: Raetsel, loesung_mm: float = LOESUNG_MM) -> str:
     schritte = "".join(f"<li>{_e(s)}</li>" for s in r.schritte)
     return f"""
   <div class="loesungsblock" {_stil_attr(f)}>
-    <h2>{_t(f, "fall")} {f.nummer:02d} · {_e(f.titel)}</h2>
+    <h2>{_t(f, "fall")} {f.nummer_text} · {_e(f.titel)}</h2>
     <div class="aufloesung"><b>{_e(t.name)}</b> {_e(f.tat)}, {_t(f, "einzige")}
       {_e(o.dat)} {_e(bereich.praep)}.</div>
     <div class="loesung-inhalt">

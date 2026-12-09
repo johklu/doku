@@ -3,7 +3,7 @@
 
 nummer = 4
 titel = "Olivienna"
-ort = "Castigasse, Wien"
+ort = "Castigasse"
 schwierigkeit = "leicht"
 kleidung = "bunt"             # alle in unterschiedlich bunten Oberteilen
 seed = 1
@@ -14,8 +14,7 @@ tat = "hat die Oliven vernichtet"
 intro = """
 Ein gemütlicher Abend in der Castigasse. Irgendwo in der Wohnung stand ein
 Schälchen mit den allerbesten Oliven, extra für später aufgehoben. Jetzt ist
-das Schälchen leer, nur ein paar Kerne liegen noch verräterisch herum. Fünf
-Leute waren zu Hause, und alle schwören, sie hätten nichts angerührt.
+das Schälchen leer, nur ein paar Kerne liegen noch verräterisch herum. Alle schwören, sie hätten nichts angerührt.
 """
 
 plan = """
@@ -30,7 +29,7 @@ FFDDEE
 objekte = """
 Ti St Sd .. Be>@2 Be<
 Fe .. Rg .. .. ..
-Te .. .. He .. Du
+Te .. .. He Ws Du
 So>@2 So< Kü .. .. ..
 .. .. Sr .. .. Wa
 .. .. Sr .. .. Wc

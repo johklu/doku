@@ -13,7 +13,7 @@ tat = "hat den Obstler gekippt"
 
 intro = """
 Ein ganz normaler Skitag bei der österreichisch-deutsch-italienischen Reisegruppe
-Ski-Ski. Pierre fährt spielerisch so elegant wie waghalsig. Moro und Maxi müssen
+Ski-Ski. Pier fährt spielerisch so elegant wie waghalsig. Moro und Maxi müssen
 sich, zumindest was die Risikobereitschaft angeht, vor ihm nicht verstecken.
 Währenddessen versuchen Marco und Leah dem Rest der Bande ein wenig Unterricht zu
 geben. Mittags treffen sich dann alle für eine Jause auf der Hütte. Doch Moment mal,
@@ -97,7 +97,7 @@ bereich = "A"
 aussehen = { oberteil = "jacke", oberteil_farbe = "pink", helm = "weiss", helm2 = "pink" }
 
 [[personen]]
-name = "Pierre"
+name = "Pier"
 bereich = "C"
 aussehen = { oberteil = "jacke", oberteil_farbe = "schwarz", oberteil_farbe2 = "rot", helm = "schwarz" }
 

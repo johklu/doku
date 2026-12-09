@@ -398,6 +398,20 @@ def _oberteil(art: str, farbe: str | None, farbe2: str | None, uid: str,
                  + f'<path d="M43.4 81.6C44.6 85.4 47 87.4 50 87.4C53 87.4 55.4 85.4 56.6 81.6" fill="none" '
                    f'stroke="{mische(grund, "#000000", 0.25)}" stroke-width="1.2"/>')
         return unten, ""
+    if art == "sport":                   # Sport-Tanktop mit breiten Trägern und farbigem Rand
+        grund = farbe or "#2a9d8f"
+        rand = farbe2 or "#f4f4f4"
+        haut_t = haut or "#f6d4ba"
+        koerper = ("M25.4 114C26 101 28 93.4 31.4 88.6C33.8 85.4 35.6 82.4 36.4 79L44 79"
+                   "C44.6 84 46.8 87.2 50 87.2C53.2 87.2 55.4 84 56 79L63.6 79"
+                   "C64.4 82.4 66.2 85.4 68.6 88.6C72 93.4 74 101 74.6 114Z")
+        unten = (_pfad(SCHULTER, haut_t)
+                 + _pfad(koerper, grund)
+                 + f'<path d="M44.9 80.2C45.6 84.4 47.6 86.1 50 86.1C52.4 86.1 54.4 84.4 55.1 80.2'
+                   f'M37.6 80C36.8 83.2 35 86.2 32.6 89.4C29.2 94 27.4 101 26.8 114'
+                   f'M62.4 80C63.2 83.2 65 86.2 67.4 89.4C70.8 94 72.6 101 73.2 114" fill="none" '
+                   f'stroke="{rand}" stroke-width="1.7" stroke-linecap="round"/>')
+        return unten, ""
     if art == "jacke_offen":             # offene Jacke mit Neon-Kanten über einem dunklen Shirt
         jacke = farbe or "#232327"
         neon = farbe2 or "#c6f31c"
@@ -529,6 +543,9 @@ def _haare_hinten(frisur: str, farbe: str) -> str:
     if frisur == "mittellang":   # endet knapp über den Schultern, auch hinter dem Hals
         return _pfad("M29.2 75.5C25.8 57 27.4 32 50 25.5C72.6 32 74.2 57 70.8 75.5"
                      "C63.5 78.8 36.5 78.8 29.2 75.5Z", farbe)
+    if frisur == "mittellang_kurz":   # wie mittellang, endet aber etwas höher
+        return _pfad("M29.4 69.4C26.2 53.4 27.6 32 50 25.5C72.4 32 73.8 53.4 70.6 69.4"
+                     "C63.5 72.6 36.5 72.6 29.4 69.4Z", farbe)
     if frisur == "locken_lang":  # lockige Mähne bis auf die Schultern
         rand = [(27.6, 76), (25.4, 68.4), (24.6, 60.4), (25.2, 52.2), (27, 44.2), (30.2, 37), (34.6, 31),
                 (72.4, 76), (74.6, 68.4), (75.4, 60.4), (74.8, 52.2), (73, 44.2), (69.8, 37), (65.4, 31),
@@ -661,7 +678,7 @@ def _haare_vorne(frisur: str, farbe: str, name: str) -> str:
                           for d in ("M37.6 36.4C42 31.4 50 29.6 57.6 31.4",
                                     "M39.4 39.2C44.6 34.6 52.2 33.4 60.6 35.6",
                                     "M43.4 29.6C48.4 27.6 54.4 27.8 59.4 30.2")))
-    if frisur == "mittellang":   # Seitenscheitel, ohne Strähnen im Gesicht
+    if frisur in ("mittellang", "mittellang_kurz"):   # Seitenscheitel, ohne Strähnen im Gesicht
         return (_pfad("M33.3 49C31.3 35.5 38.5 26.3 50 26.3C61.5 26.3 68.7 35.5 66.7 49"
                       "C65.6 43 62 38.6 56.5 37.4C50.5 36.6 44 38.6 39.6 36"
                       "C36.6 39.5 34.4 43.5 33.3 49Z", farbe))
@@ -1728,7 +1745,7 @@ def portraet_svg(aussehen: dict, name: str, uid: str, hintergrund: str,
         mit_muetze = "muetze" in extra or "bommelmuetze" in extra   # Haare an den Seiten bleiben sichtbar
         teile.append('<g transform="translate(-4 -10.8) scale(1.08)">')   # Kopf und Oberkörper
         if not helm:
-            if frisur in ("bob", "mittelscheitel", "lang", "mittellang", "locken_lang",
+            if frisur in ("bob", "mittelscheitel", "lang", "mittellang", "mittellang_kurz", "locken_lang",
                           "locken_mittel", "locken_kinn", "wellen_lang", "bob_kurz", "pixie_lang"):
                 teile.append(_haare_hinten(frisur, haar))   # hinter Hals und Schultern
             if frisur == "pferdeschwanz":

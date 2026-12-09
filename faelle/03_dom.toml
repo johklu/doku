@@ -3,7 +3,7 @@
 
 nummer = 3
 titel = "Wat fott es, es fott"
-ort = "Kölner Dom"
+ort = "Dom"
 schwierigkeit = "leicht"
 seed = 1
 
@@ -11,8 +11,9 @@ frage = "Wer hat die Opferkerze ausgepustet?"
 tat = "hat die Opferkerze ausgepustet"
 
 intro = """
-Bevor es ins Brauhaus geht, will die Bande noch kurz in den Dom. Dreikönigenschrein, Orgel,
-Chorgestühl: alles wird ausgiebig bestaunt, und zur Feier des Tages zündet jemand eine
+Leah und Johann wollen den beiden KölnbesucherInnen noch den Dom zeigen, bevor es anschließend ins
+Brauhaus geht. Dreikönigenschrein, Orgel,
+Chorgestühl: alles wird ausgiebig bestaunt und zur Feier des Tages zündet jemand eine
 Opferkerze an. Doch ein paar Minuten später steigt aus der Kerze nur noch ein dünnes
 Rauchfähnchen auf. Hat da etwa jemand gepustet? Wat fott es, es fott, sagt man in Köln.
 Aber wer war's?

@@ -6,7 +6,7 @@ titel = "Zu viel Öl im Getriebe"
 ort = "Supercycle"
 schwierigkeit = "leicht"
 seed = 1
-kleidung = "bunt"          # bunte Sportshirts
+kleidung = "sport"         # bunte Sport-Tanktops mit Trägern
 nur_fuer = { Tr = "Leon" }  # auf die Trainerräder darf nur Leon
 
 frage = "Wer hat das Öl verschüttet?"
@@ -50,7 +50,7 @@ F = { name = "Toilette", praep = "in der Toilette", farbe = "#a1d5f6" }
 [[personen]]
 name = "Leah"
 bereich = "A"
-aussehen = { oberteil = "shirt", oberteil_farbe = "beige" }
+aussehen = { oberteil_farbe = "beige", oberteil_farbe2 = "#7a5c3a" }
 
 [[personen]]
 name = "Michi"
@@ -67,7 +67,7 @@ bereich = "B"
 [[personen]]
 name = "Leon"
 bereich = "E"
-aussehen = { oberteil = "shirt", oberteil_farbe = "schwarz" }
+aussehen = { oberteil_farbe = "schwarz" }
 
 [[personen]]
 name = "Jessica"

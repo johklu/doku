@@ -10,7 +10,8 @@
 #              wellen_lang (lange, wellige Haare) | manbun (zurückgekämmt mit Männerdutt) |
 #              foehn (gefönte Föhnfrisur) | licht (lichtes Haar, Kranz über den Ohren) |
 #              bob_kurz (Bob bis etwa zum Kinn) | locken_kinn (Locken, hinten kürzer als locken_mittel) |
-#              pixie (kurzer Damenschnitt mit seitlichem Pony) | pixie_lang (länger, bis knapp unters Kinn)
+#              pixie (kurzer Damenschnitt mit seitlichem Pony) | pixie_lang (länger, bis knapp unters Kinn) |
+#              mittellang_kurz (wie mittellang, endet etwas höher)
 #   bart     = voll | kinn_schnauz            (bartfarbe = ... falls anders als die Haare)
 #   extras   = ["brille", "cap:rot", "baskenmuetze:schwarz", "schiebermuetze", "kopftuch:bunt",
 #               "sonnenbrille", "perlenkette", "halsband", "blumenkranz",
@@ -22,7 +23,8 @@
 # Skijacke zweifarbig: oberteil_farbe2 = Schulterpasse und Kragen, oberteil_saum = Streifen unten.
 # Weitere Oberteile: oberteil = "blumen" (Blumenmuster, tiefer Ausschnitt),
 # oberteil = "ringel" (quer gestreift, oberteil_farbe = Streifen, oberteil_farbe2 = Grund),
-# oberteil = "top" (ärmellos mit schmalen Trägern),
+# oberteil = "top" (ärmellos mit schmalen Trägern), oberteil = "sport" (Sport-Tanktop mit breiten
+# Trägern, oberteil_farbe2 = Rand; kleidung = "sport" vergibt bunte Farben reihum),
 # oberteil = "pulli_hemd" (Pulli mit Rundhals über einem Hemd, oberteil_farbe2 = Hemd),
 # oberteil = "pullunder" (ärmellos mit V-Ausschnitt über einer Bluse, oberteil_farbe2 = Bluse),
 # oberteil = "pullover" (schlichter Pulli mit Rundhals), oberteil = "cardigan" (offene Strickjacke
@@ -49,7 +51,7 @@ frisur = "dutt"
 [Carli]
 haut = "hell"
 haare = "blond"
-frisur = "bob"
+frisur = "mittellang_kurz"   # wie Biggi, nur etwas kürzer
 
 [Stephan]
 haut = "hell"
@@ -383,7 +385,7 @@ bild = "lupe"
 [Keke]
 haut = "hell"
 haare = "#9a4226"          # rot mit etwas mehr Braun
-frisur = "pixie_lang"
+frisur = "mittellang_kurz"   # wie Biggi, nur etwas kürzer
 
 [Osterei]
 bild = "osterei"
@@ -445,7 +447,7 @@ frisur = "dutt"
 
 [Flo]
 haut = "hell"
-haare = "braun"
+haare = "blond"
 frisur = "kurz"
 
 [Seli]

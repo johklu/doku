@@ -36,7 +36,7 @@ LOESUNGSWEG = [
     "Lobby. Also stand Stefan auf D1 und Leon auf C4, dem einzigen Lobby-Feld in "
     "Spalte C.",
     "Jessica stand neben der Theke, auf F6 oder G5. Anna saß weiter rechts als Jessica. "
-    "Rechts von G5 ist kein Platz mehr, also stand Jessica auf F6, und Anna saß in "
+    "Rechts von G5 ist kein Platz mehr, also stand Jessica auf F6 und Anna saß in "
     "Spalte G auf einem Fahrrad: G2 oder G3 (G1 liegt in Stefans Zeile).",
     "Leah saß in der untersten Zeile auf einem Fahrrad: A7 oder B7 (C7 und D7 sind die "
     "Spalten von Leon und Stefan). Michi war weiter links als Leah, also saß Leah auf B7. "
@@ -44,7 +44,7 @@ LOESUNGSWEG = [
     "Michi auf A5.",
     "Übrig sind die Zeilen 2 und 3 und die Spalten E und G. Anna saß in Spalte G, das Öl "
     "war also in Spalte E: auf E2 oder E3. E2 ist ein Trainerrad, darauf darf nur Leon. "
-    "Also war das Öl auf E3, und Anna saß auf G2.",
+    "Also war das Öl auf E3 und Anna saß auf G2.",
     "Im Studio 2 war außer dem Öl nur Anna. Also: Anna hat das Öl verschüttet!",
 ]
 

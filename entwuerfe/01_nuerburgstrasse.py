@@ -1,4 +1,4 @@
-"""Fall 1, Ein bisschen Opptimismus wird ja wohl erlaubt sein: von Hand entworfen.
+"""Fall 1, Ein bisschen (H)Opptimismus wird ja wohl erlaubt sein: von Hand entworfen.
 
 Aufruf:  python3 entwuerfe/01_nuerburgstrasse.py              (prüfen)
          python3 entwuerfe/01_nuerburgstrasse.py --speichern  (einfrieren -> faelle/01_nuerburgstrasse.raetsel.json)
@@ -34,7 +34,7 @@ LOESUNGSWEG = [
     "Leah machte es sich auf dem Sofa gemütlich, also auf D1 oder E1. Spalte D gehört Carli, "
     "also war Leah auf E1.",
     "Für den Hopptimisten bleibt Spalte B, in Zeile 2 oder 3. Auf B2 steht der Tisch, also "
-    "war der Hopptimist auf B3, dem Stuhl, und Johann stand auf A2.",
+    "war der Hopptimist auf B3, dem Stuhl und Johann stand auf A2.",
     "Im Wohnzimmer war außer dem Hopptimisten nur Leah. "
     "Also: Leah hat alle Hopptimisten angestupst!",
 ]

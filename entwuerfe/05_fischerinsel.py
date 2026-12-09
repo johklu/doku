@@ -38,7 +38,7 @@ LOESUNGSWEG = [
     "Rolf war im Schlafzimmer. Spalte G gehört Steffi und Zeile 1 Oskar, also bleibt für Rolf "
     "nur F4.",
     "Johann war direkt neben einem Stuhl, also auf A5, B5 oder C5 und damit in Zeile 5. In "
-    "Spalte A ist nur A5 frei. Wer dort war, wäre also auch in Zeile 5, und das kann nur Johann "
+    "Spalte A ist nur A5 frei. Wer dort war, wäre also auch in Zeile 5 und das kann nur Johann "
     "sein. Johann war auf A5.",
     "Alle anderen Zeilen sind vergeben, also lag die Lupe in Zeile 3. E3 und G3 liegen in den "
     "Spalten von Leah und Steffi, es bleiben B3 und C3. C3 gehört zum Wohnzimmer. Dort war Leah "

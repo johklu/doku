@@ -61,7 +61,7 @@ def main():
     raetsel = []
     for pfad in args.faelle:
         fall = lade_fall(pfad)
-        print(f"Fall {fall.nummer:02d}: {fall.titel}")
+        print(f"Fall {fall.nummer_text}: {fall.titel}")
         if archiv.archiv_pfad(pfad).exists() and not args.neu:
             r = archiv.lade(fall, pfad)
             print(f"  (eingefroren: {archiv.archiv_pfad(pfad).name} – geprüft, eindeutig)")

@@ -1,9 +1,9 @@
-# Fall 8: Ungerbotz-Alarm em Hänneschen (aus der Grundriss-Werkstatt)
+# Fall 8: Ungerbotz-Alarm em Hänneschen (aus der Grundriss-Werkstatt, an Spalte D gespiegelt)
 # Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
 
 nummer = 8
 titel = "Ungerbotz-Alarm em Hänneschen"
-ort = "Hänneschen-Theater, Köln"
+ort = "Hänneschen-Theater"
 schwierigkeit = "mittel"
 seed = 1
 
@@ -13,30 +13,30 @@ tat = "hätt däm OB de Ungerbotz huhjetrocke"
 intro = """
 Em Hännesche-Theater es Hochbetrieb: Hück kütt dä OB persönlich vorbei. Ävver nit,
 för sich e Stöck aanzeluure, nä! Hä well ald widder Kürzunge aankündije, weil de
-Stadt angeblich kei Jeld mih hät. Em Saal weed et janz stell, un selvs dä Tünnes
-kritt kei Woot mih erus. Koum hät dä OB sing Red aanjefange, do jitt et ene Ruck,
+Stadt angeblich kei Jeld mih hät. Em Saal weed et janz stell un selvs dä Tünnes
+kritt kei Woot mih erus. Koum hät dä OB sing Red aanjefange, do jitt et ene Ruck
 un irjendwer hät im de Ungerbotz bes an de Uhre huhjetrocke! Jetz welle all wesse,
 wä dat wor.
 """
 
 plan = """
-DDDDCCC
-DDDDCCC
-DDDDCCC
-DDDDCCC
-BBBAAAA
-BBBAAAA
+CCCDDDD
+CCCDDDD
+CCCDDDD
+CCCDDDD
+AAAABBB
+AAAABBB
 AAAAAAA
 """
 
 objekte = """
-Ba Ka Ba .. .. .. Wb
-Ba Ba Ba .. .. Sh ..
-Ba Ba Ba .. .. Sh ..
-Ba Ba Ba .. Th Th Th
-Sm Sn Sn Sk Rg Rg Sp
-Wb Sn Kö .. Rg Rg ..
-Sg Gi .. .. .. .. ..
+Wb .. .. .. Ba Ka Ba
+.. Sh .. .. Ba Ba Ba
+.. Sh .. .. Ba Ba Ba
+Th Th Th .. Ba Ba Ba
+Sp Rg Rg Sk Sn Sn Sm
+.. Rg Rg .. Kö Sn Wb
+.. .. .. .. .. Gi Sg
 """
 
 [bereiche]

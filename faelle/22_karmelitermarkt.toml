@@ -129,8 +129,8 @@ bereich = "V"
 aussehen = { haare = "grau", frisur = "dutt", oberteil = "pullover", oberteil_farbe = "#a8b440", extras = ["halstuch:#c0392b"] }
 
 [[personen]]
-name = "Kartoffelverkäufer"
-kurz = "Ka"
+name = "Erdapfelverkäufer"
+kurz = "Er"
 bereich = "V"
 aussehen = { haare = "dunkel", frisur = "kurz", bart = "voll", oberteil = "jacke", oberteil_farbe = "#7a5a3a", extras = ["schiebermuetze"] }
 

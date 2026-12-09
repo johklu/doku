@@ -52,7 +52,7 @@ class Person:
 
 @dataclass
 class Fall:
-    nummer: int
+    nummer: int | str                       # 17 oder "17b"
     titel: str
     ort: str
     intro: str
@@ -78,6 +78,11 @@ class Fall:
     # Gegenstände in eigener Farbe: Feld (r, c) eines Stücks -> Farbe der Hauptfläche
     objektfarben: dict[tuple[int, int], str] = field(default_factory=dict)
     sprache: str = "de"  # Sprache der Fallseiten: "de" oder "it"
+
+    @property
+    def nummer_text(self) -> str:
+        """Nummer für den Druck: 7 -> "07", "17b" bleibt "17b"."""
+        return f"{self.nummer:02d}" if isinstance(self.nummer, int) else str(self.nummer)
 
     # --- Geometrie -------------------------------------------------------
     @property
@@ -276,9 +281,9 @@ def lade_fall(pfad: str | Path) -> Fall:
         mensch = "bild" not in a and "bild" not in eigen
         if ski and not opfer:
             a = {"haut": a.get("haut", "hell")}
-        if mensch and kleidung in ("bunt", "pulli"):     # reihum verschiedene Farben
-            palette = BUNT if kleidung == "bunt" else PULLI
-            a["oberteil"] = "shirt" if kleidung == "bunt" else "pulli"
+        if mensch and kleidung in ("bunt", "pulli", "sport"):     # reihum verschiedene Farben
+            palette = PULLI if kleidung == "pulli" else BUNT
+            a["oberteil"] = {"bunt": "shirt", "pulli": "pulli", "sport": "sport"}[kleidung]
             a["oberteil_farbe"] = palette[bunt_nr[0] % len(palette)]
             bunt_nr[0] += 1
         elif mensch and kleidung:

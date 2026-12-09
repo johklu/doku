@@ -8,7 +8,7 @@ schwierigkeit = "mittel"
 seed = 1
 kleidung = "bunt"          # Quizabend in der Kneipe: bunte Shirts
 
-frage = "Wer hat das Programm der Volksoper bei sich?"
+frage = "Wer hat das Programm der Volksoper studiert?"
 tat = "hat das Programm wohl genauer studiert"
 
 intro = """

@@ -36,7 +36,7 @@ HINWEISE = [
 
 LOESUNGSWEG = [
     "Niki war in der Ausstellung. Sophie war schräg neben Niki und weiter oben, also auch dort: "
-    "auf A5 und B6, auf A6 und B7 oder auf B6 und A7. Die Spalten A und B gehören den beiden, "
+    "auf A5 und B6, auf A6 und B7 oder auf B6 und A7. Die Spalten A und B gehören den beiden "
     "und Zeile 6 ist in jedem Fall dabei.",
     "Alex war in Spalte F. Michi war direkt neben der Kamera, also auf E2 oder D3, denn F3 liegt "
     "in Alex' Spalte. Bindi war direkt neben zwei Ständen, ohne Spalte F und Zeile 6 also auf "
@@ -50,9 +50,9 @@ LOESUNGSWEG = [
     "besetzt und Stefan in Zeile 7. Also war Bindi auf E7, Stefan in Zeile 9, Sophie auf A5 und "
     "Niki auf B6.",
     "In Zeile 9 liegen B9 und D9 bis F9 in vergebenen Spalten, also war Stefan auf I9. Alex war "
-    "in Spalte F, und die Zeilen 2, 3, 6 und 9 sind vergeben, also war Alex auf F4.",
+    "in Spalte F und die Zeilen 2, 3, 6 und 9 sind vergeben, also war Alex auf F4.",
     "Für Leah, Karlo und die Ordnerweste bleiben die Spalten C, G und H. Die Weste lag in Zeile "
-    "8, und dort kommt davon nur G8 in Frage. Leah war damit auf C1 und Karlo auf H2.",
+    "8 und dort kommt davon nur G8 in Frage. Leah war damit auf C1 und Karlo auf H2.",
     "Auf den Rasenflächen war außer der Ordnerweste nur Stefan. Also: Stefan hat sich als "
     "Ordner verkleidet!",
 ]

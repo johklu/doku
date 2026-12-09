@@ -17,7 +17,7 @@ La, Mc, Le, Jo, Ha, Mo, Fl, Se, Ma, Op = range(10)
 # Hanni I8, Flo H9, Lari E10.
 HINWEISE = [
     (H.Und([H.ImBereich(La, "H"), H.AmRand(La)], La),
-     "Lari war auf der Jesuitenwiese, am äußeren Rand des Plans, und sonnte sich."),
+     "Lari war auf der Jesuitenwiese, am äußeren Rand des Plans und sonnte sich."),
     (H.Abstand(Mc, Se, "s", -1),
      "Marco war genau eine Spalte rechts von Seli und machte ein Selfie."),
     (H.ImBereich(Le, "B"),
@@ -33,11 +33,11 @@ HINWEISE = [
     (H.AufObjekt(Se, "Fa"),
      "Seli saß auf einem Fahrrad und klingelte die SpaziergängerInnen aus dem Weg."),
     (H.Abstand(Ma, Ha, "s", 2),
-     "Maxi war genau zwei Spalten links von Hanni und trug ein Lebkuchenherz um den Hals."),
+     "Maxi war genau zwei Spalten links von Hanni."),
 ]
 
 LOESUNGSWEG = [
-    "Seli saß auf einem Fahrrad (B2 oder J10), und Marco war eine Spalte weiter rechts. Rechts von "
+    "Seli saß auf einem Fahrrad (B2 oder J10) und Marco war eine Spalte weiter rechts. Rechts von "
     "J gibt es keine Spalte, also war Seli auf B2 und Marco in Spalte C.",
     "Lari war am Rand der Jesuitenwiese (E10 oder F10), also in Zeile 10. Moro saß in einem "
     "Autoscooter (F1, G1 oder E2), ohne Selis Zeile 2 also in Zeile 1.",
@@ -46,7 +46,7 @@ LOESUNGSWEG = [
     "B, C und D gehören Seli, Marco und Leah. Moro und Lari belegen zwei der Spalten E, F und G. "
     "Für Johann, Hanni, Flo, Maxi und das Oachkatzl bleiben A, H, I, J und eine aus E, F, G.",
     "Maxi war zwei Spalten links von Hanni. Hanni war nicht am Rand (also nicht in A oder J), Maxi "
-    "nicht in A (C ist vergeben), und von E, F, G ist nur eine frei. Also war Maxi in F und Hanni "
+    "nicht in A (C ist vergeben) und von E, F, G ist nur eine frei. Also war Maxi in F und Hanni "
     "in H oder Maxi in G und Hanni in I.",
     "Angenommen, Maxi in F und Hanni in H: Hanni wäre auf H7 (unter H9 liegt Laris Zeile 10) und "
     "Flo in Zeile 8, wo in A, I und J nur I8 frei ist. Johann (neben dem Bierfass: I5 oder J6) wäre "
@@ -62,7 +62,7 @@ LOESUNGSWEG = [
     "in Marcos Zeile) und Maxi auf G8. Dann wären zwei Personen mit dem Oachkatzl auf der Hauptallee. Also war Hanni auf I8 "
     "und Flo auf H9.",
     "Das Oachkatzl war in Spalte A, ohne Selis Zeile also auf dem Konstantinhügel. Dort braucht es "
-    "genau eine weitere Person, und das kann nur Marco auf C5 sein. Maxi war auf G4 (G7 ist ein "
+    "genau eine weitere Person und das kann nur Marco auf C5 sein. Maxi war auf G4 (G7 ist ein "
     "Baum) und das Oachkatzl auf A7.",
     "Also: Marco hat das Oachkatzl mit Langos gefüttert!",
 ]

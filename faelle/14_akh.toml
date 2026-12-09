@@ -3,7 +3,7 @@
 
 nummer = 14
 titel = "Schmierereien im AKH"
-ort = "AKH, Wien"
+ort = "AKH"
 schwierigkeit = "mittel"
 kleidung = "kittel"           # alle im weißen Laborkittel
 seed = 1

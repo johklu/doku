@@ -1,16 +1,16 @@
 {
   "fall": "08_haenneschen.toml",
   "titel": "Ungerbotz-Alarm em Hänneschen",
-  "gespeichert": "2026-12-03",
+  "gespeichert": "2026-12-09",
   "uebeltaeter": "Schäl",
   "loesung": {
-    "Tünnes": "C5",
-    "Ralf": "F7",
-    "Leah": "A4",
-    "Hännesche": "B6",
+    "Tünnes": "E5",
+    "Ralf": "B7",
+    "Leah": "G4",
+    "Hännesche": "F6",
     "Bärbelchen": "D1",
-    "Schäl": "G2",
-    "OB": "E3"
+    "Schäl": "A2",
+    "OB": "C3"
   },
   "proben": 0,
   "hinweise": [
@@ -68,12 +68,12 @@
         },
         {
           "typ": "Links",
-          "p": "Hännesche",
-          "q": "Tünnes",
-          "umgekehrt": false
+          "p": "Tünnes",
+          "q": "Hännesche",
+          "umgekehrt": true
         }
       ],
-      "text": "Hännesche stand auf der Bühne, weiter links als Tünnes."
+      "text": "Hännesche stand auf der Bühne, weiter rechts als Tünnes."
     },
     {
       "typ": "Und",
@@ -111,10 +111,10 @@
     }
   ],
   "loesungsweg": [
-    "Tünnes stand neben dem Kölschstand: B6 oder C5. Hännesche war weiter links als Tünnes, ebenfalls auf der Bühne. Stünde Tünnes auf B6, bliebe für Hännesche nur Spalte A, und dort stehen auf der Bühne der Schneemann und der Weihnachtsbaum. Also stand Tünnes auf C5. Hännesche stand dann auf B5 oder B6, und B5 liegt in Tünnes' Zeile: Hännesche stand auf B6.",
-    "Bärbelchen war im Saal, aber nicht auf einer Bank, also in Spalte D: D1 bis D4. Leah saß genau drei Zeilen tiefer auf einer Bank. Das geht nur mit Bärbelchen in Zeile 1 und Leah in Zeile 4. Bärbelchen stand also auf D1. Von den Bänken in Zeile 4 liegen B4 und C4 in den Spalten von Hännesche und Tünnes, also saß Leah auf A4.",
-    "Schäl stand im Foyer neben einem Weihnachtsbaum: F1 oder G2. Zeile 1 gehört Bärbelchen, also stand Schäl auf G2.",
-    "Ralf stand im Backstage neben einem Regal: D6, G6, E7 oder F7. Die Zeilen 5 und 6 sind schon belegt, also war Ralf in Zeile 7. Für den OB bleiben Zeile 3 und die Spalten E und F. F3 ist ein Stehtisch, also stand der OB auf E3, und Ralf auf F7.",
-    "Der OB stand im Foyer, und dort war außer ihm nur der Schäl. Also: Schäl hätt däm OB de Ungerbotz huhjetrocke!"
+    "Tünnes stand neben dem Kölschstand: E5 oder F6. Hännesche war weiter rechts als Tünnes, ebenfalls auf der Bühne. Stünde Tünnes auf F6, bliebe für Hännesche nur Spalte G und dort stehen auf der Bühne der Schneemann und der Weihnachtsbaum. Also stand Tünnes auf E5. Hännesche stand dann auf F5 oder F6 und F5 liegt in Tünnes' Zeile: Hännesche stand auf F6.",
+    "Bärbelchen war im Saal, aber nicht auf einer Bank, also in Spalte D: D1 bis D4. Leah saß genau drei Zeilen tiefer auf einer Bank. Das geht nur mit Bärbelchen in Zeile 1 und Leah in Zeile 4. Bärbelchen stand also auf D1. Von den Bänken in Zeile 4 liegen E4 und F4 in den Spalten von Tünnes und Hännesche, also saß Leah auf G4.",
+    "Schäl stand im Foyer neben einem Weihnachtsbaum: B1 oder A2. Zeile 1 gehört Bärbelchen, also stand Schäl auf A2.",
+    "Ralf stand im Backstage neben einem Regal: A6, D6, B7 oder C7. Die Zeilen 5 und 6 sind schon belegt, also war Ralf in Zeile 7. Für den OB bleiben Zeile 3 und die Spalten B und C. B3 ist ein Stehtisch, also stand der OB auf C3 und Ralf auf B7.",
+    "Der OB stand im Foyer und dort war außer ihm nur der Schäl. Also: Schäl hätt däm OB de Ungerbotz huhjetrocke!"
   ]
 }

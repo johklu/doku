@@ -13,7 +13,7 @@
 
 nummer = 13
 titel = "Abpfiff in Müngersdorf"
-ort = "RheinEnergieStadion, Köln"
+ort = "RheinEnergieStadion"
 schwierigkeit = "mittel"   # leicht | mittel | schwer
 kleidung = "trikot"          # rot-weiß gestreifte Trikots
 seed = 11                  # anderer Wert = anderes Rätsel mit gleichem Plan
@@ -22,8 +22,8 @@ frage = "Wer hat Okon-Engstler mit Kölsch beworfen?"
 tat = "hat Okon-Engstler mit Kölsch beworfen"   # Satz nach dem Namen in der Lösung
 
 intro = """
-Samstag, kurz nach Abpfiff. Der FC hat das Derby gewonnen, die Südkurve singt
-noch. Da steht Okon-Engstler plötzlich klatschnass da und riecht verdächtig
+Samstagabend, der Effzeh ist Derbysieger und die Südkurve bereits auf dem Weg aus dem Stadion
+in die Brauhäuser Kölns. Da steht Okon-Engstler plötzlich klatschnass da und riecht verdächtig
 nach Kölsch. Irgendjemand hat einen vollen Becher geworfen! Sieben Personen
 waren zu diesem Zeitpunkt noch im Stadion.
 """
