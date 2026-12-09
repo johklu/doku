@@ -27,7 +27,7 @@ def main():
                 "icon2": " ".join(o.icon2.split()) if o.icon2 else None}
                for o in KATALOG.values()]
 
-    f = lade_fall(WURZEL / "faelle" / "01_stadion.toml")
+    f = lade_fall(WURZEL / "faelle" / "13_stadion.toml")
     beispiel = {
         "n": f.n, "nummer": f.nummer, "titel": f.titel, "ort": f.ort, "frage": f.frage, "tat": f.tat,
         "intro": " ".join(f.intro.split()), "schwierigkeit": f.schwierigkeit,

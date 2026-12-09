@@ -1,0 +1,120 @@
+{
+  "fall": "08_haenneschen.toml",
+  "titel": "Ungerbotz-Alarm em Hänneschen",
+  "gespeichert": "2026-12-03",
+  "uebeltaeter": "Schäl",
+  "loesung": {
+    "Tünnes": "C5",
+    "Ralf": "F7",
+    "Leah": "A4",
+    "Hännesche": "B6",
+    "Bärbelchen": "D1",
+    "Schäl": "G2",
+    "OB": "E3"
+  },
+  "proben": 0,
+  "hinweise": [
+    {
+      "typ": "NebenObjekt",
+      "p": "Tünnes",
+      "k": "Kö",
+      "text": "Tünnes stand direkt neben dem Kölschstand."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Ralf",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Ralf",
+          "b": "A"
+        },
+        {
+          "typ": "NebenObjekt",
+          "p": "Ralf",
+          "k": "Rg"
+        }
+      ],
+      "text": "Ralf stand im Backstage, direkt neben einem Regal."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Leah",
+      "teile": [
+        {
+          "typ": "AufObjekt",
+          "p": "Leah",
+          "k": "Ba"
+        },
+        {
+          "typ": "Abstand",
+          "p": "Bärbelchen",
+          "q": "Leah",
+          "achse": "z",
+          "d": 3,
+          "betrag": false
+        }
+      ],
+      "text": "Leah saß auf einer Bank, genau drei Zeilen unter Bärbelchen."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Hännesche",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Hännesche",
+          "b": "B"
+        },
+        {
+          "typ": "Links",
+          "p": "Hännesche",
+          "q": "Tünnes",
+          "umgekehrt": false
+        }
+      ],
+      "text": "Hännesche stand auf der Bühne, weiter links als Tünnes."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Bärbelchen",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Bärbelchen",
+          "b": "D"
+        },
+        {
+          "typ": "NichtAufObjekt",
+          "p": "Bärbelchen",
+          "k": "Ba"
+        }
+      ],
+      "text": "Bärbelchen war im Saal, aber nicht auf einer Bank."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Schäl",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Schäl",
+          "b": "C"
+        },
+        {
+          "typ": "NebenObjekt",
+          "p": "Schäl",
+          "k": "Wb"
+        }
+      ],
+      "text": "Schäl stand im Foyer, direkt neben einem Weihnachtsbaum."
+    }
+  ],
+  "loesungsweg": [
+    "Tünnes stand neben dem Kölschstand: B6 oder C5. Hännesche war weiter links als Tünnes, ebenfalls auf der Bühne. Stünde Tünnes auf B6, bliebe für Hännesche nur Spalte A, und dort stehen auf der Bühne der Schneemann und der Weihnachtsbaum. Also stand Tünnes auf C5. Hännesche stand dann auf B5 oder B6, und B5 liegt in Tünnes' Zeile: Hännesche stand auf B6.",
+    "Bärbelchen war im Saal, aber nicht auf einer Bank, also in Spalte D: D1 bis D4. Leah saß genau drei Zeilen tiefer auf einer Bank. Das geht nur mit Bärbelchen in Zeile 1 und Leah in Zeile 4. Bärbelchen stand also auf D1. Von den Bänken in Zeile 4 liegen B4 und C4 in den Spalten von Hännesche und Tünnes, also saß Leah auf A4.",
+    "Schäl stand im Foyer neben einem Weihnachtsbaum: F1 oder G2. Zeile 1 gehört Bärbelchen, also stand Schäl auf G2.",
+    "Ralf stand im Backstage neben einem Regal: D6, G6, E7 oder F7. Die Zeilen 5 und 6 sind schon belegt, also war Ralf in Zeile 7. Für den OB bleiben Zeile 3 und die Spalten E und F. F3 ist ein Stehtisch, also stand der OB auf E3, und Ralf auf F7.",
+    "Der OB stand im Foyer, und dort war außer ihm nur der Schäl. Also: Schäl hätt däm OB de Ungerbotz huhjetrocke!"
+  ]
+}

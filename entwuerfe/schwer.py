@@ -2,7 +2,7 @@
 jeder Hinweis lässt allein viele Felder offen, zusammen gibt es genau eine Lösung,
 und der logische Löser braucht mehrere "Angenommen ..."-Proben.
 
-    python3 entwuerfe/schwer.py faelle/04_piste.toml "Calzi=A5,Hosen=C8,..." [seed]
+    python3 entwuerfe/schwer.py faelle/10_piste.toml "Calzi=A5,Hosen=C8,..." [seed]
 """
 import random
 import sys

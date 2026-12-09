@@ -1,0 +1,104 @@
+# Fall 9: Ach wie schön ist Wien (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 9
+titel = "Ach wie schön ist Wien"
+ort = "Pride Village"
+schwierigkeit = "leicht"
+seed = 1
+
+frage = "Wer hat sich als Ordner verkleidet?"
+tat = "hat sich als Ordner verkleidet"
+
+intro = """
+Nach der Parade ist vor der Afterparty. Und selbstverständlich soll es in der Zwischenzeit zum
+Pride Village gehen. Doch die Schlangen sind lang, und gerade wurde der Haupteingang ohne
+ersichtlichen Grund geschlossen. Da kommt jemandem eine Idee: Wer sich als OrdnerIn verkleidet,
+könnte den Rest durch einen Nebeneingang problemlos reinbringen. Stellt sich nur die Frage, wer
+hier so gerissen war und ob die Person die Ordnerweste danach wieder unbemerkt loswird?
+"""
+
+plan = """
+AAEFFFEAA
+AAEEEEEAA
+BAAEEEAAB
+BBAAAAABB
+DBBAAABBC
+DDAAAAACC
+DDBAAABCC
+DBBAAABBC
+BBAAAAABB
+"""
+
+objekte = """
+.. .. .. Bs Gi Sg .. .. Vs
+Vs .. .. .. .. .. .. .. Vs
+Bm .. .. .. Ka .. .. .. Su
+.. Su .. .. .. .. .. .. Bm
+Ba Su .. Vs .. Vs Bm .. ..
+.. .. .. .. .. .. .. .. Wc
+.. .. .. Vs .. Vs .. .. Wc
+Fe .. Bm Vs .. Vs .. Bm ..
+Su .. Vs .. .. .. Vs Bm ..
+"""
+
+[stil]
+akzent = "#a03a96"           # Pride-Magenta
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Stände", praep = "an den Ständen", farbe = "#bbb9bc" }
+B = { name = "Rasenflächen", praep = "auf den Rasenflächen", farbe = "#a8f094" }
+C = { name = "WCs", praep = "bei den WCs", farbe = "#aac9ee" }
+D = { name = "Regenbogenparaden-Ausstellung", praep = "in der Regenbogenparaden-Ausstellung", farbe = "#e598c7" }
+E = { name = "Vienna Pride Stage", praep = "an der Vienna Pride Stage", farbe = "#e2d4ef" }
+F = { name = "Bühne", praep = "auf der Bühne", farbe = "#78707f" }
+
+[[personen]]
+name = "Michi"
+bereich = "E"
+aussehen = { oberteil = "hemd_offen", oberteil_muster = "streifen", oberteil_farbe = "#2f8f4e", oberteil_farbe2 = "#1d1d21", extras = ["sonnenbrille", "perlenkette"] }
+
+[[personen]]
+name = "Stefan"
+bereich = "B"
+aussehen = { oberteil = "hemd_offen", oberteil_muster = "uni", oberteil_farbe = "#2c2c31", oberteil_farbe2 = "#141417", extras = ["sonnenbrille", "blumenkranz"] }
+
+[[personen]]
+name = "Sophie"
+bereich = "D"
+aussehen = { oberteil = "jacke_offen", oberteil_farbe = "#232327", oberteil_farbe2 = "#c6f31c", extras = ["halsband"] }
+
+[[personen]]
+name = "Niki"
+bereich = "D"
+aussehen = { oberteil = "hemd_offen", oberteil_muster = "uni", oberteil_farbe = "#1f7f86", oberteil_farbe2 = "#fbfbf8", extras = ["cap:#3f8a3a", "regenbogen"] }
+
+[[personen]]
+name = "Bindi"
+bereich = "A"
+aussehen = { oberteil = "netz", oberteil_farbe = "#d42a2a", oberteil_farbe2 = "#8b8f96" }
+
+[[personen]]
+name = "Leah"
+bereich = "E"
+aussehen = { oberteil = "sakko_aermellos", oberteil_farbe = "#fbfbf8", extras = ["sonnenbrille", "prideflagge"] }
+
+[[personen]]
+name = "Alex"
+bereich = "A"
+aussehen = { oberteil_farbe = "#1d1d21", extras = ["sonnenbrille"] }
+
+[[personen]]
+name = "Karlo"
+bereich = "A"
+aussehen = { oberteil_farbe = "#5b6470", extras = ["brille", "cap:#8d9096", "regenbogen:beide"] }
+
+[opfer]
+name = "Ordnerweste"
+bereich = "B"
+nominativ = "die Ordnerweste"
+dativ = "der Ordnerweste"
+akkusativ = "die Ordnerweste"

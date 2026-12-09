@@ -1,0 +1,62 @@
+{
+  "fall": "11_altesakh.toml",
+  "titel": "Leise rieselt der Punsch",
+  "gespeichert": "2026-12-08",
+  "uebeltaeter": "Rene",
+  "loesung": {
+    "Jessica": "D1",
+    "Robert": "C6",
+    "Rene": "F4",
+    "Leah": "B5",
+    "Johann": "A2",
+    "Orangenpunsch": "E3"
+  },
+  "proben": 1,
+  "hinweise": [
+    {
+      "typ": "Abstand",
+      "p": "Jessica",
+      "q": "Rene",
+      "achse": "s",
+      "d": 2,
+      "betrag": false,
+      "text": "Jessica war genau zwei Spalten links von Rene und suchte ein Geschenk."
+    },
+    {
+      "typ": "Abstand",
+      "p": "Robert",
+      "q": "Leah",
+      "achse": "z",
+      "d": -1,
+      "betrag": false,
+      "text": "Robert war genau eine Zeile unter Leah und zählte sein Kleingeld."
+    },
+    {
+      "typ": "NebenObjekt",
+      "p": "Rene",
+      "k": "Sh",
+      "text": "Rene war direkt neben dem Stehtisch und wärmte sich die Hände."
+    },
+    {
+      "typ": "AufObjekt",
+      "p": "Leah",
+      "k": "Bh",
+      "text": "Leah saß auf einem Barhocker und bestellte ein Krügerl."
+    },
+    {
+      "typ": "NebenAnzahl",
+      "p": "Johann",
+      "k": "Ei",
+      "n": 2,
+      "text": "Johann war direkt neben zwei Eisstöcken und zielte auf die Daube."
+    }
+  ],
+  "loesungsweg": [
+    "Leah saß auf einem Barhocker: B5 oder B6. Robert war eine Zeile unter Leah, und unter Zeile 6 gibt es keine mehr. Also war Leah auf B5 und Robert in Zeile 6.",
+    "Johann war direkt neben zwei Eisstöcken: B1 oder A2. Spalte B gehört Leah, also war Johann auf A2.",
+    "Rene war direkt neben dem Stehtisch: E3 oder F4. Angenommen, Rene stünde auf E3. Dann wäre Jessica in Spalte C, und dort ist nur noch C4 frei. Für Robert und den Orangenpunsch blieben die Spalten D und F, und in Zeile 1 ist davon nur D1 frei, denn F1 ist die Lok. Der Orangenpunsch stünde dann allein bei den Kunsthandwerkshütten. Das geht nicht, also war Rene auf F4.",
+    "Jessica war damit in Spalte D: D1 oder D3. Mit Jessica auf D3 bräuchte der Orangenpunsch einen Platz in Zeile 1, doch C1 ist eine Hütte und E1 das Ringelspiel. Also war Jessica auf D1.",
+    "Für den Orangenpunsch bleibt Zeile 3. C3 ist der Christbaum, also stand er auf E3, und Robert war auf C6.",
+    "Bei den Punschhütten war außer dem Orangenpunsch nur Rene. Also: Rene hat den Orangenpunsch ausgetrunken!"
+  ]
+}

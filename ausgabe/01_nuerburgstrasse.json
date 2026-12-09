@@ -1,0 +1,29 @@
+[
+  {
+    "fall": 1,
+    "titel": "Ein bisschen Opptimismus wird ja wohl erlaubt sein",
+    "taeter": "Leah",
+    "positionen": {
+      "Ralf": "C4",
+      "Carli": "D5",
+      "Leah": "E1",
+      "Johann": "A2",
+      "(H)Opptimist": "B3"
+    },
+    "hinweise": [
+      "Ralf stand direkt neben dem Herd und kümmerte sich um die Töpfe.",
+      "Carli stand direkt neben dem Regal und suchte ein Spiel aus.",
+      "Leah machte es sich auf dem Sofa gemütlich.",
+      "Johann schnappte auf dem Balkon frische Luft."
+    ],
+    "proben": 0,
+    "loesungsweg": [
+      "Johann war auf dem Balkon, also auf A2 oder A3. Spalte A gehört damit Johann.",
+      "Ralf stand direkt neben dem Herd, also auf A4 oder C4. Spalte A ist vergeben, also stand Ralf auf C4.",
+      "Carli stand direkt neben dem Regal, also auf E4 oder D5. Zeile 4 gehört Ralf, also stand Carli auf D5.",
+      "Leah machte es sich auf dem Sofa gemütlich, also auf D1 oder E1. Spalte D gehört Carli, also war Leah auf E1.",
+      "Für den Hopptimisten bleibt Spalte B, in Zeile 2 oder 3. Auf B2 steht der Tisch, also war der Hopptimist auf B3, dem Stuhl, und Johann stand auf A2.",
+      "Im Wohnzimmer war außer dem Hopptimisten nur Leah. Also: Leah hat alle Hopptimisten angestupst!"
+    ]
+  }
+]

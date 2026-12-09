@@ -40,7 +40,7 @@
 #                                   ordner | oblaten | obstkorb | hopptimist | programmheft | lupe | osterei | origami |
 #                                   weste
 
-# --- Fall 1: Stadion ---
+# --- Fall 13: Stadion ---
 [Leah]
 haut = "hell"
 haare = "blond"
@@ -84,7 +84,7 @@ haut = "hell"
 haare = "braun"
 frisur = "kurz"
 
-# --- Fall 2: Olivienna ---
+# --- Fall 4: Olivienna ---
 [Maxi]
 haut = "hell"
 haare = "schwarz"
@@ -109,7 +109,7 @@ frisur = "kurz"
 [Oliven]
 bild = "oliven"
 
-# --- Fall 3: AKH ---
+# --- Fall 14: AKH ---
 [Johannes]
 haut = "hell"
 haare = "dunkel"
@@ -145,11 +145,11 @@ frisur = "lang"
 [Objektiv]
 bild = "objektiv"
 
-# --- Fall 4: Piste (Helme und Skibrillen kommen über  portraets = "ski") ---
+# --- Fall 10: Piste (Helme und Skibrillen kommen über  portraets = "ski") ---
 [Ovomaltine]
 bild = "ovomaltine"
 
-# --- Fall 5: Obertauern (Ski: Helme und Jacken stehen in der Fall-Datei) ---
+# --- Fall 16: Obertauern (Ski: Helme und Jacken stehen in der Fall-Datei) ---
 [Obstler]
 bild = "obstler"
 
@@ -184,7 +184,7 @@ frisur = "lang"
 ["Öl"]
 bild = "oel"
 
-# --- Fall 8: Loco (Oberteile stehen in der Fall-Datei) ---
+# --- Fall 7: Loco (Oberteile stehen in der Fall-Datei) ---
 [Robert]
 haut = "hell"
 haare = "blond"
@@ -215,7 +215,7 @@ bart = "voll"
 [Ottakringer]
 bild = "ottakringer"
 
-# --- Fall 9: Breibi ---
+# --- Fall 24: Breibi ---
 [Britta]
 haut = "hell"
 haare = "blond"
@@ -245,7 +245,7 @@ bild = "hund"
 [Oregano]
 bild = "oregano"
 
-# --- Fall 11: Zum Knobelbecher ---
+# --- Fall 18: Zum Knobelbecher ---
 [Uschi]
 haut = "hell"
 haare = "braun"
@@ -280,7 +280,7 @@ extras = ["brille"]
 [Ouzo]
 bild = "ouzo"
 
-# --- Fall 12: Malzgasse ---
+# --- Fall 2: Malzgasse ---
 [Bruno]
 haut = "hell"
 haare = "braun"
@@ -290,7 +290,7 @@ extras = ["cap:weiss"]
 [Ordner]
 bild = "ordner"
 
-# --- Fall 13: Südkurve ---
+# --- Fall 15: Südkurve ---
 [Malte]
 haut = "hell"
 haare = "dunkelblond"
@@ -320,12 +320,12 @@ extras = ["cap"]
 [Oblaten]
 bild = "oblaten"
 
-# --- Fall 14: Garten ---
+# --- Fall 19: Garten ---
 [Obstkorb]
 bild = "obstkorb"
 
-# --- Fall 15: Nürburgstraße ---
-[Ralf]                     # wie in Fall 7: blaues Kopftuch, rote Brille
+# --- Fall 1: Nürburgstraße ---
+[Ralf]                     # wie in Fall 8: blaues Kopftuch, rote Brille
 haut = "hell"
 frisur = "keine"
 extras = ["kopftuch:blau", "brille:rot"]
@@ -333,7 +333,7 @@ extras = ["kopftuch:blau", "brille:rot"]
 ["(H)Opptimist"]
 bild = "hopptimist"
 
-# --- Fall 16: Traube154 ---
+# --- Fall 20: Traube154 ---
 [Yanna]
 haut = "hell"
 haare = "schwarz"
@@ -353,7 +353,7 @@ frisur = "wellen_lang"
 [Opernprogramm]
 bild = "programmheft"
 
-# --- Fall 17: Fischerinsel ---
+# --- Fall 5: Fischerinsel ---
 [Hanna]
 haut = "hell"
 haare = "rotbraun"
@@ -379,7 +379,7 @@ frisur = "locken_kinn"
 ["Opas Lupe"]
 bild = "lupe"
 
-# --- Fall 18: Lennéstraße ---
+# --- Fall 21: Lennéstraße ---
 [Keke]
 haut = "hell"
 haare = "#9a4226"          # rot mit etwas mehr Braun
@@ -388,7 +388,7 @@ frisur = "pixie_lang"
 [Osterei]
 bild = "osterei"
 
-# --- Fall 19: Niebuhrstraße ---
+# --- Fall 26: Niebuhrstraße ---
 [Kaja]
 haut = "hell"
 haare = "dunkel"
@@ -417,7 +417,7 @@ frisur = "zoepfe"
 [Origami]
 bild = "origami"
 
-# --- Fall 20: Pride Village ---
+# --- Fall 9: Pride Village ---
 [Bindi]
 haut = "hell"
 haare = "dunkel"
@@ -432,7 +432,7 @@ bart = "voll"
 [Ordnerweste]
 bild = "weste"
 
-# --- Fall 21: Untere Augartenstraße (alle mit Weihnachtsmütze in der Fall-Datei) ---
+# --- Fall 17: Untere Augartenstraße (alle mit Weihnachtsmütze in der Fall-Datei) ---
 [Miri]
 haut = "hell"
 haare = "schwarz"
@@ -466,7 +466,7 @@ frisur = "kurz"
 ["Omino di neve"]
 bild = "icon:Sm"
 
-# --- Fall 22: Prater ---
+# --- Fall 25: Prater ---
 [Marco]
 haut = "hell"
 haare = "dunkel"

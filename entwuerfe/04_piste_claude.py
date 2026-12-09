@@ -1,7 +1,7 @@
-"""Fall 4 – Puder auf der Piste: Claudes schwere Fassung (nicht im Buch).
+"""Fall 10 – Puder auf der Piste: Claudes schwere Fassung (nicht im Buch).
 
 Aufruf:  python3 entwuerfe/04_piste_claude.py          (prüfen)
-         python3 entwuerfe/04_piste_claude.py --speichern   (einfrieren -> faelle/04_piste.raetsel.json)
+         python3 entwuerfe/04_piste_claude.py --speichern   (einfrieren -> faelle/10_piste.raetsel.json)
 """
 import sys
 from pathlib import Path
@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from werkzeug import H, finde_loesungen, friere_ein, lade_fall, pruefe  # noqa: E402
 
-FALL = Path(__file__).resolve().parent.parent / "faelle" / "04_piste.toml"
+FALL = Path(__file__).resolve().parent.parent / "faelle" / "10_piste.toml"
 f = lade_fall(FALL)
 Ca, Ho, Pe, Le, Jo, Eq, Tr, Ra, Ov = range(9)
 

@@ -1,0 +1,94 @@
+# Fall 11: Leise rieselt der Punsch (Weihnachtsdorf im Hof 1 des Alten AKH, Karte selbst entworfen)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 11
+titel = "Leise rieselt der Punsch"
+ort = "Christkindlmarkt im Alten AKH"
+schwierigkeit = "mittel"
+seed = 1
+
+frage = "Wer hat den Orangenpunsch ausgetrunken?"
+tat = "hat den Orangenpunsch ausgetrunken"
+
+intro = """
+Advent in Wien heißt Punsch im Alten AKH. Rund um den großen Christbaum ziehen sich die Hütten
+sternförmig durch den Hof 1, dazu gibt es Eisstockbahnen, ein Ringelspiel und Kasperl in der
+Josefinenalm. Die Bande trifft sich nach der Uni, und ein dampfender Orangenpunsch wurde schon mal
+besorgt und kurz abgestellt. Doch als er gebraucht wird, ist das Häferl leer, und nur noch die
+Orangenscheibe klebt am Rand. Wer hat sich da heimlich aufgewärmt?
+"""
+
+# Hof 1 des Alten AKH, Norden oben: unten das Haupttor zur Alser Straße, rechts die Spitalgasse.
+# In der Mitte der große Christbaum, von dort laufen die Hüttengassen sternförmig nach außen.
+# In den Ecken: Eisstockbahnen, Kinderbereich mit Ringelspiel und Kindereisenbahn,
+# Stiegl-Ambulanz und Josefinenalm.
+plan = """
+AABBCC
+AABBCC
+DDEEFF
+DDEEFF
+GGHHII
+GGHHII
+"""
+
+objekte = """
+Ei .. Ht .. Rs Lk
+.. Ei .. Ht .. Wg
+Ht .. Wb Ba .. Ht
+.. Mb Ba .. Sh ..
+Ti Bh .. Ht Th Ti
+Th Bh .. .. .. Ba
+"""
+
+[stil]
+akzent = "#d0601d"           # Orangenpunsch
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Eisstockbahnen", praep = "auf den Eisstockbahnen", farbe = "#d6e8f2" }
+B = { name = "Kunsthandwerk", praep = "bei den Kunsthandwerkshütten", farbe = "#e9d9c0" }
+C = { name = "Kinderbereich", praep = "im Kinderbereich", farbe = "#f6e2a6" }
+D = { name = "Süßes", praep = "bei den Süßigkeitenhütten", farbe = "#f3d3cd" }
+E = { name = "Christbaum", praep = "beim Christbaum", farbe = "#dbe9b9" }
+F = { name = "Punschhütten", praep = "bei den Punschhütten", farbe = "#f5c9a8" }
+G = { name = "Stiegl-Ambulanz", praep = "in der Stiegl-Ambulanz", farbe = "#e6cfae" }
+H = { name = "Haupttor", praep = "beim Haupttor", farbe = "#d4cdc0" }
+I = { name = "Josefinenalm", praep = "in der Josefinenalm", farbe = "#d9c3a0" }
+
+[[personen]]
+name = "Jessica"
+kurz = "Je"
+bereich = "B"
+aussehen = { oberteil = "parka", oberteil_farbe = "#2e3034" }
+
+[[personen]]
+name = "Robert"
+kurz = "Ro"
+bereich = "H"
+aussehen = { oberteil = "jacke", oberteil_farbe = "#25345a" }
+
+[[personen]]
+name = "Rene"
+kurz = "Re"
+bereich = "F"
+aussehen = { oberteil = "jacke", oberteil_farbe = "#25345a" }
+
+[[personen]]
+name = "Leah"
+bereich = "G"
+aussehen = { oberteil = "mantel", oberteil_farbe = "#7a4f2e", extras = ["muetze:#eadfca"] }
+
+[[personen]]
+name = "Johann"
+kurz = "Jo"
+bereich = "A"
+aussehen = { oberteil = "parka_glatt", oberteil_farbe = "#2e3034", extras = ["muetze:#9cc6e8"] }
+
+[opfer]
+name = "Orangenpunsch"
+bereich = "F"
+nominativ = "der Orangenpunsch"
+dativ = "dem Orangenpunsch"
+akkusativ = "den Orangenpunsch"

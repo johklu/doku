@@ -1,0 +1,88 @@
+# Fall 15: Traditionen (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 15
+titel = "Traditionen"
+ort = "Südkurve"
+schwierigkeit = "mittel"
+seed = 1
+kleidung = "pulli"         # Heiligabend: alle im Weihnachtspulli
+
+frage = "Wer hat die Oblaten-Lebkuchen eingesteckt?"
+tat = "hat die Oblaten mitgehen lassen"
+
+intro = """
+Traditionen sind etwas Schönes. Gerade an Weihnachten sind sie allgegenwärtig und dabei so
+vielseitig. Doch die eine Tradition beginnt erst nach dem Fest. Sülz, Südkurve, saufen. Wie
+jedes Jahr trifft man sich am Abend des 24., um etwas Dampf abzulassen. Doch die von Malte
+mitgebrachten Oblaten-Lebkuchen sind auf einmal verschwunden. Wer könnte sie eingesteckt
+haben? Wenn wir schnell handeln, könnten wir die Oblaten noch retten, bevor es zu spät ist!
+"""
+
+plan = """
+DDDAAAA
+DDDAAAA
+CCEAAAA
+CCCBBBB
+CCCBBBB
+CCCBBBB
+FFFFFFF
+"""
+
+objekte = """
+Wc Wc Wc Kü .. .. Wa
+Wa .. Wa Sh Th Th Th
+St .. .. Bh Bh Bh Bh
+Tiv St .. .. .. .. ..
+Ti^ St St Tiv St Bh ..
+St Ti> Ti< Ti^ St Sh Bh
+St Ti St Ti St .. ..
+"""
+
+[stil]
+akzent = "#a8322d"           # Weihnachtsrot
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+F = { name = "Außenbereich", praep = "im Außenbereich", farbe = "#f6dcc0" }
+A = { name = "Theke", praep = "an der Theke", farbe = "#f0e0ae" }
+B = { name = "Hauptraum", praep = "im Hauptraum", farbe = "#d3e0ee" }
+C = { name = "Nebenraum", praep = "im Nebenraum", farbe = "#cde5bf" }
+D = { name = "Toilette", praep = "auf der Toilette", farbe = "#e2d4ef" }
+E = { name = "Zwischenwand", praep = "in der Zwischenwand", farbe = "#5c524e", gesperrt = true }
+
+[[personen]]
+name = "Malte"
+bereich = "A"
+
+[[personen]]
+name = "Leo"
+kurz = "Lo"
+bereich = "B"
+
+[[personen]]
+name = "Simon"
+bereich = "F"
+
+[[personen]]
+name = "Tine"
+bereich = "B"
+
+[[personen]]
+name = "Philipp"
+bereich = "D"
+
+[[personen]]
+name = "Leah"
+kurz = "Le"
+bereich = "B"
+
+[opfer]
+name = "Oblaten"
+bereich = "D"
+nominativ = "die Oblaten"
+dativ = "den Oblaten"
+akkusativ = "die Oblaten"
+mehrzahl = true

@@ -1,0 +1,89 @@
+# Fall 5: Das sollte mal unter die Lupe genommen werden (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 5
+titel = "Das sollte mal unter die Lupe genommen werden"
+ort = "Fischerinsel"
+schwierigkeit = "leicht"
+seed = 1
+kleidung = "bunt"          # Familienbesuch: bunte Oberteile
+
+frage = "Wer hat Opas Lupe?"
+tat = "hat die Lupe"
+
+intro = """
+Die Welt zu Gast bei Richters. Die Familie ist in Berlin zu Besuch. Die Fischerinsel ist also
+rappelvoll. Nach dem Mittagessen versuchen sich alle etwas zurückzuziehen, um ihr eigenes Ding
+zu machen. Doch als Rolf mit seinem Kreuzworträtsel beginnen will, kann er seine Lupe nicht mehr
+finden. Wer von den anderen hat sie eingesteckt? Oder hat Opa Rolf sie einfach übersehen?
+"""
+
+plan = """
+AAAAACC
+AAAAACC
+AFAAACC
+FFFAACC
+FFFAAEE
+BBBBBDD
+BBBBBDD
+"""
+
+objekte = """
+Rg .. .. .. Pf .. ..
+Fe .. .. So> So< Sr ..
+Rg St .. Ti Sov Sr ..
+Ti> Ti< St .. So^ .. ..
+St St .. .. .. .. ..
+Sr St Ti .. .. Bwv Ws
+Wa Ti> Ti< He Kü Bw^ ..
+"""
+
+[stil]
+akzent = "#3d5a80"           # Plattenbau-Blaugrau
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Wohnzimmer", praep = "im Wohnzimmer", farbe = "#f3d3cd" }
+B = { name = "Küche", praep = "in der Küche", farbe = "#f0e0ae" }
+C = { name = "Schlafzimmer", praep = "im Schlafzimmer", farbe = "#d3e0ee" }
+D = { name = "Bad", praep = "im Bad", farbe = "#cde5bf" }
+E = { name = "Flur", praep = "im Flur", farbe = "#e2d4ef" }
+F = { name = "Essbereich", praep = "im Essbereich", farbe = "#f2d3cc" }
+
+[[personen]]
+name = "Hanna"
+bereich = "B"
+
+[[personen]]
+name = "Rolf"
+bereich = "C"
+aussehen = { oberteil = "pulli_hemd", oberteil_farbe = "#3f7d4e" }   # weißes Hemd unter grünem Pulli
+
+[[personen]]
+name = "Oskar"
+bereich = "A"
+aussehen = { oberteil_farbe = "schwarz" }
+
+[[personen]]
+name = "Steffi"
+bereich = "D"
+aussehen = { oberteil_farbe = "lila" }
+
+[[personen]]
+name = "Johann"
+bereich = "F"
+aussehen = { oberteil_farbe = "weiss" }
+
+[[personen]]
+name = "Leah"
+bereich = "A"
+aussehen = { oberteil = "pullunder", oberteil_farbe = "hellgrau" }
+
+[opfer]
+name = "Opas Lupe"
+bereich = "F"
+nominativ = "die Lupe"
+dativ = "der Lupe"
+akkusativ = "die Lupe"

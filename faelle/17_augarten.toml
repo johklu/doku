@@ -1,0 +1,120 @@
+# Fall 17: Christmas Party (aus der Grundriss-Werkstatt), auf Italienisch
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 17
+titel = "Christmas Party"
+ort = "Untere Augartenstraße"
+schwierigkeit = "mittel"
+seed = 1
+sprache = "it"
+
+frage = "Chi ha rubato l'omino di neve?"
+tat = "ha rubato l'omino di neve"
+
+intro = """
+Maxi e Moro hanno invitato tutti, come ogni anno, alla loro leggendaria Christmas Party. Non si
+è badato a spese né a fatica: c'è più vin brulé di quanto chiunque possa mai bere, vischio in
+abbondanza, una pista natalizia e una techno e perfino, in ogni stanza, un piccolo albero di
+Natale e un omino di ne... un momento. Dov'è finito l'omino di neve che fino a poco fa stava in
+cucina?? Non l'avrà mica intascato qualcuno, vero?
+"""
+
+plan = """
+AAAFFFFFBBB
+AAAFFFFFBBB
+AAAAEEEEBBB
+AAAAEEEEBBB
+AAAAEEEEBBB
+AAAAEEEEBBB
+AAAAEEEECCC
+DDDCCCCCCCC
+DDDCCCCCCCC
+DDDDGGGGGGG
+DDDDGGGGGGG
+"""
+
+objekte = """
+Sd St .. .. Pf Ti Pf .. .. Sm Sd
+.. .. .. .. Wb Sm .. .. Wb .. St
+.. Rg Be>@2 Be< St St .. Wa .. .. ..
+.. .. .. .. Ti> Ti< St Tiv .. Be>@2 Be<
+Rg .. Sm Sr St St .. Ti^ .. .. Rg
+Pf .. .. Sr Rg .. .. He .. Sr Sr
+Rg Wb .. .. Rg Kü .. Wb .. .. ..
+.. .. .. .. .. .. .. .. .. .. Sr
+Bwv .. .. .. .. Wb Sm .. So>@2 So< ..
+Bw^ .. .. .. .. .. .. .. .. .. ..
+Bo Wa .. Wc .. .. .. .. .. .. ..
+"""
+
+[stil]
+akzent = "#b3262d"           # Weihnachtsrot
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Stanza di Maxi", praep = "nella stanza di Maxi", farbe = "#f3d3cd" }
+B = { name = "Stanza di Moro", praep = "nella stanza di Moro", farbe = "#f0e0ae" }
+C = { name = "Corridoio", praep = "nel corridoio", farbe = "#d3e0ee" }
+D = { name = "Bagno", praep = "in bagno", farbe = "#cde5bf" }
+E = { name = "Cucina", praep = "in cucina", farbe = "#e2d4ef" }
+F = { name = "Balcone", praep = "sul balcone", farbe = "#f6dcc0" }
+G = { name = "Scale", praep = "sulle scale", farbe = "#6e7d7c", gesperrt = true }
+
+[[personen]]
+name = "Maxi"
+bereich = "A"
+aussehen = { oberteil = "pullover", oberteil_farbe = "#2f6b45", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Moro"
+bereich = "E"
+aussehen = { oberteil = "pulli", oberteil_farbe = "#b3262d", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Miri"
+bereich = "A"
+aussehen = { oberteil = "cardigan", oberteil_farbe = "#8b1e3f", oberteil_farbe2 = "#efe6d4", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Leni"
+bereich = "C"
+aussehen = { oberteil = "pullover", oberteil_farbe = "#d6c6a8", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Flo"
+bereich = "D"
+aussehen = { oberteil = "hemd", oberteil_farbe = "#3d5a80", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Seli"
+bereich = "F"
+aussehen = { oberteil = "pulli_streifen", oberteil_farbe = "#2c3a55", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Hanni"
+bereich = "B"
+aussehen = { oberteil = "pullover", oberteil_farbe = "#3f7d4e", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Lari"
+bereich = "B"
+aussehen = { oberteil = "ringel", oberteil_farbe = "#b3262d", oberteil_farbe2 = "#fbfbf8", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Joni"
+bereich = "C"
+aussehen = { haare = "braun", frisur = "kurz", oberteil = "pulli_hemd", oberteil_farbe = "#6b6b6b", oberteil_farbe2 = "#fbfbf8", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Pier"
+bereich = "F"
+aussehen = { oberteil = "pullover", oberteil_farbe = "#1d1d21", extras = ["zipfelmuetze:rot"] }
+
+[opfer]
+name = "Omino di neve"
+bereich = "D"
+nominativ = "l'omino di neve"
+dativ = "insieme a lui"
+akkusativ = "l'omino di neve"

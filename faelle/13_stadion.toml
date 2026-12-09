@@ -1,0 +1,99 @@
+# Fall 01 – RheinEnergieStadion
+#
+# plan:     ein Buchstabe pro Feld = Bereich (siehe Tabelle "bereiche" unten)
+# objekte:  ein Kürzel pro Feld, ".." = frei; Kürzel siehe krimi/katalog.py
+#   besetzbar: Si Sitz · Se Sessel · Ba Bank · Du Dusche · Bl Ball
+#   blockiert: Ti Tisch · Pf Pflanze · Bu Buffet · Sp Spind · To Tor
+#              Ka Kamera · Kö Kölschstand
+# personen: "bereich" = wo die Person laut LÖSUNG war (wird nicht verraten,
+#           sondern aus den Hinweisen erschlossen)
+# frage/tat: die Prämisse dieses Falls ("Wer hat ... ?")
+#
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 13
+titel = "Abpfiff in Müngersdorf"
+ort = "RheinEnergieStadion, Köln"
+schwierigkeit = "mittel"   # leicht | mittel | schwer
+kleidung = "trikot"          # rot-weiß gestreifte Trikots
+seed = 11                  # anderer Wert = anderes Rätsel mit gleichem Plan
+
+frage = "Wer hat Okon-Engstler mit Kölsch beworfen?"
+tat = "hat Okon-Engstler mit Kölsch beworfen"   # Satz nach dem Namen in der Lösung
+
+intro = """
+Samstag, kurz nach Abpfiff. Der FC hat das Derby gewonnen, die Südkurve singt
+noch. Da steht Okon-Engstler plötzlich klatschnass da und riecht verdächtig
+nach Kölsch. Irgendjemand hat einen vollen Becher geworfen! Sieben Personen
+waren zu diesem Zeitpunkt noch im Stadion.
+"""
+
+plan = """
+TTTTTTTT
+TTVVVVTT
+TTVVVVTT
+TTFFFFTT
+TTFFFFTT
+KKFFFFTT
+KKTTTTTT
+KKTTTTTT
+"""
+
+objekte = """
+Si Si Ka Si Si Si .. Si
+Si .. Se Ti Ti Se Si Kö
+.. Si Pf Se Se Bu Si Si
+Si Si .. .. .. .. .. Si
+Si Ka To .. Bl To Si ..
+Sp Ba .. .. .. .. Si Si
+Du Ba Si Si Kö Si .. Si
+Sp .. Si .. Si Si Si Ka
+"""
+
+# Aussehen dieses Falls (alles optional; Schriften siehe krimi/druck.py)
+[stil]
+akzent = "#c8102e"          # FC-Rot
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+T = { name = "Tribüne",   praep = "auf der Tribüne",   farbe = "#f3d3cd" }
+V = { name = "VIP-Loge",  praep = "in der VIP-Loge",   farbe = "#f0e0ae" }
+K = { name = "Kabine",    praep = "in der Kabine",     farbe = "#d3e0ee" }
+F = { name = "Spielfeld", praep = "auf dem Spielfeld", farbe = "#cde5bf", streifen = true }
+
+[[personen]]
+name = "Leah"
+bereich = "T"
+
+[[personen]]
+name = "Carli"
+bereich = "T"
+
+[[personen]]
+name = "Stephan"
+bereich = "T"
+
+[[personen]]
+name = "Thomas"
+bereich = "V"
+aussehen = { oberteil = "anzug" }
+
+[[personen]]
+name = "René"
+bereich = "K"
+aussehen = { oberteil = "shirt" }
+
+[[personen]]
+name = "Ragnar"
+bereich = "F"
+
+[[personen]]
+name = "Timo"
+bereich = "V"
+aussehen = { oberteil = "shirt" }
+
+[opfer]
+name = "Okon-Engstler"
+bereich = "K"

@@ -1,0 +1,89 @@
+# Fall 8: Ungerbotz-Alarm em Hänneschen (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 8
+titel = "Ungerbotz-Alarm em Hänneschen"
+ort = "Hänneschen-Theater, Köln"
+schwierigkeit = "mittel"
+seed = 1
+
+frage = "Wä hätt däm OB de Ungerbotz huhjetrocke?"
+tat = "hätt däm OB de Ungerbotz huhjetrocke"
+
+intro = """
+Em Hännesche-Theater es Hochbetrieb: Hück kütt dä OB persönlich vorbei. Ävver nit,
+för sich e Stöck aanzeluure, nä! Hä well ald widder Kürzunge aankündije, weil de
+Stadt angeblich kei Jeld mih hät. Em Saal weed et janz stell, un selvs dä Tünnes
+kritt kei Woot mih erus. Koum hät dä OB sing Red aanjefange, do jitt et ene Ruck,
+un einer hät im de Ungerbotz bes an de Uhre huhjetrocke! Jetz well jeder wesse,
+wä dat wor.
+"""
+
+plan = """
+DDDDCCC
+DDDDCCC
+DDDDCCC
+DDDDCCC
+BBBAAAA
+BBBAAAA
+AAAAAAA
+"""
+
+objekte = """
+Ba Ka Ba .. .. .. Wb
+Ba Ba Ba .. .. Sh ..
+Ba Ba Ba .. .. Sh ..
+Ba Ba Ba .. Th Th Th
+Sm Sn Sn Sk Rg Rg Sp
+Wb Sn Kö .. Rg Rg ..
+Sg Gi .. .. .. .. ..
+"""
+
+[bereiche]
+A = { name = "Backstage", praep = "im Backstage", farbe = "#ab7a60" }
+B = { name = "Bühne", praep = "auf der Bühne", farbe = "#f0e0ae" }
+C = { name = "Foyer", praep = "im Foyer", farbe = "#d3e0ee" }
+D = { name = "Saal", praep = "im Saal", farbe = "#ff7a75" }
+
+[[personen]]
+name = "Tünnes"
+bereich = "B"
+aussehen = { haut = "hell", haare = "#d9541e", frisur = "struwwel", oberteil = "shirt", oberteil_farbe = "#6f9fd8", extras = ["halstuch:rot"] }
+
+[[personen]]
+name = "Ralf"
+bereich = "A"
+aussehen = { haut = "hell", frisur = "keine", extras = ["kopftuch:blau", "brille:rot"] }
+
+[[personen]]
+name = "Leah"
+bereich = "D"
+
+[[personen]]
+name = "Hännesche"
+bereich = "B"
+aussehen = { haut = "hell", haare = "blond", frisur = "kurz", oberteil = "weste", oberteil_farbe = "rot", extras = ["zipfelmuetze:rot"] }
+
+[[personen]]
+name = "Bärbelchen"
+bereich = "D"
+aussehen = { haut = "hell", haare = "dunkelblond", frisur = "zoepfe", oberteil = "mieder" }
+
+[[personen]]
+name = "Schäl"
+bereich = "C"
+aussehen = { haut = "hell", haare = "schwarz", frisur = "kurz", oberteil = "anzug", oberteil_farbe = "#1f2023", krawatte = "fliege" }
+
+[opfer]
+name = "OB"
+bereich = "C"
+nominativ = "der OB"
+dativ = "dem OB"
+akkusativ = "den OB"
+aussehen = { haut = "hell", frisur = "keine", oberteil = "anzug", oberteil_farbe = "#3a3f4b", extras = ["zylinder"] }
+
+[stil]
+akzent = "#9d1c2b"           # Theatervorhang-Rot
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"

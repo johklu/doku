@@ -2,7 +2,7 @@
 """Baut aus Fall-Dateien ein druckfertiges PDF.
 
 Beispiele:
-    python3 baue.py faelle/01_stadion.toml
+    python3 baue.py faelle/13_stadion.toml
     python3 baue.py faelle/*.toml -o ausgabe/buch.pdf
 """
 

@@ -1,0 +1,40 @@
+[
+  {
+    "fall": 19,
+    "titel": "No Obstkorb, much cry",
+    "taeter": "Peter",
+    "positionen": {
+      "Stephan": "E2",
+      "Britta": "G5",
+      "Carli": "H8",
+      "Leah": "C6",
+      "Biggi": "F4",
+      "Johann": "D7",
+      "Peter": "A3",
+      "Obstkorb": "B1"
+    },
+    "hinweise": [
+      "Stephan saß auf einem Stuhl.",
+      "Britta stand zwischen zwei Pflanzen.",
+      "Carli saß auf einem Fahrrad.",
+      "Leah stand direkt neben zwei Bäumen.",
+      "Biggi war weiter unten als Stephan.",
+      "Johann stand schräg neben Leah.",
+      "Peter lag auf dem Sofa, genau eine Zeile unter Stephan."
+    ],
+    "proben": 2,
+    "loesungsweg": [
+      "Carli saß auf einem Fahrrad, also in Zeile 8. In Spalte H ist nur H8 frei, alles andere sind Herd, Tisch, Waschbecken und Pflanzen. Dort war also jemand, und weil Zeile 8 Carli gehört, saß Carli auf H8.",
+      "In Spalte F sind nur F4 und F8 frei. Zeile 8 ist vergeben, also war auf F4 jemand, und Zeile 4 ist ebenfalls vergeben.",
+      "Britta stand zwischen zwei Pflanzen. Das geht nur im Eingangsbereich auf G5, G6 oder G7. Spalte G gehört damit Britta.",
+      "Leah stand direkt neben zwei Bäumen. Das geht nur auf der Rasenfläche, auf B7 zwischen A7 und C7 oder auf C6 zwischen C5 und C7. Johann stand schräg neben Leah, also ebenfalls auf der Rasenfläche. Britta, Leah und Johann teilen sich damit die Zeilen 5, 6 und 7.",
+      "Peter lag auf dem Sofa, also auf A2 oder A3, und Spalte A gehört Peter. Stephan war genau eine Zeile darüber und saß auf einem Stuhl. In den Zeilen 1 und 2 bleiben dafür ohne Spalte G nur D1, C2 und E2, alle auf der Terrasse.",
+      "Übrig sind Biggi und der Obstkorb. Einer der beiden war auf F4, der andere in den Zeilen 1 bis 3. F4 liegt auf der Terrasse, wo auch Stephan saß. Wären Biggi und der Obstkorb beide auf der Terrasse, wären dort außer dem Obstkorb zwei Personen, und es gäbe keinen eindeutigen Übeltäter.",
+      "Wer von beiden nicht auf F4 war, befand sich also in den Zeilen 1 bis 3 außerhalb der Terrasse. Die Spalten A, F, G und H sind vergeben, also bleiben nur B1 und B3 in der Sitzecke. Spalte B ist damit vergeben.",
+      "Leah stand auf B7 oder C6. Spalte B ist vergeben, also stand Leah auf C6.",
+      "Schräg neben C6 liegen B5, D5, B7 und D7. Auf D5 steht ein Strauch, und Spalte B ist vergeben. Also stand Johann auf D7, und für Britta bleibt Zeile 5, also G5.",
+      "Die Spalten C und D gehören Leah und Johann. Von D1, C2 und E2 bleibt für Stephan also nur E2, und Peter lag eine Zeile darunter auf A3.",
+      "In der Sitzecke ist damit nur noch B1 in Zeile 1 frei. Biggi war weiter unten als Stephan, kann also nicht auf B1 sein und war auf F4. Für den Obstkorb bleibt B1, der Sessel. In der Sitzecke war außer ihm nur Peter. Also: Peter hat den Obstkorb entwendet!"
+    ]
+  }
+]

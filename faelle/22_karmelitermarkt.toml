@@ -1,0 +1,150 @@
+# Fall 22: Frag nicht, was für ein Saft (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 22
+titel = "Frag nicht, was für ein Saft"
+ort = "Karmelitermarkt"
+schwierigkeit = "mittel"
+seed = 1
+
+frage = "Wer hat die Orangen für den Saft?"
+tat = "hat die Orangen"
+
+intro = """
+Wo könnten Leah und Johann am Samstagmorgen sein? Natürlich, die beiden sind mal wieder auf dem
+Karmelitermarkt. Auf der Einkaufsliste stehen Spinat, Trauben, Birnen, schöne Blumen und, am
+allerwichtigsten, frisches Obst für einen Saft. Doch die beiden haben bereits den kompletten Markt
+abgesucht und nirgends Orangen gefunden. Wo und von wem kriegen die beiden jetzt ihre Orangen, oder
+müssen sie auf ihren Saft verzichten?
+"""
+
+plan = """
+UTTTTASARAA
+UTTTAAAAAAA
+UVVVVAQAPAO
+UVVVVAAAAAA
+UVVVVAMALAN
+UVVVVVVVVVV
+UVVVVWHWIWJ
+UVVVVWWWWWW
+UVVVVWWWGWF
+UWWWWWWWWWW
+KKKWEWDWCWB
+"""
+
+objekte = """
+.. .. Ko Km .. .. .. .. .. .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+.. Kö .. Kö .. .. .. .. .. .. ..
+Wg .. .. .. .. .. .. .. .. .. ..
+.. Vs .. Vs .. .. .. Ht .. .. ..
+Wg .. .. .. .. .. .. .. .. .. ..
+Wg Kö .. Ht .. .. .. Ti .. Th ..
+Wb .. .. Pf .. .. .. .. .. .. ..
+Wb Ht .. Vs .. .. Wb .. .. .. ..
+.. .. .. .. .. .. .. .. Pf .. ..
+.. .. .. .. .. .. .. .. .. .. ..
+"""
+
+[gegenstaende]
+"Kö" = { name = "Marktstand", genus = "m" }    # Kölschstand heißt nur hier so
+
+[stil]
+akzent = "#e07a1f"           # Orange
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Karmelitermarkt Nord", praep = "im Nordteil des Markts", farbe = "#c8c9c7" }
+B = { name = "Tre Viet", praep = "im Tre Viet", farbe = "#f0e0ae" }
+C = { name = "Blumenfasching", praep = "im Blumenfasching", farbe = "#d3e0ee" }
+D = { name = "Tewa am Markt", praep = "im Tewa am Markt", farbe = "#cde5bf" }
+E = { name = "Zeytin", praep = "im Zeytin", farbe = "#e2d4ef" }
+F = { name = "6er Haus", praep = "im 6er Haus", farbe = "#f6dcc0" }
+G = { name = "Kashtan", praep = "im Kashtan", farbe = "#cfeae6" }
+H = { name = "Kaas am Markt", praep = "im Kaas am Markt", farbe = "#e9e2d2" }
+I = { name = "Zinares", praep = "im Zinares", farbe = "#f2cfe0" }
+J = { name = "Weinschenke", praep = "in der Weinschenke", farbe = "#dde8c4" }
+K = { name = "Pizza Quartier", praep = "im Pizza Quartier", farbe = "#d6d9f2" }
+L = { name = "Zimmer 37", praep = "im Zimmer 37", farbe = "#f3d3cd" }
+M = { name = "Vitaminwerk", praep = "im Vitaminwerk", farbe = "#f0e0ae" }
+N = { name = "Toiletten", praep = "bei den Toiletten", farbe = "#d3e0ee" }
+O = { name = "Trafik", praep = "in der Trafik", farbe = "#cde5bf" }
+P = { name = "Eishken", praep = "im Eishken", farbe = "#e2d4ef" }
+Q = { name = "le petit Bazar", praep = "im le petit Bazar", farbe = "#f6dcc0" }
+R = { name = "Vukojevic", praep = "im Vukojevic", farbe = "#cfeae6" }
+S = { name = "Ugis", praep = "im Ugis", farbe = "#e9e2d2" }
+T = { name = "Schadstoffannahme", praep = "bei der Schadstoffannahme", farbe = "#f2cfe0" }
+V = { name = "Marktgebiet", praep = "im Marktgebiet", farbe = "#b9bab8" }
+U = { name = "Im Werd", praep = "im Werd", farbe = "#808080" }
+W = { name = "Karmelitermarkt Süd", praep = "im Südteil des Markts", farbe = "#c8c9c7" }
+
+[[personen]]
+name = "Leah"
+kurz = "L"
+bereich = "A"
+aussehen = { oberteil = "mantel", oberteil_farbe = "#7a4f2e", extras = ["muetze:#eadfca"] }
+
+[[personen]]
+name = "Johann"
+kurz = "Jo"
+bereich = "A"
+aussehen = { oberteil = "parka_glatt", oberteil_farbe = "#2e3034", extras = ["muetze:#9cc6e8"] }
+
+[[personen]]
+name = "Ugi"
+kurz = "U"
+bereich = "S"
+aussehen = { haare = "schwarz", frisur = "kurz", bart = "voll", oberteil = "pulli_hemd", oberteil_farbe = "#7d2a35" }
+
+[[personen]]
+name = "MA 48er"
+kurz = "MA"
+bereich = "T"
+aussehen = { haare = "braun", frisur = "kurz", oberteil = "jacke", oberteil_farbe = "#f07c1b", oberteil_saum = "#d9dde0", extras = ["cap:#f07c1b"] }
+
+[[personen]]
+name = "MA 48erin"
+kurz = "Mi"
+bereich = "U"
+aussehen = { haare = "blond", frisur = "zopf", oberteil = "jacke", oberteil_farbe = "#f07c1b", oberteil_saum = "#d9dde0", extras = ["muetze:#f07c1b"] }
+
+[[personen]]
+name = "Blumenverkäuferin"
+kurz = "Bl"
+bereich = "V"
+aussehen = { haare = "rotbraun", frisur = "locken_kinn", oberteil = "cardigan", oberteil_farbe = "#c2547a", oberteil_farbe2 = "#efe6d4", extras = ["halstuch:#3f7d4e"] }
+
+[[personen]]
+name = "Käseverkäufer"
+kurz = "Kä"
+bereich = "N"
+aussehen = { haare = "grau", frisur = "locken_mittel", bart = "voll", oberteil = "hemd", oberteil_farbe = "#24452f", extras = ["brille"] }
+
+[[personen]]
+name = "Birnenverkäuferin"
+kurz = "Bi"
+bereich = "V"
+aussehen = { haare = "grau", frisur = "dutt", oberteil = "pullover", oberteil_farbe = "#a8b440", extras = ["halstuch:#c0392b"] }
+
+[[personen]]
+name = "Kartoffelverkäufer"
+kurz = "Ka"
+bereich = "V"
+aussehen = { haare = "dunkel", frisur = "kurz", bart = "voll", oberteil = "jacke", oberteil_farbe = "#7a5a3a", extras = ["schiebermuetze"] }
+
+[[personen]]
+name = "Spinatverkäuferin"
+kurz = "Sp"
+bereich = "W"
+aussehen = { haare = "braun", frisur = "pferdeschwanz", oberteil = "pullover", oberteil_farbe = "#2f6b45", extras = ["muetze:#8b1e3f"] }
+
+[opfer]
+name = "Orangen"
+kurz = "O"
+bereich = "W"
+nominativ = "die Orangen"
+dativ = "den Orangen"
+akkusativ = "die Orangen"
+aussehen = { bild = "orangen" }

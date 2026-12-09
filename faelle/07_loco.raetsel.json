@@ -1,0 +1,130 @@
+{
+  "fall": "07_loco.toml",
+  "titel": "Verrat am Vodka",
+  "gespeichert": "2026-12-03",
+  "uebeltaeter": "Robert",
+  "loesung": {
+    "Robert": "B4",
+    "Jessica": "D7",
+    "Rene": "C6",
+    "Leah": "E3",
+    "Bianca": "F5",
+    "Richter": "H8",
+    "Jakob": "G1",
+    "Ottakringer": "A2"
+  },
+  "proben": 0,
+  "hinweise": [
+    {
+      "typ": "Und",
+      "subjekt": "Robert",
+      "teile": [
+        {
+          "typ": "NebenObjekt",
+          "p": "Robert",
+          "k": "Kü"
+        },
+        {
+          "typ": "Oben",
+          "p": "Robert",
+          "q": "Richter",
+          "umgekehrt": false
+        }
+      ],
+      "text": "Robert stand direkt neben einem Kühlschrank, weiter oben als Richter."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Jessica",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Jessica",
+          "b": "C"
+        },
+        {
+          "typ": "NebenObjekt",
+          "p": "Jessica",
+          "k": "Th"
+        }
+      ],
+      "text": "Jessica tanzte im Club, direkt neben einer Theke."
+    },
+    {
+      "typ": "Schraeg",
+      "p": "Rene",
+      "q": "Jessica",
+      "text": "Rene und Jessica tanzten schräg nebeneinander."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Leah",
+      "teile": [
+        {
+          "typ": "AufObjekt",
+          "p": "Leah",
+          "k": "Bh"
+        },
+        {
+          "typ": "NebenAnzahl",
+          "p": "Leah",
+          "k": "Sh",
+          "n": 3
+        }
+      ],
+      "text": "Leah saß auf einem Barhocker, direkt neben drei Stehtischen."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Bianca",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Bianca",
+          "b": "C"
+        },
+        {
+          "typ": "Abstand",
+          "p": "Bianca",
+          "q": "Rene",
+          "achse": "z",
+          "d": 1,
+          "betrag": false
+        }
+      ],
+      "text": "Bianca war im Club, genau eine Zeile über Rene."
+    },
+    {
+      "typ": "Und",
+      "subjekt": "Richter",
+      "teile": [
+        {
+          "typ": "ImBereich",
+          "p": "Richter",
+          "b": "A"
+        },
+        {
+          "typ": "AufObjekt",
+          "p": "Richter",
+          "k": "Te"
+        }
+      ],
+      "text": "Richter stand im Eingangsbereich auf dem Teppich."
+    },
+    {
+      "typ": "AufObjekt",
+      "p": "Jakob",
+      "k": "Wc",
+      "text": "Jakob saß auf einer Toilette."
+    }
+  ],
+  "loesungsweg": [
+    "Jakob saß auf einer Toilette: G1 oder H1. Richter stand im Eingangsbereich, und der liegt ganz in Spalte H. Spalte H gehört also Richter, und Jakob saß auf G1.",
+    "In Spalte A sind nur A1 und A2 frei, und Zeile 1 gehört Jakob. Auf A2 war also jemand, und Zeile 2 ist damit vergeben. Leah saß auf einem Barhocker neben drei Stehtischen: D2 oder E3. Also saß Leah auf E3.",
+    "Jessica tanzte im Club neben einer Theke: D7, E7 oder F7. Spalte E gehört Leah, bleiben D7 und F7. Rene war schräg neben Jessica, im selben Bereich. Dafür kommen nur C6, E6 und G6 in Frage, und die Spalten E und G sind vergeben. Also stand Rene auf C6 und Jessica auf D7.",
+    "Richter stand im Eingangsbereich auf dem Teppich: H7 oder H8. Zeile 7 gehört Jessica, also stand Richter auf H8.",
+    "Bianca war im Club, eine Zeile über Rene, also in Zeile 5. Die Spalten C, D und E sind vergeben, und G gehört Jakob. Also stand Bianca auf F5.",
+    "Robert stand neben einem Kühlschrank, weiter oben als Richter, also nicht in Zeile 8: B4, B6, C7 oder G7. Frei ist davon nur noch B4, also stand Robert dort.",
+    "Für das Ottakringer bleibt nur A2. Es stand an der Bar, und dort war außer ihm nur Robert. Also: Robert hat das Ottakringer bestellt!"
+  ]
+}

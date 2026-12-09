@@ -41,10 +41,10 @@ Zeichnung in `portraets.py` dazu.
 ## Benutzung
 
 ```bash
-python3 baue.py faelle/01_stadion.toml --vorschau
+python3 baue.py faelle/13_stadion.toml --vorschau
 ```
 
-Ergebnis: `ausgabe/01_stadion.pdf` (dazu ein `.json` mit Lösung und Hinweisen,
+Ergebnis: `ausgabe/13_stadion.pdf` (dazu ein `.json` mit Lösung und Hinweisen,
 mit `--vorschau` zusätzlich PNG-Bilder jeder Seite und jeder Doppelseite).
 
 Mehrere Fälle zu einem Buch:
@@ -58,10 +58,10 @@ Voraussetzungen: Python ≥ 3.11 und Node mit Playwright/Chromium (für den PDF-
 ## Rätsel abnehmen (einfrieren)
 
 ```bash
-python3 baue.py faelle/01_stadion.toml --speichern
+python3 baue.py faelle/13_stadion.toml --speichern
 ```
 
-legt `faelle/01_stadion.raetsel.json` an: Lösung, Hinweise und Lösungsweg
+legt `faelle/13_stadion.raetsel.json` an: Lösung, Hinweise und Lösungsweg
 genau so, wie sie abgenommen wurden. Danach wird der Fall nie mehr neu
 erzeugt, sondern beim Bauen nur geprüft (gilt jeder Hinweis, ist die Lösung
 eindeutig?). Neu würfeln: Datei löschen oder `--neu`.

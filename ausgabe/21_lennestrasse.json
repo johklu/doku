@@ -1,0 +1,37 @@
+[
+  {
+    "fall": 21,
+    "titel": "Ostern?",
+    "taeter": "Rolf",
+    "positionen": {
+      "Steffi": "G7",
+      "Oskar": "F1",
+      "Keke": "E3",
+      "Leah": "H2",
+      "Johann": "B8",
+      "Rolf": "C6",
+      "Hanna": "A5",
+      "Osterei": "D4"
+    },
+    "hinweise": [
+      "Steffi war direkt neben dem Fernseher und suchte Weihnachtsmusik aus.",
+      "Oskar war genau zwei Zeilen über Keke.",
+      "Keke war direkt neben einem Schreibtisch und bastelte Strohsterne.",
+      "Leah saß auf einem Stuhl, weiter oben als Keke.",
+      "Johann war weiter links als Rolf.",
+      "Rolf war genau eine Zeile unter Hanna.",
+      "Hanna war im Bad und machte sich frisch."
+    ],
+    "proben": 3,
+    "loesungsweg": [
+      "Hanna war im Bad, also auf A5 oder A6. Rolf war genau eine Zeile darunter, also in Zeile 6 oder 7.",
+      "Steffi war direkt neben dem Fernseher, also auf F6 oder G7, ebenfalls in Zeile 6 oder 7. Steffi und Rolf teilen sich diese beiden Zeilen. Hanna war damit auf A5, Rolf in Zeile 6 und Steffi auf G7.",
+      "Leah saß auf einem Stuhl. Spalte G gehört Steffi, also bleiben H2 und H3. Keke war direkt neben einem Schreibtisch. Ohne die Spalten G und H bleiben D2 und E3. Weil Leah weiter oben war als Keke, war Leah auf H2 und Keke auf E3.",
+      "Oskar war zwei Zeilen über Keke, also in Zeile 1. Für Johann und das Osterei bleiben die Zeilen 4 und 8.",
+      "Im Raum des Ostereis war genau eine Person. Im Wohnzimmer waren schon Steffi und Leah. Im Treppenhaus, in der Küche und im Schlafzimmer läge das Osterei auf B4, B8 oder D8, und alle anderen Felder dieser Räume liegen in vergebenen Zeilen oder Spalten. Also lag es im Flur auf C4 oder D4.",
+      "Johann war dann in Zeile 8, die Person im Flur kann also nur Rolf sein. Rolf war auf C6 statt auf F6, und das Osterei lag auf D4.",
+      "Johann war weiter links als Rolf, also auf B8. Für Oskar bleibt in Zeile 1 nur F1.",
+      "Im Flur war außer dem Osterei nur Rolf. Also: Rolf hat das Osterei aufgehängt!"
+    ]
+  }
+]

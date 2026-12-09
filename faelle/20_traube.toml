@@ -1,0 +1,94 @@
+# Fall 20: Wer lesen kann, ist klar im Vorteil (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 20
+titel = "Wer lesen kann, ist klar im Vorteil"
+ort = "Traube154"
+schwierigkeit = "mittel"
+seed = 1
+kleidung = "bunt"          # Quizabend in der Kneipe: bunte Shirts
+
+frage = "Wer hat das Programm der Volksoper bei sich?"
+tat = "hat das Programm wohl genauer studiert"
+
+intro = """
+Die Bibshes treffen sich zu einem kleinen privaten Trainingsquiz in der Traube. Eine solche
+Wettkampfstatistik kommt nicht von ungefähr! Aus Trainingsgründen mimt jedes Teammitglied auch
+mal den oder die QuizmasterIn. Als Niki an der Reihe ist, wird es anspruchsvoll: Er kündigt eine
+hochkulturelle Opernfrage an. Jetzt darf niemand auf das Programm der Volksoper schauen, das hier
+vorhin noch an der Wand hing. Aber wo war das Programm noch gleich? Und vor allem, wer hatte es
+sich angeguckt und könnte jetzt der gesuchte Experte sein?
+"""
+
+plan = """
+AAAABBBB
+AAAABBBB
+AAAABBBB
+AAAACCCC
+AAACCCCC
+AAACCCCC
+AAACCCCC
+AAACCCCC
+"""
+
+objekte = """
+Ba@3 Sh Bh .. .. Wc .. Wc
+Ba@3 Sh Bh .. Wa .. .. ..
+Ba@3 .. .. .. .. .. .. Wc
+Ba@3 Sh Bh .. .. .. Sr Bo
+Ba@3 Sh Bh Bh Th Tiv .. ..
+Ba@3 .. .. Bh Th Ti^ Ti> Ti<
+Ba@3 Sh Bh Bh Th Th Th Th
+Ba@3 Sh Bh Bh Sh Bh Sh Bh
+"""
+
+[stil]
+akzent = "#8b1e3f"           # Opernrot
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Hauptraum", praep = "im Hauptraum", farbe = "#f3d3cd" }
+B = { name = "Toilette", praep = "auf der Toilette", farbe = "#f0e0ae" }
+C = { name = "Bar", praep = "an der Bar", farbe = "#d3e0ee" }
+
+[[personen]]
+name = "Stefan"
+bereich = "A"
+
+[[personen]]
+name = "Yanna"
+bereich = "A"
+aussehen = { oberteil_farbe = "schwarz" }
+
+[[personen]]
+name = "Michi"
+bereich = "B"
+aussehen = { oberteil = "hemd_offen", oberteil_farbe = "#2d6fb7" }   # buntes Hemd
+
+[[personen]]
+name = "Niki"
+bereich = "C"
+aussehen = { oberteil_farbe = "schwarz" }
+
+[[personen]]
+name = "Sophie"
+bereich = "A"
+
+[[personen]]
+name = "Leah"
+bereich = "A"
+aussehen = { oberteil = "top", oberteil_farbe = "grau" }
+
+[[personen]]
+name = "Johann"
+bereich = "C"
+aussehen = { oberteil_farbe = "weiss" }
+
+[opfer]
+name = "Opernprogramm"
+bereich = "B"
+nominativ = "das Opernprogramm"
+dativ = "dem Opernprogramm"
+akkusativ = "das Opernprogramm"

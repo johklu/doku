@@ -1,0 +1,120 @@
+# Fall 25: Im Prater blüh'n wieder die Bäume (Karte selbst entworfen, Norden oben)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 25
+titel = "Im Prater blüh'n wieder die Bäume"
+ort = "Wiener Prater"
+schwierigkeit = "schwer"
+seed = 1
+
+frage = "Wer hat das Oachkatzl gefüttert?"
+tat = "hat das Oachkatzl mit Langos gefüttert"
+
+intro = """
+Endlich Frühling in Wien, und die ganze Bande zieht es in den Prater: Riesenrad, Hochschaubahn,
+Autodrom, eine Runde mit der Liliputbahn und zum Abschluss Stelze und Budweiser im Schweizerhaus.
+Zwischendurch gibt es für alle einen Langos mit extra viel Knoblauch. Doch dann sitzt da plötzlich
+ein kugelrundes, sehr zufriedenes Oachkatzl mit Knoblauchfahne. Und das, obwohl überall Schilder
+hängen: Bitte keine Tiere füttern! Wer konnte da nicht widerstehen?
+"""
+
+# Praterstern oben links, von dort läuft die Hauptallee schräg nach Südosten.
+# Nordöstlich davon: Riesenradplatz, Wurstelprater, Liliputbahn, Schweizerhaus und das Stadion.
+# Südwestlich: Konstantinhügel, Jesuitenwiese und das Heustadelwasser.
+plan = """
+AABBCCCCCC
+FFBBCCCCCC
+GFFBCCCCCC
+GGFFEECDDD
+GGGFFEEDDD
+GGHHFFEEDD
+GHHHHFFEED
+IIHHHHFFEJ
+IIIHHHHFFJ
+IIIIHHHHFF
+"""
+
+objekte = """
+.. .. Vs .. .. Au Au .. Hb Hb
+.. Fa .. Rr Au .. .. Kr .. Vs
+Bm Bm .. .. Vs .. Vs .. Bm ..
+.. Su Bm .. .. .. .. Bm Ba Ti
+.. Ba .. Ba Bm .. .. Ti Ba Bf
+Bm Su .. Bm .. Bm .. Lk .. Ba
+.. .. .. .. Su .. Bm Wg Wg Ti
+.. .. Bm .. Bl .. .. Bm Wg ..
+.. .. .. Su .. Bm .. Ba .. ..
+.. .. .. .. .. .. Su Bm Bm Fa
+"""
+
+[stil]
+akzent = "#c8342b"           # Riesenrad-Rot
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Praterstern", praep = "am Praterstern", farbe = "#8d8f94", gesperrt = true }
+B = { name = "Riesenradplatz", praep = "am Riesenradplatz", farbe = "#f3d3cd" }
+C = { name = "Wurstelprater", praep = "im Wurstelprater", farbe = "#f6e2a6" }
+D = { name = "Schweizerhaus", praep = "im Schweizerhaus", farbe = "#ecc590" }
+E = { name = "Liliputbahn", praep = "bei der Liliputbahn", farbe = "#d3e0ee" }
+F = { name = "Hauptallee", praep = "auf der Hauptallee", farbe = "#e2dfd8" }
+G = { name = "Konstantinhügel", praep = "auf dem Konstantinhügel", farbe = "#dbe9b9" }
+H = { name = "Jesuitenwiese", praep = "auf der Jesuitenwiese", farbe = "#b3dc9f" }
+I = { name = "Heustadelwasser", praep = "im Heustadelwasser", farbe = "#86b6d8", gesperrt = true }
+J = { name = "Ernst-Happel-Stadion", praep = "im Ernst-Happel-Stadion", farbe = "#6e7d7c", gesperrt = true }
+
+[[personen]]
+name = "Lari"
+bereich = "H"
+aussehen = { oberteil = "cardigan", oberteil_farbe = "#8b5bb5", oberteil_farbe2 = "#fbfbf8" }
+
+[[personen]]
+name = "Marco"
+kurz = "Mc"
+bereich = "G"
+aussehen = { oberteil = "hemd", oberteil_farbe = "#3d5a80" }
+
+[[personen]]
+name = "Leah"
+bereich = "B"
+aussehen = { oberteil = "jacke_offen", oberteil_farbe = "#6b8fb5", oberteil_farbe2 = "#e8a33a", extras = ["sonnenbrille"] }
+
+[[personen]]
+name = "Johann"
+bereich = "D"
+aussehen = { oberteil = "pulli_hemd", oberteil_farbe = "#2f6b45", oberteil_farbe2 = "#fbfbf8", extras = ["cap:#2c3a55"] }
+
+[[personen]]
+name = "Hanni"
+bereich = "E"
+aussehen = { oberteil = "blumen", oberteil_farbe = "#e3a94e" }
+
+[[personen]]
+name = "Moro"
+bereich = "C"
+aussehen = { oberteil = "hemd_offen", oberteil_muster = "uni", oberteil_farbe = "#c8342b", oberteil_farbe2 = "#fbfbf8" }
+
+[[personen]]
+name = "Flo"
+bereich = "F"
+aussehen = { oberteil_farbe = "#1d1d21", aufdruck = "WIEN", aufdruck_farbe = "#f2c14e" }
+
+[[personen]]
+name = "Seli"
+bereich = "F"
+aussehen = { oberteil = "jacke", oberteil_farbe = "#2f8f86" }
+
+[[personen]]
+name = "Maxi"
+kurz = "Ma"
+bereich = "C"
+aussehen = { oberteil = "ringel", oberteil_farbe = "#2c3a55", oberteil_farbe2 = "#fbfbf8", extras = ["sonnenbrille"] }
+
+[opfer]
+name = "Oachkatzl"
+bereich = "G"
+nominativ = "das Oachkatzl"
+dativ = "dem Oachkatzl"
+akkusativ = "das Oachkatzl"
