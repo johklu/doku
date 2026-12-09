@@ -252,7 +252,7 @@ def _seite_regeln(fall: Fall | None) -> str:
   <p class="intro">In jedem Fall ist einem „Opfer“ etwas zugestoßen. Mal traf es einen
   Becher Kölsch, mal ein verschwundenes Plätzchen. Alle Beteiligten befanden sich in diesem
   Moment irgendwo auf dem Plan. Deine Aufgabe: Setze jede Person an ihren Platz und
-  entlarve so den Übeltäter.</p>
+  entlarve so den oder die ÜbeltäterIn.</p>
 
   <h2>Die Regeln</h2>
   <ol class="regelliste">
@@ -265,7 +265,7 @@ def _seite_regeln(fall: Fall | None) -> str:
     <li><b>Bereiche.</b> Dicke Linien teilen den Plan in Bereiche. Ein Bereich zählt
         als ein Raum, egal wie groß er ist. Schraffierte Bereiche sind <i>gesperrt</i>
         und gehören nicht zum Fall: Dort war niemand.</li>
-    <li><b>Der Übeltäter.</b> Es war die <i>einzige</i> Person, die sich mit dem
+    <li><b>Der oder die ÜbeltäterIn.</b> Es war die <i>einzige</i> Person, die sich mit dem
         „Opfer“ im selben Bereich befand. Im Bereich des „Opfers“ ist also genau eine
         weitere Person.</li>
     <li><b>Ein Hinweis pro Person.</b> Zu jeder verdächtigen Person gibt es genau

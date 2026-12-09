@@ -42,8 +42,8 @@ LOESUNGSWEG = [
     "sein. Johann war auf A5.",
     "Alle anderen Zeilen sind vergeben, also lag die Lupe in Zeile 3. E3 und G3 liegen in den "
     "Spalten von Leah und Steffi, es bleiben B3 und C3. C3 gehört zum Wohnzimmer. Dort war Leah "
-    "und auch Oskar, denn in Zeile 1 bleiben für Oskar nur B1, C1 und D1. Mit zwei Personen gäbe "
-    "es keinen eindeutigen Übeltäter. Also lag die Lupe auf B3.",
+    "und auch Oskar, denn in Zeile 1 bleiben für Oskar nur B1, C1 und D1. Mit zwei Personen wäre "
+    "unklar, wer es war. Also lag die Lupe auf B3.",
     "Damit bleibt für Hanna nur D6 und für Oskar nur C1. Im Essbereich war außer der Lupe nur "
     "Johann. Also: Johann hat die Lupe!",
 ]

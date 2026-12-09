@@ -7,7 +7,7 @@ ort = "Pride Village"
 schwierigkeit = "leicht"
 seed = 1
 
-frage = "Wer hat sich als Ordner verkleidet?"
+frage = "Wer hat sich als OrdnerIn verkleidet?"
 tat = "hat sich als Ordner verkleidet"
 
 intro = """

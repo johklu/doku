@@ -45,10 +45,10 @@ LOESUNGSWEG = [
     "Peter lag auf dem Sofa, also auf A2 oder A3, und Spalte A gehört Peter. Stephan war genau "
     "eine Zeile darüber und saß auf einem Stuhl. In den Zeilen 1 und 2 bleiben dafür ohne "
     "Spalte G nur D1, C2 und E2, alle auf der Terrasse.",
-    "Übrig sind Biggi und der Obstkorb. Einer der beiden war auf F4, der andere in den Zeilen "
-    "1 bis 3. F4 liegt auf der Terrasse, wo auch Stephan saß. Wären Biggi und der Obstkorb "
-    "beide auf der Terrasse, wären dort außer dem Obstkorb zwei Personen, und es gäbe keinen "
-    "eindeutigen Übeltäter.",
+    "Übrig sind Biggi und der Obstkorb. Biggi oder der Obstkorb war auf F4, das jeweils andere "
+    "in den Zeilen 1 bis 3. F4 liegt auf der Terrasse, wo auch Stephan saß. Wären Biggi und der Obstkorb "
+    "beide auf der Terrasse, wären dort außer dem Obstkorb zwei Personen, und es wäre "
+    "unklar, wer es war.",
     "Wer von beiden nicht auf F4 war, befand sich also in den Zeilen 1 bis 3 außerhalb der "
     "Terrasse. Die Spalten A, F, G und H sind vergeben, also bleiben nur B1 und B3 in der "
     "Sitzecke. Spalte B ist damit vergeben.",

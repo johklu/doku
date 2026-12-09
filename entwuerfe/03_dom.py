@@ -20,7 +20,7 @@ HINWEISE = [
     (H.Und([H.ImBereich(La, "A"), H.AufObjekt(La, "Ba")], La),
      "Lari saß im Chor auf einer Bank und betete für ein freies Kölsch."),
     (H.AufObjekt(Mc, "Bc"),
-     "Marco saß in einem Beichtstuhl und wartete auf den Pfarrer."),
+     "Marco saß in einem Beichtstuhl und wartete auf die Absolution."),
     (H.Abstand(Jo, La, "s", -3),
      "Johann war genau drei Spalten rechts von Lari und staunte über die bunten Fenster."),
 ]

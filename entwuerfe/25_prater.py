@@ -31,7 +31,7 @@ HINWEISE = [
     (H.Abstand(Fl, Ha, "z", -1),
      "Flo war genau eine Zeile unter Hanni und band sich die Schuhe."),
     (H.AufObjekt(Se, "Fa"),
-     "Seli saß auf einem Fahrrad und klingelte die Spaziergänger aus dem Weg."),
+     "Seli saß auf einem Fahrrad und klingelte die SpaziergängerInnen aus dem Weg."),
     (H.Abstand(Ma, Ha, "s", 2),
      "Maxi war genau zwei Spalten links von Hanni und trug ein Lebkuchenherz um den Hals."),
 ]

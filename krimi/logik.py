@@ -108,7 +108,7 @@ class Logik:
                     f"nicht mehr erfüllen")
         if grund[0] == "opfer":
             return (f"wäre außer {self.dat(p)} nicht genau eine weitere Person im selben "
-                    f"Bereich (dann gäbe es keinen eindeutigen Übeltäter)")
+                    f"Bereich (dann wäre unklar, wer es war)")
         return f"bliebe für {self.akk(p)} kein Feld mehr übrig"
 
     def _felder(self, zellen) -> str:

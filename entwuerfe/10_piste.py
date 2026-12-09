@@ -52,7 +52,7 @@ LOESUNGSWEG = [
     "(Spalte A und B), die Sitze C8 und C9 liegen in Spalte C. Bleibt nur der Sitz D7: "
     "Hosen saß auf D7, und Johann stand in Spalte C (C2, C3 oder C6).",
     "Pete war in Zeile 8. C8 liegt in Johanns Spalte, A8, B8 und D8 sind blockiert, und "
-    "E8 bis H8 gehören zur blauen Piste, auf der außer Johann kein Verdächtiger war. "
+    "E8 bis H8 gehören zur blauen Piste, auf der außer Johann niemand war. "
     "Bleibt I8.",
     "Equi sprang über eine Schanze: H2, G3 oder E7. E7 liegt auf der blauen Piste, also "
     "bleiben H2 oder G3. Trilling stand neben einer Schneekanone. Die Kanonen F1 und C5 stehen auf "

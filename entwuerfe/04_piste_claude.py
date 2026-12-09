@@ -65,10 +65,10 @@ LOESUNGSWEG = [
     "nur noch die Spalten B, E und F für Equi, Ranges und die Ovomaltine. Stünde Equi auf "
     "E6 (blaue Piste), müsste Ranges links davon auf B1 sitzen und die Ovomaltine auf F9 "
     "liegen – ebenfalls blaue Piste. Dann wären Johann und Equi beide bei der Ovomaltine, "
-    "es gäbe keinen eindeutigen Übeltäter. Also steht Equi auf F6.",
+    "es wäre unklar, wer es war. Also steht Equi auf F6.",
     "Ranges und die Ovomaltine teilen sich die Spalten B und E sowie die Zeilen 1 und 9. "
     "B9 ist der Kamin – also liegt eine der beiden auf B1, die andere auf E9. Läge die "
-    "Ovomaltine auf B1, wäre sie allein auf dem Stein, ohne Übeltäter. Also sitzt Ranges "
+    "Ovomaltine auf B1, wäre sie allein auf dem Stein, ohne TäterIn. Also sitzt Ranges "
     "auf B1, und die Ovomaltine lag auf E9.",
     "Die Ovomaltine lag auf der blauen Piste, und dort war sonst nur Johann. "
     "Also: Johann hat die Ovomaltine geklaut!",
