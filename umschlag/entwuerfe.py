@@ -319,29 +319,34 @@ def entwurf_c() -> Path:
 
 # Ort: (Beschriftung, Versatz x, Versatz y, Drehung) relativ zum Pin, in mm
 ORTE = {"koeln": ("KÖLN", -27, 7, -3), "berlin": ("BERLIN", 5, -11, 2),
-        "wien": ("WIEN", 6, 2, -2), "graubuenden": ("GRAUBÜNDEN", -40, 6, 3),
-        "suedtirol": ("SÜDTIROL", -6, 7, -2), "montenegro": ("MONTENEGRO", -12, 8, 2)}
+        "wien": ("WIEN", 7, 4, -2), "graubuenden": ("GRAUBÜNDEN", -40, 6, 3),
+        "suedtirol": ("SÜDTIROL", -14, 6, -2), "kolasin": ("KOLAŠIN", -10, 7, 2),
+        "salzburg": ("SALZBURG", -14, -11, 2)}
+ZIELE = ("koeln", "wien")
 
 
 def rueckseite() -> Path:
     import json
     k = json.loads((WURZEL / "umschlag" / "europa.json").read_text(encoding="utf-8"))
     B, H = k["breite"], k["hoehe"]
-    kx, ky = k["orte"]["koeln"]
     faeden, pins, schilder = [], [], []
-    for name, (x, y) in k["orte"].items():
-        if name != "koeln":
-            # leicht durchhängender Faden
-            mx, my = (x + kx) / 2, (y + ky) / 2 + 0.07 * abs(x - kx) + 4
-            faeden.append(f'<path d="M{x} {y}Q{mx:.2f} {my:.2f} {kx} {ky}"/>')
-        r = 3.2 if name == "koeln" else 2.3
+    orte = k["orte"]
+    paare = [(a, z) for z in ZIELE for a in orte if a not in ZIELE] + [ZIELE]
+    for a, z in paare:
+        (x, y), (zx, zy) = orte[a], orte[z]
+        # leicht durchhängender Faden
+        mx, my = (x + zx) / 2, (y + zy) / 2 + 0.07 * abs(x - zx) + 3
+        faeden.append(f'<path d="M{x} {y}Q{mx:.2f} {my:.2f} {zx} {zy}"/>')
+    for name, (x, y) in orte.items():
+        r = 3.2 if name in ZIELE else 2.3
         pins.append(f'<circle class="pin-schatten" cx="{x + .5}" cy="{y + .8}" r="{r}"/>'
                     f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#pinv)"/>')
         text, dx, dy, w = ORTE[name]
-        schilder.append(f'<div class="ort{" ziel" if name == "koeln" else ""}" '
+        schilder.append(f'<div class="ort{" ziel" if name in ZIELE else ""}" '
                         f'style="left:{x + dx}mm;top:{y + dy}mm;transform:rotate({w}deg)">{text}</div>')
-    kreis = (f'<ellipse cx="{kx}" cy="{ky}" rx="9" ry="7.5" fill="none" stroke="#b3261e" '
-             f'stroke-width=".9" transform="rotate(-12 {kx} {ky})" stroke-dasharray="40 2 9 1.5"/>')
+    kreis = "".join(f'<ellipse cx="{orte[z][0]}" cy="{orte[z][1]}" rx="9" ry="7.5" fill="none" '
+                    f'stroke="#b3261e" stroke-width=".9" transform="rotate({w} {orte[z][0]} {orte[z][1]})" '
+                    f'stroke-dasharray="40 2 9 1.5"/>' for z, w in zip(ZIELE, (-12, 8)))
     karte = (f'<svg class="karte" viewBox="0 0 {B} {H}" width="{B}mm" height="{H}mm">'
              f'<defs><radialGradient id="pinv" cx=".35" cy=".35" r=".7">'
              f'<stop offset="0" stop-color="#ff6b5e"/><stop offset=".6" stop-color="#b3261e"/>'
@@ -399,7 +404,7 @@ def rueckseite() -> Path:
               '<div class="kopf"><span>ANLAGE 1</span><b>LAGEKARTE</b><span>BLATT 1/1</span></div>'
               f'<div class="kartenrahmen">{karte}{"".join(schilder)}</div></div>'
               '<div class="vertraulich">VERTRAULICH</div>'
-              '<div class="vermerk">Alle Spuren führen nach Köln.</div>'
+              '<div class="vermerk">Alle Spuren führen nach Köln und Wien.</div>'
               '<div class="aktenzeichen">AZ: 26/2026<br>EINGANG: 20.12.2026</div>')
     return seite("rueckseite", css, inhalt)
 

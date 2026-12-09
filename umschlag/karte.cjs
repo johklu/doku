@@ -15,7 +15,7 @@ const proj = d3.geoConicConformal().rotate([-12.5, 0]).parallels([42, 54]).clipE
 const pfad = d3.geoPath(proj).digits(2);
 const BESUCHT = new Set(["276", "380", "499", "040", "756"]);
 const ORTE = { koeln: [6.96, 50.94], berlin: [13.40, 52.52], wien: [16.37, 48.21],
-  graubuenden: [9.53, 46.80], suedtirol: [11.88, 46.56], montenegro: [19.10, 42.70] };
+  graubuenden: [9.53, 46.80], suedtirol: [11.88, 46.56], kolasin: [19.52, 42.82], salzburg: [13.04, 47.80] };
 
 const raster = d3.geoGraticule().step([5, 5])();
 const aus = {
