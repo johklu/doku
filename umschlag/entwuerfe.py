@@ -1,0 +1,255 @@
+"""Umschlag „Leahs Udoku“: drei Entwürfe für die Vorderseite (A4 mit 3 mm Beschnitt).
+
+Aufruf:  python3 umschlag/entwuerfe.py      -> umschlag/entwurf_a.html, _b.html, _c.html
+Die Bilder (Symbole, Portraits, „Opfer“) kommen aus demselben Code wie im Buch.
+"""
+import sys
+from pathlib import Path
+
+WURZEL = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WURZEL))
+from krimi.druck import _font_faces, objekt_svg  # noqa: E402
+from krimi.katalog import KATALOG  # noqa: E402
+from krimi.portraets import lade_bibliothek, portraet_svg  # noqa: E402
+
+TITEL = "Leahs Udoku"
+UNTERTITEL = "27 Kriminalfälle zum Mitknobeln"
+TINTE = "#231d17"
+ROT = "#b3261e"
+BIB = lade_bibliothek()
+
+GRUND_CSS = """
+@page { size: 216mm 303mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.umschlag { width: 216mm; height: 303mm; position: relative; overflow: hidden; }
+.portraet .l { stroke: #231d17; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.portraet .brille rect, .portraet .brille path { stroke: #1d1d1d; stroke-width: 1.8; }
+.obj path, .obj rect, .obj circle { fill: none; stroke: #231d17; stroke-width: 5;
+  stroke-linejoin: round; stroke-linecap: round; }
+.obj .f { fill: #ffffff; fill-opacity: .85; }
+.obj .k { fill: #231d17; fill-opacity: .85; }
+.obj .w { stroke: #f4efe6; stroke-width: 4; fill: none; }
+.obj .n { stroke-width: 2.4; stroke-opacity: .8; }
+"""
+
+
+def seite(name: str, css: str, inhalt: str) -> Path:
+    html = (f'<!doctype html><html lang="de"><head><meta charset="utf-8"><title>{TITEL}</title>'
+            f"<style>{_font_faces()}{GRUND_CSS}{css}</style></head>"
+            f'<body><div class="umschlag">{inhalt}</div></body></html>')
+    pfad = WURZEL / "umschlag" / f"{name}.html"
+    pfad.write_text(html, encoding="utf-8")
+    return pfad
+
+
+def opfer(bild: str, uid: str, hg: str = "#f6efe2") -> str:
+    return portraet_svg({"bild": bild}, bild, uid, hg, TINTE, opfer=True)
+
+
+def person(name: str, uid: str, hg: str, **extra) -> str:
+    a = dict(BIB.get(name, {}))
+    a.update(extra)
+    return portraet_svg(a, name, uid, hg, TINTE)
+
+
+# ---------------------------------------------------------------------------
+# A: Ermittlungsakte
+# ---------------------------------------------------------------------------
+
+def entwurf_a() -> Path:
+    fotos = [("hopptimist", "Hopptimist", 30, 98, -6), ("oachkatzl", "Oachkatzl", 124, 94, 5),
+             ("oliven", "Oliven", 22, 166, 4), ("schaf", "Ovca", 132, 162, -4),
+             ("opferkerze", "Opferkerze", 79, 208, -3)]
+    teile = []
+    for i, (bild, text, x, y, w) in enumerate(fotos):
+        teile.append(f'<div class="polaroid" style="left:{x}mm;top:{y}mm;transform:rotate({w}deg)">'
+                     f'<div class="bild">{opfer(bild, f"a{i}", "#efe6d6")}</div>'
+                     f'<div class="unter">{text}</div><div class="pin"></div></div>')
+    # roter Faden zwischen den Pins (mm-Koordinaten der Pins)
+    pins = [(x + 28, y + 3) for _, _, x, y, _ in fotos]
+    faden = " ".join(f"{x},{y}" for x, y in [pins[0], pins[1], pins[3], pins[4], pins[2], pins[0]])
+    css = """
+.umschlag { background: #d8b878; font-family: "Crimson Pro", serif; color: #231d17; }
+.umschlag::before { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 2px, transparent 2px 7px); }
+.reiter { position: absolute; left: 22mm; top: -6mm; width: 74mm; height: 22mm; background: #ceac6a;
+  border-radius: 0 0 4mm 4mm; box-shadow: 0 .6mm 0 rgba(0,0,0,.12); }
+.reiter span { position: absolute; left: 8mm; bottom: 4.5mm; font: 12pt "Special Elite";
+  letter-spacing: .14em; }
+.schild { position: absolute; left: 22mm; right: 22mm; top: 30mm; background: #fbf7ee;
+  border: .5mm solid #231d17; padding: 7mm 9mm 6mm; box-shadow: 1.2mm 1.2mm 0 rgba(35,29,23,.25); }
+.schild .klein { font: 11pt "Special Elite"; letter-spacing: .3em; color: #b3261e; }
+.schild h1 { font: 400 52pt/1 "Special Elite"; margin: 2mm 0 2mm; letter-spacing: .01em; }
+.schild .unter { font: italic 15pt "Crimson Pro"; }
+.linien { position: absolute; left: 9mm; right: 9mm; bottom: 4.2mm; height: 3mm;
+  border-bottom: .3mm solid #231d17; }
+.stempel { position: absolute; right: 14mm; top: 64mm; transform: rotate(-11deg);
+  border: 1.3mm solid #b3261e; color: #b3261e; padding: 2mm 5mm; font: 17pt "Special Elite";
+  letter-spacing: .18em; opacity: .85; border-radius: 1.5mm; }
+.polaroid { position: absolute; width: 56mm; background: #fffdf8; padding: 4mm 4mm 3mm;
+  box-shadow: .8mm 1.2mm 2mm rgba(0,0,0,.25); }
+.polaroid .bild { background: #efe6d6; }
+.polaroid svg { display: block; width: 100%; height: auto; }
+.polaroid .unter { text-align: center; font: 13pt "Special Elite"; margin-top: 2mm; }
+.pin { position: absolute; left: 25mm; top: -2.5mm; width: 6mm; height: 6mm; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ff6b5e, #b3261e 60%, #7a1712);
+  box-shadow: .3mm .5mm .6mm rgba(0,0,0,.35); z-index: 3; }
+svg.faden { position: absolute; inset: 0; width: 216mm; height: 303mm; z-index: 2; pointer-events: none; }
+.fuss { position: absolute; left: 22mm; right: 22mm; bottom: 15mm; display: flex;
+  justify-content: space-between; font: 11pt "Special Elite"; letter-spacing: .12em; }
+"""
+    inhalt = (f'<div class="reiter"><span>AKTE L. 27</span></div>'
+              f'<div class="schild"><div class="klein">ERMITTLUNGSAKTE</div><h1>{TITEL}</h1>'
+              f'<div class="unter">{UNTERTITEL}</div></div>'
+              f'<div class="stempel">STRENG GEHEIM</div>'
+              + "".join(teile)
+              + f'<svg class="faden" viewBox="0 0 216 303"><polyline points="{faden}" fill="none" '
+                f'stroke="#b3261e" stroke-width=".7" stroke-opacity=".9"/></svg>'
+              + '<div class="fuss"><span>FÄLLE: 27</span><span>„OPFER“: 27</span><span>SCHULDIG: ?</span></div>')
+    return seite("entwurf_a", css, inhalt)
+
+
+# ---------------------------------------------------------------------------
+# B: Tatort von oben
+# ---------------------------------------------------------------------------
+
+def entwurf_b() -> Path:
+    plan = ["AAABBBB",
+            "AAABBBB",
+            "CCDDDBB",
+            "CCDDDEE",
+            "CCDDDEE",
+            "FFFDDEE",
+            "FFFGGGG"]
+    farben = {"A": "#f3d3cd", "B": "#f0e0ae", "C": "#cde5bf", "D": "#d3e0ee",
+              "E": "#e2d4ef", "F": "#f6dcc0", "G": "#c9d8c5"}
+    objekte = {(0, 0): "Wb", (0, 5): "Kö", (1, 1): "So", (2, 6): "Rr", (3, 0): "Sm",
+               (5, 6): "Bf", (6, 0): "Pf", (6, 4): "Ba", (5, 1): "Ti", (1, 4): "Sz", (4, 6): "Sd"}
+    n, z, rand = 7, 100, 56
+    breite = rand + n * z + 12
+    t = [f'<svg class="plan" viewBox="0 0 {breite} {breite}" xmlns="http://www.w3.org/2000/svg">']
+    for r in range(n):
+        for c in range(n):
+            t.append(f'<rect x="{rand + c * z}" y="{rand + r * z}" width="{z}" height="{z}" '
+                     f'fill="{farben[plan[r][c]]}"/>')
+    for i in range(n + 1):
+        t.append(f'<path d="M{rand + i * z} {rand}V{rand + n * z}M{rand} {rand + i * z}H{rand + n * z}" '
+                 f'stroke="{TINTE}" stroke-opacity=".22" stroke-width="1.6"/>')
+    for r in range(n):
+        for c in range(n):
+            if c + 1 < n and plan[r][c] != plan[r][c + 1]:
+                x = rand + (c + 1) * z
+                t.append(f'<path d="M{x} {rand + r * z}V{rand + (r + 1) * z}" stroke="{TINTE}" '
+                         f'stroke-width="7" stroke-linecap="round"/>')
+            if r + 1 < n and plan[r][c] != plan[r + 1][c]:
+                y = rand + (r + 1) * z
+                t.append(f'<path d="M{rand + c * z} {y}H{rand + (c + 1) * z}" stroke="{TINTE}" '
+                         f'stroke-width="7" stroke-linecap="round"/>')
+    for (r, c), k in objekte.items():
+        o = KATALOG[k]
+        if o.icon2 and k in ("So", "Ti"):
+            t.append(objekt_svg(o, rand + c * z, rand + r * z, "h"))
+        else:
+            t.append(objekt_svg(o, rand + c * z, rand + r * z, None))
+    # Kreideumriss eines Hopptimisten über drei Felder
+    t.append(f'<g transform="translate({rand + 3 * z + 8} {rand + 2 * z + 10})" fill="none" stroke="#fffdf6" '
+             f'stroke-width="7" stroke-dasharray="18 9" stroke-linecap="round" stroke-linejoin="round">'
+             '<circle cx="92" cy="40" r="34"/>'
+             '<path d="M70 70C50 82 44 120 50 160C54 190 70 205 92 205C114 205 130 190 134 160'
+             'C140 120 134 82 114 70"/>'
+             '<path d="M52 110C30 104 14 92 8 76M132 110C154 104 170 92 176 76"/>'
+             '<path d="M70 200L62 262L36 270M114 200L122 262L148 270"/></g>')
+    # Opfer-Markierung und Spurennummern
+    for nr, (r, c) in enumerate([(1, 3), (4, 1), (2, 5)], 1):
+        cx, cy = rand + c * z + 50, rand + r * z + 50
+        t.append(f'<g transform="translate({cx} {cy})"><path d="M-26 24L0 -26L26 24Z" fill="#f2c230" '
+                 f'stroke="{TINTE}" stroke-width="4" stroke-linejoin="round"/>'
+                 f'<text y="17" text-anchor="middle" font-family="Special Elite" font-size="34" '
+                 f'fill="{TINTE}">{nr}</text></g>')
+    for i in range(n):
+        t.append(f'<text x="{rand + i * z + 50}" y="40" class="koord">{"ABCDEFG"[i]}</text>')
+        t.append(f'<text x="28" y="{rand + i * z + 61}" class="koord">{i + 1}</text>')
+    t.append(f'<rect x="{rand}" y="{rand}" width="{n * z}" height="{n * z}" fill="none" '
+             f'stroke="{TINTE}" stroke-width="9"/></svg>')
+    plan_svg = "".join(t)
+    leiste = "".join(f'<div class="o">{opfer(b, f"b{i}", "#fbf7ee")}</div>' for i, b in enumerate(
+        ["hopptimist", "oliven", "ovomaltine", "oachkatzl", "osterei", "orangenpunsch"]))
+    css = """
+.umschlag { background: #fbf7ee; color: #231d17; font-family: "Crimson Pro", serif; }
+.kopf { position: absolute; left: 0; right: 0; top: 0; height: 74mm; background: #231d17;
+  color: #fbf7ee; padding: 17mm 21mm 0; }
+.kopf .klein { font: 12pt "Special Elite"; letter-spacing: .32em; color: #f2c230; }
+.kopf h1 { font: 400 58pt/1 "Special Elite"; margin: 3mm 0 0; }
+.kopf .unter { font: italic 15pt "Crimson Pro"; margin-top: 3mm; color: #e9dfcc; }
+.band { position: absolute; left: 0; right: 0; top: 74mm; height: 9mm;
+  background: repeating-linear-gradient(-45deg, #f2c230 0 7mm, #231d17 7mm 14mm); }
+.plan { position: absolute; left: 25mm; top: 96mm; width: 166mm; height: 166mm; }
+.plan .koord { font-family: "Special Elite"; font-size: 30px; fill: #231d17; text-anchor: middle; }
+.leiste { position: absolute; left: 21mm; right: 21mm; bottom: 13mm; display: flex;
+  justify-content: space-between; }
+.leiste .o { width: 22mm; height: 22mm; }
+.leiste svg { width: 100%; height: 100%; }
+"""
+    inhalt = (f'<div class="kopf"><div class="klein">TATORT · BITTE NICHT BETRETEN</div>'
+              f'<h1>{TITEL}</h1><div class="unter">{UNTERTITEL}</div></div><div class="band"></div>'
+              f'{plan_svg}<div class="leiste">{leiste}</div>')
+    return seite("entwurf_b", css, inhalt)
+
+
+# ---------------------------------------------------------------------------
+# C: Gegenüberstellung
+# ---------------------------------------------------------------------------
+
+def entwurf_c() -> Path:
+    leute = [("Leah", {"oberteil": "pullover", "oberteil_farbe": "#2f5d9e"}),
+             ("Johann", {"oberteil": "jacke", "oberteil_farbe": "#b5452f"}),
+             ("Carli", {"oberteil": "pullover", "oberteil_farbe": "#c27a54"}),
+             ("Maxi", {"oberteil": "pullover", "oberteil_farbe": "#2f6b45"}),
+             ("Lari", {"oberteil": "cardigan", "oberteil_farbe": "#8b1e3f", "oberteil_farbe2": "#efe6d4"})]
+    reihe = "".join(
+        f'<div class="v"><div class="kopfbild">{person(n, f"c{i}", "#3a332d", **k)}</div>'
+        f'<div class="tafel">{i + 1}</div></div>' for i, (n, k) in enumerate(leute))
+    skala = "".join(f'<div class="mark" style="bottom:{y}mm"><span>{h}</span></div>'
+                    for y, h in [(0, "150"), (14, "160"), (28, "170"), (42, "180"), (56, "190"), (70, "200")])
+    css = """
+.umschlag { background: #1f1b18; color: #f4ecdc; font-family: "Crimson Pro", serif; }
+.umschlag::before { content: ""; position: absolute; inset: 0; opacity: .07;
+  background: linear-gradient(#f4ecdc 1px, transparent 1px) 0 0 / 12mm 12mm,
+              linear-gradient(90deg, #f4ecdc 1px, transparent 1px) 0 0 / 12mm 12mm; }
+.titel { position: absolute; left: 21mm; right: 21mm; top: 22mm; }
+.titel .klein { font: 12pt "Special Elite"; letter-spacing: .32em; color: #e2564b; }
+.titel h1 { font: 400 112pt/.9 "Special Elite"; margin: 5mm 0 0; }
+.titel h1 span { display: block; font-size: 52pt; letter-spacing: .08em; color: #e9dfcc; }
+.titel .unter { font: italic 16pt "Crimson Pro"; margin-top: 5mm; color: #d8cdb8; }
+.wand { position: absolute; left: 0; right: 0; top: 122mm; height: 118mm; background: #e9e2d3; }
+.skala { position: absolute; left: 0; right: 0; bottom: 18mm; height: 72mm; }
+.mark { position: absolute; left: 0; right: 0; border-top: .45mm solid rgba(35,29,23,.55); }
+.mark span { position: absolute; right: 6mm; top: -5.5mm; font: 9pt "Special Elite"; color: #231d17; }
+.reihe { position: absolute; left: 12mm; right: 18mm; bottom: 8mm; display: flex;
+  justify-content: space-between; align-items: flex-end; }
+.v { width: 36mm; text-align: center; }
+.kopfbild svg { width: 36mm; height: 36mm; display: block; }
+.tafel { margin: 3mm auto 0; width: 13mm; height: 10mm; background: #231d17; color: #f4ecdc;
+  font: 15pt/10mm "Special Elite"; }
+.boden { position: absolute; left: 0; right: 0; top: 240mm; bottom: 0; background: #2a2420; }
+.frage { position: absolute; left: 21mm; right: 21mm; top: 252mm; display: flex;
+  align-items: center; justify-content: space-between; }
+.frage .wer { font: 30pt "Special Elite"; color: #e2564b; }
+.frage .opfer { display: flex; gap: 3mm; }
+.frage .opfer svg { width: 17mm; height: 17mm; }
+"""
+    opfer_reihe = "".join(opfer(b, f"co{i}", "#f4ecdc") for i, b in enumerate(
+        ["hopptimist", "ovomaltine", "oachkatzl", "obstler"]))
+    inhalt = (f'<div class="titel"><div class="klein">GEGENÜBERSTELLUNG</div>'
+              f'<h1><span>LEAHS</span>UDOKU</h1><div class="unter">{UNTERTITEL}</div></div>'
+              f'<div class="wand"><div class="skala">{skala}</div><div class="reihe">{reihe}</div></div>'
+              f'<div class="boden"></div>'
+              f'<div class="frage"><div class="wer">Wer war’s?</div><div class="opfer">{opfer_reihe}</div></div>')
+    return seite("entwurf_c", css, inhalt)
+
+
+if __name__ == "__main__":
+    for f in (entwurf_a, entwurf_b, entwurf_c):
+        print(f())
