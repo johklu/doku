@@ -59,17 +59,32 @@ def person(name: str, uid: str, hg: str, **extra) -> str:
 # ---------------------------------------------------------------------------
 
 def entwurf_a() -> Path:
-    fotos = [("hopptimist", "Hopptimist", 30, 108, -6), ("oachkatzl", "Oachkatzl", 124, 104, 5),
-             ("oliven", "Oliven", 22, 176, 4), ("schaf", "Ovca", 132, 172, -4),
-             ("opferkerze", "Opferkerze", 76, 218, -3)]
-    teile = []
-    for i, (bild, text, x, y, w) in enumerate(fotos):
-        teile.append(f'<div class="polaroid" style="left:{x}mm;top:{y}mm;transform:rotate({w}deg)">'
-                     f'<div class="bild">{opfer(bild, f"a{i}", "#efe6d6")}</div>'
-                     f'<div class="unter">****</div><div class="pin"></div></div>')
-    # roter Faden zwischen den Pins (mm-Koordinaten der Pins)
-    pins = [(x + 28, y + 3) for _, _, x, y, _ in fotos]
-    faden = " ".join(f"{x},{y}" for x, y in [pins[0], pins[1], pins[3], pins[4], pins[2], pins[0]])
+    # (Bild, Name, links mm, oben mm, Drehung, Breite mm)
+    fotos = [("hopptimist", "Hopptimist", 14, 114, -6, 46), ("oachkatzl", "Oachkatzl", 156, 112, 5, 46),
+             ("oliven", "Oliven", 8, 194, 4, 46), ("schaf", "Ovca", 162, 190, -4, 46),
+             ("opferkerze", "Opferkerze", 86, 228, -3, 46)]
+    leah = (78, 128, 2, 60)
+
+    def polaroid(svg, name, x, y, w, breite, klasse=""):
+        balken = round(8 + len(name) * 2.6, 1)
+        return (f'<div class="polaroid {klasse}" style="left:{x}mm;top:{y}mm;width:{breite}mm;'
+                f'transform:rotate({w}deg)"><div class="bild">{svg}</div>'
+                f'<div class="unter"><span class="balken" style="width:{balken}mm"></span></div>'
+                f'<div class="pin" style="left:{breite / 2 - 3}mm"></div></div>')
+
+    teile = [polaroid(opfer(bild, f"a{i}", "#efe6d6"), name, x, y, w, br)
+             for i, (bild, name, x, y, w, br) in enumerate(fotos)]
+    lx, ly, lw, lb = leah
+    teile.append(polaroid(person("Leah", "aL", "#efe6d6", oberteil="pullover", oberteil_farbe="#2f5d9e"),
+                          "Leah", lx, ly, lw, lb, "leah")
+                 + f'<div class="pin" style="left:{lx + lb / 2 - 3}mm;top:{ly + 63.5}mm"></div>')
+    # roter Faden: von Leah zu allen Opfern (zur unteren Kerze vom unteren Pin aus)
+    oben = (lx + lb / 2, ly + 0.5)
+    unten = (lx + lb / 2, ly + 66.5)
+    faeden = []
+    for i, (_, _, x, y, _, br) in enumerate(fotos):
+        start = unten if i == 4 else oben
+        faeden.append(f'<line x1="{start[0]}" y1="{start[1]}" x2="{x + br / 2}" y2="{y + 0.5}"/>')
     css = """
 .umschlag { background: #d8b878; font-family: "Crimson Pro", serif; color: #231d17; }
 .umschlag::before { content: ""; position: absolute; inset: 0;
@@ -86,16 +101,21 @@ def entwurf_a() -> Path:
 .schild .unter { font: italic 15pt "Crimson Pro"; }
 .linien { position: absolute; left: 9mm; right: 9mm; bottom: 4.2mm; height: 3mm;
   border-bottom: .3mm solid #231d17; }
-.stempel { position: absolute; right: 12mm; top: 262mm; transform: rotate(-11deg);
-  border: 1.3mm solid #b3261e; color: #b3261e; padding: 2mm 5mm; font: 17pt "Special Elite";
-  letter-spacing: .18em; opacity: .85; border-radius: 1.5mm; }
-.polaroid { position: absolute; width: 56mm; background: #fffdf8; padding: 4mm 4mm 3mm;
+.stempel { position: absolute; left: 70mm; top: 246mm; transform: rotate(-13deg); z-index: 5;
+  border: 2mm solid #b3261e; color: #b3261e; padding: 2.5mm 7mm; font: 34pt "Special Elite";
+  letter-spacing: .14em; opacity: .82; border-radius: 2mm; mix-blend-mode: multiply; white-space: nowrap; }
+.polaroid { position: absolute; background: #fffdf8; padding: 3.5mm 3.5mm 3mm;
   box-shadow: .8mm 1.2mm 2mm rgba(0,0,0,.25); }
 .polaroid .bild { background: #efe6d6; }
 .polaroid svg { display: block; width: 100%; height: auto; }
 .polaroid svg > g[clip-path] { filter: brightness(0); }   /* nur der Umriss bleibt */
-.polaroid .unter { text-align: center; font: 20pt/1 "Special Elite"; letter-spacing: .12em; margin-top: 2.5mm; height: 6mm; }
-.pin { position: absolute; left: 25mm; top: -2.5mm; width: 6mm; height: 6mm; border-radius: 50%;
+.polaroid .unter { text-align: center; margin-top: 2.5mm; height: 6mm; }
+.balken { display: inline-block; height: 4.6mm; background: #141210; transform: rotate(-1.2deg);
+  border-radius: .4mm; }
+.polaroid.leah .bild { filter: grayscale(1) contrast(.9); }
+.polaroid.leah svg > g[clip-path] { filter: none; }
+.polaroid.leah { z-index: 1; }
+.pin { position: absolute; top: -2.5mm; width: 6mm; height: 6mm; border-radius: 50%;
   background: radial-gradient(circle at 35% 35%, #ff6b5e, #b3261e 60%, #7a1712);
   box-shadow: .3mm .5mm .6mm rgba(0,0,0,.35); z-index: 3; }
 svg.faden { position: absolute; inset: 0; width: 216mm; height: 303mm; z-index: 2; pointer-events: none; }
@@ -107,8 +127,8 @@ svg.faden { position: absolute; inset: 0; width: 216mm; height: 303mm; z-index: 
               f'<div class="unter">26 ungelöste internationale Kriminalfälle</div></div>'
               f'<div class="stempel">STRENG GEHEIM</div>'
               + "".join(teile)
-              + f'<svg class="faden" viewBox="0 0 216 303"><polyline points="{faden}" fill="none" '
-                f'stroke="#b3261e" stroke-width=".7" stroke-opacity=".9"/></svg>')
+              + f'<svg class="faden" viewBox="0 0 216 303"><g stroke="#b3261e" stroke-width=".7" '
+                f'stroke-opacity=".9">{"".join(faeden)}</g></svg>')
     return seite("entwurf_a", css, inhalt)
 
 
