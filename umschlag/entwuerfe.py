@@ -51,11 +51,11 @@ def laenderstempel(text: str, kurz: str, form: str, farbe: str, uid: str) -> str
                 f'<ellipse cx="26" cy="16" rx="24.5" ry="14.5" stroke-width="1.3"/>'
                 f'<ellipse cx="26" cy="16" rx="21" ry="11" stroke-width=".6"/></g>'
                 f'<text x="26" y="14.2" {schrift} font-size="5.4" fill="{farbe}" letter-spacing=".4">{text}</text>'
-                f'<text x="26" y="21.6" {schrift} font-size="4.4" fill="{farbe}">{kurz} · EINREISE</text></svg>')
+                f'<text x="26" y="21.6" {schrift} font-size="4.4" fill="{farbe}">{kurz} · 20.12.2026</text></svg>')
     return (f'<svg viewBox="0 0 54 26" width="48mm" height="23mm"><g fill="none" stroke="{farbe}">'
             f'<rect x=".8" y=".8" width="52.4" height="24.4" rx="2.5" stroke-width="1.3"/>'
             f'<path d="M4 9.5H50M4 18.5H50" stroke-width=".6"/></g>'
-            f'<text x="27" y="7.6" {schrift} font-size="4.4" fill="{farbe}">{kurz} · EINREISE</text>'
+            f'<text x="27" y="7.6" {schrift} font-size="4.4" fill="{farbe}">{kurz}</text>'
             f'<text x="27" y="16.2" {schrift} font-size="6" fill="{farbe}" letter-spacing=".5">{text}</text>'
             f'<text x="27" y="23.4" {schrift} font-size="3.6" fill="{farbe}">20.12.2026</text></svg>')
 
@@ -85,8 +85,8 @@ def person(name: str, uid: str, hg: str, **extra) -> str:
 
 # Einreisestempel: (Land, Kürzel, Form, Farbe, links mm, oben mm, Drehung)
 LAENDER = [("DEUTSCHLAND", "D", "rund", "#2b4a8f", 52, 236, -14),
-           ("ITALIEN", "I", "eckig", "#2f6b45", 146, 266, 7),
-           ("MONTENEGRO", "MNE", "oval", "#6b3f8c", 160, 232, -9),
+           ("ITALIA", "I", "eckig", "#2f6b45", 146, 266, 7),
+           ("CRNA GORA", "MNE", "oval", "#6b3f8c", 160, 232, -9),
            ("ÖSTERREICH", "A", "rund", "#7a4a1e", 112, 3, 12),
            ("SCHWEIZ", "CH", "eckig", "#1f6f7a", 4, 172, 9)]
 
@@ -167,7 +167,7 @@ svg.faden { position: absolute; inset: 0; width: 216mm; height: 303mm; z-index: 
               + "".join(f'<div class="land" style="left:{x}mm;top:{y}mm;transform:rotate({w}deg)">'
                         f'{laenderstempel(t, k, form, farbe, f"ls{i}")}</div>'
                         for i, (t, k, form, farbe, x, y, w) in enumerate(LAENDER))
-              + '<div class="aktenzeichen">AZ: LEAH 26/2026<br>EINGANG: 20.12.2026</div>'
+              + '<div class="aktenzeichen">AZ: 26/2026<br>EINGANG: 20.12.2026</div>'
 
               + "".join(teile)
               + f'<svg class="faden" viewBox="0 0 216 303"><g stroke="#b3261e" stroke-width=".7" '
