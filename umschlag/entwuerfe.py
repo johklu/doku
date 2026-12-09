@@ -35,6 +35,31 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 """
 
 
+def laenderstempel(text: str, kurz: str, form: str, farbe: str, uid: str) -> str:
+    """Ein Einreisestempel als SVG (mm-Einheiten): rund, oval oder eckig."""
+    schrift = 'font-family="Special Elite" text-anchor="middle"'
+    if form == "rund":
+        return (f'<svg viewBox="0 0 40 40" width="34mm" height="34mm"><g fill="none" stroke="{farbe}">'
+                f'<circle cx="20" cy="20" r="18.5" stroke-width="1.3"/><circle cx="20" cy="20" r="12" stroke-width=".7"/></g>'
+                f'<defs><path id="{uid}" d="M5.5 20A14.5 14.5 0 1 1 34.5 20A14.5 14.5 0 1 1 5.5 20"/></defs>'
+                f'<text {schrift} font-size="4.6" fill="{farbe}" letter-spacing=".6">'
+                f'<textPath href="#{uid}" startOffset="25%">{text}</textPath></text>'
+                f'<text x="20" y="18.4" {schrift} font-size="7.5" fill="{farbe}">{kurz}</text>'
+                f'<text x="20" y="25" {schrift} font-size="3.4" fill="{farbe}">20.12.2026</text></svg>')
+    if form == "oval":
+        return (f'<svg viewBox="0 0 52 32" width="46mm" height="28mm"><g fill="none" stroke="{farbe}">'
+                f'<ellipse cx="26" cy="16" rx="24.5" ry="14.5" stroke-width="1.3"/>'
+                f'<ellipse cx="26" cy="16" rx="21" ry="11" stroke-width=".6"/></g>'
+                f'<text x="26" y="14.2" {schrift} font-size="5.4" fill="{farbe}" letter-spacing=".4">{text}</text>'
+                f'<text x="26" y="21.6" {schrift} font-size="4.4" fill="{farbe}">{kurz} · EINREISE</text></svg>')
+    return (f'<svg viewBox="0 0 54 26" width="48mm" height="23mm"><g fill="none" stroke="{farbe}">'
+            f'<rect x=".8" y=".8" width="52.4" height="24.4" rx="2.5" stroke-width="1.3"/>'
+            f'<path d="M4 9.5H50M4 18.5H50" stroke-width=".6"/></g>'
+            f'<text x="27" y="7.6" {schrift} font-size="4.4" fill="{farbe}">{kurz} · EINREISE</text>'
+            f'<text x="27" y="16.2" {schrift} font-size="6" fill="{farbe}" letter-spacing=".5">{text}</text>'
+            f'<text x="27" y="23.4" {schrift} font-size="3.6" fill="{farbe}">20.12.2026</text></svg>')
+
+
 def seite(name: str, css: str, inhalt: str) -> Path:
     html = (f'<!doctype html><html lang="de"><head><meta charset="utf-8"><title>{TITEL}</title>'
             f"<style>{_font_faces()}{GRUND_CSS}{css}</style></head>"
@@ -57,6 +82,14 @@ def person(name: str, uid: str, hg: str, **extra) -> str:
 # ---------------------------------------------------------------------------
 # A: Ermittlungsakte
 # ---------------------------------------------------------------------------
+
+# Einreisestempel: (Land, Kürzel, Form, Farbe, links mm, oben mm, Drehung)
+LAENDER = [("DEUTSCHLAND", "D", "rund", "#2b4a8f", 52, 236, -14),
+           ("ITALIEN", "I", "eckig", "#2f6b45", 146, 266, 7),
+           ("MONTENEGRO", "MNE", "oval", "#6b3f8c", 160, 232, -9),
+           ("ÖSTERREICH", "A", "rund", "#7a4a1e", 112, 3, 12),
+           ("SCHWEIZ", "CH", "eckig", "#1f6f7a", 4, 172, 9)]
+
 
 def entwurf_a() -> Path:
     # (Bild, Name, links mm, oben mm, Drehung, Breite mm)
@@ -101,6 +134,11 @@ def entwurf_a() -> Path:
 .schild .unter { font: italic 15pt "Crimson Pro"; }
 .linien { position: absolute; left: 9mm; right: 9mm; bottom: 4.2mm; height: 3mm;
   border-bottom: .3mm solid #231d17; }
+.land { position: absolute; z-index: 4; opacity: .8; mix-blend-mode: multiply; }
+.land svg { display: block; }
+.aktenzeichen { position: absolute; left: 14mm; top: 276mm; z-index: 3; background: #fbf7ee;
+  border: .4mm solid #231d17; padding: 2mm 4mm; font: 11pt/1.45 "Special Elite"; letter-spacing: .08em;
+  transform: rotate(-1.5deg); box-shadow: .8mm .8mm 0 rgba(35,29,23,.2); }
 .stempel { position: absolute; right: 3mm; top: 33mm; transform: rotate(-11deg); z-index: 5;
   border: 2mm solid #b3261e; color: #b3261e; padding: 2.5mm 7mm; font: 34pt "Special Elite";
   letter-spacing: .14em; opacity: .82; border-radius: 2mm; mix-blend-mode: multiply; white-space: nowrap; }
@@ -126,6 +164,11 @@ svg.faden { position: absolute; inset: 0; width: 216mm; height: 303mm; z-index: 
               f'<div class="schild"><div class="klein">ERMITTLUNGSAKTE</div><h1><span>LEAHS</span><span>WEIHNACHTS-UDOKU</span></h1>'
               f'<div class="unter">26 ungelöste internationale Kriminalfälle</div></div>'
               f'<div class="stempel">STRENG GEHEIM</div>'
+              + "".join(f'<div class="land" style="left:{x}mm;top:{y}mm;transform:rotate({w}deg)">'
+                        f'{laenderstempel(t, k, form, farbe, f"ls{i}")}</div>'
+                        for i, (t, k, form, farbe, x, y, w) in enumerate(LAENDER))
+              + '<div class="aktenzeichen">AZ: LEAH 26/2026<br>EINGANG: 20.12.2026</div>'
+
               + "".join(teile)
               + f'<svg class="faden" viewBox="0 0 216 303"><g stroke="#b3261e" stroke-width=".7" '
                 f'stroke-opacity=".9">{"".join(faeden)}</g></svg>')
