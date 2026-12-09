@@ -101,7 +101,7 @@ def entwurf_a() -> Path:
 .schild .unter { font: italic 15pt "Crimson Pro"; }
 .linien { position: absolute; left: 9mm; right: 9mm; bottom: 4.2mm; height: 3mm;
   border-bottom: .3mm solid #231d17; }
-.stempel { position: absolute; left: 70mm; top: 246mm; transform: rotate(-13deg); z-index: 5;
+.stempel { position: absolute; right: 3mm; top: 33mm; transform: rotate(-11deg); z-index: 5;
   border: 2mm solid #b3261e; color: #b3261e; padding: 2.5mm 7mm; font: 34pt "Special Elite";
   letter-spacing: .14em; opacity: .82; border-radius: 2mm; mix-blend-mode: multiply; white-space: nowrap; }
 .polaroid { position: absolute; background: #fffdf8; padding: 3.5mm 3.5mm 3mm;
