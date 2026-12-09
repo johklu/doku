@@ -313,7 +313,97 @@ def entwurf_c() -> Path:
               f'<div class="frage"><div class="wer">Wer war’s?</div><div class="opfer">{opfer_reihe}</div></div>')
     return seite("entwurf_c", css, inhalt)
 
+# ---------------------------------------------------------------------------
+# Rückseite: Lagekarte (zu Entwurf A)
+# ---------------------------------------------------------------------------
+
+# Ort: (Beschriftung, Versatz x, Versatz y, Drehung) relativ zum Pin, in mm
+ORTE = {"koeln": ("KÖLN", -27, 7, -3), "berlin": ("BERLIN", 5, -11, 2),
+        "wien": ("WIEN", 6, 2, -2), "graubuenden": ("GRAUBÜNDEN", -40, 6, 3),
+        "suedtirol": ("SÜDTIROL", -6, 7, -2), "montenegro": ("MONTENEGRO", -12, 8, 2)}
+
+
+def rueckseite() -> Path:
+    import json
+    k = json.loads((WURZEL / "umschlag" / "europa.json").read_text(encoding="utf-8"))
+    B, H = k["breite"], k["hoehe"]
+    kx, ky = k["orte"]["koeln"]
+    faeden, pins, schilder = [], [], []
+    for name, (x, y) in k["orte"].items():
+        if name != "koeln":
+            # leicht durchhängender Faden
+            mx, my = (x + kx) / 2, (y + ky) / 2 + 0.07 * abs(x - kx) + 4
+            faeden.append(f'<path d="M{x} {y}Q{mx:.2f} {my:.2f} {kx} {ky}"/>')
+        r = 3.2 if name == "koeln" else 2.3
+        pins.append(f'<circle class="pin-schatten" cx="{x + .5}" cy="{y + .8}" r="{r}"/>'
+                    f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#pinv)"/>')
+        text, dx, dy, w = ORTE[name]
+        schilder.append(f'<div class="ort{" ziel" if name == "koeln" else ""}" '
+                        f'style="left:{x + dx}mm;top:{y + dy}mm;transform:rotate({w}deg)">{text}</div>')
+    kreis = (f'<ellipse cx="{kx}" cy="{ky}" rx="9" ry="7.5" fill="none" stroke="#b3261e" '
+             f'stroke-width=".9" transform="rotate(-12 {kx} {ky})" stroke-dasharray="40 2 9 1.5"/>')
+    karte = (f'<svg class="karte" viewBox="0 0 {B} {H}" width="{B}mm" height="{H}mm">'
+             f'<defs><radialGradient id="pinv" cx=".35" cy=".35" r=".7">'
+             f'<stop offset="0" stop-color="#ff6b5e"/><stop offset=".6" stop-color="#b3261e"/>'
+             f'<stop offset="1" stop-color="#7a1712"/></radialGradient>'
+             f'<pattern id="wellen" width="6" height="3" patternUnits="userSpaceOnUse">'
+             f'<path d="M0 1.5q1.5-1 3 0t3 0" fill="none" stroke="#7c9497" stroke-width=".18" '
+             f'stroke-opacity=".5"/></pattern></defs>'
+             f'<rect width="{B}" height="{H}" fill="#cbd8d3"/><rect width="{B}" height="{H}" fill="url(#wellen)"/>'
+             f'<path d="{k["raster"]}" fill="none" stroke="#5d6b6a" stroke-width=".2" stroke-opacity=".35" '
+             f'stroke-dasharray="1.2 1"/>'
+             f'<path d="{k["land"]}" fill="#f1e8d2" stroke="#6b5d4b" stroke-width=".3"/>'
+             f'<path d="{k["besucht"]}" fill="#e6cf9a" stroke="#6b5d4b" stroke-width=".3"/>'
+             f'<path d="{k["grenzen"]}" fill="none" stroke="#6b5d4b" stroke-width=".35" '
+             f'stroke-dasharray="1.6 .8"/>'
+             f'{kreis}'
+             f'<g fill="none" stroke="#b3261e" stroke-width=".7" stroke-linecap="round">{"".join(faeden)}</g>'
+             f'<g>{"".join(pins)}</g></svg>')
+    css = """
+.umschlag { background: #d8b878; font-family: "Crimson Pro", serif; color: #231d17; }
+.umschlag::before { content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 2px, transparent 2px 7px); }
+.reiter { position: absolute; right: 22mm; top: -6mm; width: 74mm; height: 22mm; background: #ceac6a;
+  border-radius: 0 0 4mm 4mm; box-shadow: 0 .6mm 0 rgba(0,0,0,.12); }
+.reiter span { position: absolute; left: 8mm; bottom: 4.5mm; font: 12pt "Special Elite"; letter-spacing: .14em; }
+.blatt { position: absolute; left: 16mm; top: 30mm; width: 184mm; background: #fbf7ee;
+  border: .4mm solid #231d17; padding: 5mm 6mm 6mm; transform: rotate(-1.2deg);
+  box-shadow: 1.2mm 1.4mm 0 rgba(35,29,23,.22); }
+.kopf { display: flex; justify-content: space-between; align-items: baseline;
+  font: 11pt "Special Elite"; letter-spacing: .18em; border-bottom: .3mm solid #231d17;
+  padding-bottom: 2mm; margin-bottom: 4mm; }
+.kopf b { font-weight: 400; color: #b3261e; letter-spacing: .3em; }
+.kartenrahmen { position: relative; width: 172mm; height: 196mm; border: .35mm solid #231d17; overflow: hidden; }
+.karte { display: block; }
+.pin-schatten { fill: rgba(0,0,0,.28); }
+.ort { position: absolute; background: #fffdf8; border: .3mm solid #231d17; padding: .6mm 2mm .3mm;
+  font: 9pt "Special Elite"; letter-spacing: .12em; white-space: nowrap;
+  box-shadow: .4mm .5mm 0 rgba(35,29,23,.25); }
+.ort.ziel { background: #b3261e; color: #fffdf8; border-color: #7a1712; font-size: 11pt; }
+.klammer { position: absolute; left: 30mm; top: -9mm; width: 9mm; height: 26mm; z-index: 3;
+  border: 1.1mm solid #8d8f93; border-radius: 4.5mm; border-bottom-color: #8d8f93; }
+.klammer::after { content: ""; position: absolute; left: 1.2mm; right: 1.2mm; top: 3mm; height: 14mm;
+  border: 1.1mm solid #a9abaf; border-top: none; border-radius: 0 0 3mm 3mm; }
+.vermerk { position: absolute; right: 18mm; top: 262mm; background: #fbf7ee; border: .4mm solid #231d17;
+  padding: 3mm 5mm; font: 13pt/1.4 "Special Elite"; letter-spacing: .06em; transform: rotate(1.8deg);
+  box-shadow: .8mm .8mm 0 rgba(35,29,23,.2); }
+.aktenzeichen { position: absolute; left: 14mm; top: 276mm; background: #fbf7ee;
+  border: .4mm solid #231d17; padding: 2mm 4mm; font: 11pt/1.45 "Special Elite"; letter-spacing: .08em;
+  transform: rotate(-1.5deg); box-shadow: .8mm .8mm 0 rgba(35,29,23,.2); }
+.vertraulich { position: absolute; left: 112mm; top: 238mm; transform: rotate(-9deg); z-index: 5;
+  border: 1.2mm solid #b3261e; color: #b3261e; padding: 1.5mm 4mm; font: 17pt "Special Elite";
+  letter-spacing: .14em; border-radius: 1.5mm; white-space: nowrap; }
+"""
+    inhalt = ('<div class="reiter"><span>AKTE L. 26</span></div>'
+              '<div class="blatt"><div class="klammer"></div>'
+              '<div class="kopf"><span>ANLAGE 1</span><b>LAGEKARTE</b><span>BLATT 1/1</span></div>'
+              f'<div class="kartenrahmen">{karte}{"".join(schilder)}</div></div>'
+              '<div class="vertraulich">VERTRAULICH</div>'
+              '<div class="vermerk">Alle Spuren führen nach Köln.</div>'
+              '<div class="aktenzeichen">AZ: 26/2026<br>EINGANG: 20.12.2026</div>')
+    return seite("rueckseite", css, inhalt)
+
 
 if __name__ == "__main__":
-    for f in (entwurf_a, entwurf_b, entwurf_c):
+    for f in (entwurf_a, entwurf_b, entwurf_c, rueckseite):
         print(f())
