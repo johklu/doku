@@ -1,7 +1,7 @@
-# Fall 23: Schabernack im Skigebiet (aus der Grundriss-Werkstatt)
+# Fall 25: Schabernack im Skigebiet (aus der Grundriss-Werkstatt)
 # Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
 
-nummer = 23
+nummer = 25
 titel = "Schabernack im Skigebiet"
 ort = "Alta Badia"
 schwierigkeit = "mittel"

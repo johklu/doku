@@ -1,7 +1,7 @@
-"""Fall 25, Im Prater blüh'n wieder die Bäume: von Hand entworfen (Karte, Aufstellung, Hinweise, Lösungsweg).
+"""Fall 23, Im Prater blüh'n wieder die Bäume: von Hand entworfen (Karte, Aufstellung, Hinweise, Lösungsweg).
 
-Aufruf:  python3 entwuerfe/25_prater.py              (prüfen)
-         python3 entwuerfe/25_prater.py --speichern  (einfrieren -> faelle/25_prater.raetsel.json)
+Aufruf:  python3 entwuerfe/23_prater.py              (prüfen)
+         python3 entwuerfe/23_prater.py --speichern  (einfrieren -> faelle/23_prater.raetsel.json)
 """
 import sys
 from pathlib import Path
@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from werkzeug import H, friere_ein, lade_fall, pruefe  # noqa: E402
 
-FALL = Path(__file__).resolve().parent.parent / "faelle" / "25_prater.toml"
+FALL = Path(__file__).resolve().parent.parent / "faelle" / "23_prater.toml"
 f = lade_fall(FALL)
 La, Mc, Le, Jo, Ha, Mo, Fl, Se, Ma, Op = range(10)
 

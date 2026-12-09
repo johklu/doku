@@ -1,7 +1,7 @@
-"""Fall 23, Schabernack im Skigebiet: von Hand entworfen (Aufstellung, Hinweise, Lösungsweg).
+"""Fall 25, Schabernack im Skigebiet: von Hand entworfen (Aufstellung, Hinweise, Lösungsweg).
 
-Aufruf:  python3 entwuerfe/23_altabadia.py              (prüfen)
-         python3 entwuerfe/23_altabadia.py --speichern  (einfrieren -> faelle/23_altabadia.raetsel.json)
+Aufruf:  python3 entwuerfe/25_altabadia.py              (prüfen)
+         python3 entwuerfe/25_altabadia.py --speichern  (einfrieren -> faelle/25_altabadia.raetsel.json)
 """
 import sys
 from pathlib import Path
@@ -9,7 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from werkzeug import H, friere_ein, lade_fall, pruefe  # noqa: E402
 
-FALL = Path(__file__).resolve().parent.parent / "faelle" / "23_altabadia.toml"
+FALL = Path(__file__).resolve().parent.parent / "faelle" / "25_altabadia.toml"
 f = lade_fall(FALL)
 Ru, Da, Mo, Ju, Br, Le, Ca, Ra, Or = range(9)
 
