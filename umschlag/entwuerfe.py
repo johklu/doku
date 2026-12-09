@@ -389,9 +389,6 @@ def rueckseite() -> Path:
   border: 1.1mm solid #8d8f93; border-radius: 4.5mm; border-bottom-color: #8d8f93; }
 .klammer::after { content: ""; position: absolute; left: 1.2mm; right: 1.2mm; top: 3mm; height: 14mm;
   border: 1.1mm solid #a9abaf; border-top: none; border-radius: 0 0 3mm 3mm; }
-.vermerk { position: absolute; right: 18mm; top: 262mm; background: #fbf7ee; border: .4mm solid #231d17;
-  padding: 3mm 5mm; font: 13pt/1.4 "Special Elite"; letter-spacing: .06em; transform: rotate(1.8deg);
-  box-shadow: .8mm .8mm 0 rgba(35,29,23,.2); }
 .aktenzeichen { position: absolute; left: 14mm; top: 276mm; background: #fbf7ee;
   border: .4mm solid #231d17; padding: 2mm 4mm; font: 11pt/1.45 "Special Elite"; letter-spacing: .08em;
   transform: rotate(-1.5deg); box-shadow: .8mm .8mm 0 rgba(35,29,23,.2); }
@@ -404,7 +401,6 @@ def rueckseite() -> Path:
               '<div class="kopf"><span>ANLAGE 1</span><b>LAGEKARTE</b><span>BLATT 1/1</span></div>'
               f'<div class="kartenrahmen">{karte}{"".join(schilder)}</div></div>'
               '<div class="vertraulich">VERTRAULICH</div>'
-              '<div class="vermerk">Alle Spuren führen nach Köln und Wien.</div>'
               '<div class="aktenzeichen">AZ: 26/2026<br>EINGANG: 20.12.2026</div>')
     return seite("rueckseite", css, inhalt)
 
