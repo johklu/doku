@@ -114,7 +114,7 @@ aussehen = { haare = "blond", frisur = "zopf", oberteil = "jacke", oberteil_farb
 name = "Blumenverkäuferin"
 kurz = "Bl"
 bereich = "V"
-aussehen = { haare = "rotbraun", frisur = "lang", oberteil = "cardigan", oberteil_farbe = "#c2547a", oberteil_farbe2 = "#efe6d4", extras = ["halstuch:#3f7d4e"] }
+aussehen = { haare = "rotbraun", frisur = "locken_kinn", oberteil = "cardigan", oberteil_farbe = "#c2547a", oberteil_farbe2 = "#efe6d4", extras = ["halstuch:#3f7d4e"] }
 
 [[personen]]
 name = "Käseverkäufer"
