@@ -1,0 +1,36 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Leahs Udoku</title><style>@font-face { font-family: "Special Elite"; src: url("file:///home/user/doku/schriften/SpecialElite-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Crimson Pro"; src: url("file:///home/user/doku/schriften/CrimsonPro-Regular.ttf"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Crimson Pro"; src: url("file:///home/user/doku/schriften/CrimsonPro-SemiBold.ttf"); font-weight: 600; font-style: normal; }
+@font-face { font-family: "Crimson Pro"; src: url("file:///home/user/doku/schriften/CrimsonPro-Italic.ttf"); font-weight: 400; font-style: italic; }
+@page { size: 216mm 303mm; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.umschlag { width: 216mm; height: 303mm; position: relative; overflow: hidden; }
+.portraet .l { stroke: #231d17; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.portraet .brille rect, .portraet .brille path { stroke: #1d1d1d; stroke-width: 1.8; }
+.obj path, .obj rect, .obj circle { fill: none; stroke: #231d17; stroke-width: 5;
+  stroke-linejoin: round; stroke-linecap: round; }
+.obj .f { fill: #ffffff; fill-opacity: .85; }
+.obj .k { fill: #231d17; fill-opacity: .85; }
+.obj .w { stroke: #f4efe6; stroke-width: 4; fill: none; }
+.obj .n { stroke-width: 2.4; stroke-opacity: .8; }
+
+@page { size: 432.0mm 303mm; margin: 0; }
+.umschlag { width: 432.0mm; }
+.teil { position: absolute; top: 0; height: 303mm; overflow: hidden; }
+.teil iframe { position: absolute; top: 0; width: 216mm; height: 303mm; border: 0; }
+.ruecken { position: absolute; left: 213mm; top: 0; width: 6.0mm; height: 303mm; overflow: hidden;
+  background: #c9a663; box-shadow: inset .25mm 0 0 rgba(35,29,23,.25), inset -.25mm 0 0 rgba(35,29,23,.25); }
+.ruecken .spalte { position: absolute; left: 50%; top: 50%; width: 297mm; height: 6.0mm;
+  transform: translate(-50%, -50%) rotate(90deg); display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-family: "Special Elite"; color: #231d17; }
+.ruecken .akte { justify-self: start; margin-left: 16mm; font-size: 7.5pt; letter-spacing: .16em; white-space: nowrap; }
+.ruecken .schild { background: #fbf7ee; border: .3mm solid #231d17;
+  height: 4.8mm; padding: 0 4mm; display: flex; align-items: center;
+  font-size: 9.5pt; letter-spacing: .12em; white-space: nowrap; }
+.ruecken .rot { justify-self: end; margin-right: 16mm; border: .35mm solid #b3261e; color: #b3261e;
+  height: 4.2mm; padding: 0 2.2mm; display: flex; align-items: center;
+  font-size: 6.5pt; letter-spacing: .16em; border-radius: .6mm; white-space: nowrap; }
+</style></head><body><div class="umschlag"><div class="teil" style="left:0;width:213mm"><iframe src="rueckseite.html"></iframe></div><div class="ruecken"><div class="spalte"><span class="akte">AKTE L. 26</span><span class="schild">LEAHS WEIHNACHTS-UDOKU</span><span class="rot">STRENG GEHEIM</span></div></div><div class="teil" style="left:219.0mm;width:213mm"><iframe src="entwurf_a.html" style="left:-3mm"></iframe></div></div></body></html>

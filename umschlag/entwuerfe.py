@@ -404,7 +404,46 @@ def rueckseite() -> Path:
               '<div class="aktenzeichen">AZ: 26/2026<br>EINGANG: 20.12.2026</div>')
     return seite("rueckseite", css, inhalt)
 
+# ---------------------------------------------------------------------------
+# Buchrücken und kompletter Umschlag (Rückseite | Rücken | Vorderseite)
+# ---------------------------------------------------------------------------
+
+# Rückenbreite in mm: hängt von Seitenzahl, Papier und Bindung ab. Die Druckerei
+# nennt den genauen Wert, dann hier eintragen und neu erzeugen.
+RUECKEN_MM = 6.0
+
+
+def umschlag_komplett() -> Path:
+    r = RUECKEN_MM
+    breite = 213 + r + 213          # Beschnitt nur außen, nicht am Rücken
+    css = f"""
+@page {{ size: {breite}mm 303mm; margin: 0; }}
+.umschlag {{ width: {breite}mm; }}
+.teil {{ position: absolute; top: 0; height: 303mm; overflow: hidden; }}
+.teil iframe {{ position: absolute; top: 0; width: 216mm; height: 303mm; border: 0; }}
+.ruecken {{ position: absolute; left: 213mm; top: 0; width: {r}mm; height: 303mm; overflow: hidden;
+  background: #c9a663; box-shadow: inset .25mm 0 0 rgba(35,29,23,.25), inset -.25mm 0 0 rgba(35,29,23,.25); }}
+.ruecken .spalte {{ position: absolute; left: 50%; top: 50%; width: 297mm; height: {r}mm;
+  transform: translate(-50%, -50%) rotate(90deg); display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-family: "Special Elite"; color: #231d17; }}
+.ruecken .akte {{ justify-self: start; margin-left: 16mm; font-size: 7.5pt; letter-spacing: .16em; white-space: nowrap; }}
+.ruecken .schild {{ background: #fbf7ee; border: .3mm solid #231d17;
+  height: {min(r - 1.2, 4.8):.1f}mm; padding: 0 4mm; display: flex; align-items: center;
+  font-size: {min(9.5, (r - 1.6) * 2.6):.1f}pt; letter-spacing: .12em; white-space: nowrap; }}
+.ruecken .rot {{ justify-self: end; margin-right: 16mm; border: .35mm solid #b3261e; color: #b3261e;
+  height: {min(r - 1.6, 4.2):.1f}mm; padding: 0 2.2mm; display: flex; align-items: center;
+  font-size: 6.5pt; letter-spacing: .16em; border-radius: .6mm; white-space: nowrap; }}
+"""
+    inhalt = (f'<div class="teil" style="left:0;width:213mm"><iframe src="rueckseite.html"></iframe></div>'
+              f'<div class="ruecken"><div class="spalte"><span class="akte">AKTE L. 26</span>'
+              f'<span class="schild">LEAHS WEIHNACHTS-UDOKU</span><span class="rot">STRENG GEHEIM</span>'
+              f'</div></div>'
+              f'<div class="teil" style="left:{213 + r}mm;width:213mm">'
+              f'<iframe src="entwurf_a.html" style="left:-3mm"></iframe></div>')
+    return seite("umschlag_komplett", css, inhalt)
+
 
 if __name__ == "__main__":
-    for f in (entwurf_a, entwurf_b, entwurf_c, rueckseite):
+    for f in (entwurf_a, entwurf_b, entwurf_c, rueckseite, umschlag_komplett):
         print(f())
