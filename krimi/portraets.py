@@ -1163,12 +1163,13 @@ def _bild_ottakringer(uid: str) -> str:
             + f'<circle cx="50" cy="72.2" r="5.9" fill="none" stroke="{tinte}" stroke-width="3.3"/>')
 
 
-def _bild_hund(uid: str) -> str:
-    """Kleiner Golden Retriever: Kopf mit Schlappohren, Schnauze, Nase, rotes Halsband."""
-    fell, dunkel, hell, nase = "#e3a94e", "#c4872f", "#f5d595", "#1d1b18"
+def _bild_hund(uid: str, fell: str = "#e3a94e", dunkel: str = "#c4872f", hell: str = "#f5d595",
+               halsband: str = "#d7322b") -> str:
+    """Kleiner Hund: Kopf mit Schlappohren, Schnauze, Nase, Halsband (Farben wählbar)."""
+    nase = "#1d1b18"
     return (_pfad("M14 104C16 82 31 71 50 71C69 71 84 82 86 104Z", fell)
             + _pfad("M37 104C37 90 43 82 50 82C57 82 63 90 63 104Z", hell, linie=False)
-            + _pfad("M31.5 70.5C41 76.5 59 76.5 68.5 70.5L67.8 77C58 83 42 83 32.2 77Z", "#d7322b")
+            + _pfad("M31.5 70.5C41 76.5 59 76.5 68.5 70.5L67.8 77C58 83 42 83 32.2 77Z", halsband)
             + '<circle cx="50" cy="82.4" r="3.4" fill="#f2c14e" class="l"/>'
             + _pfad("M50 20C34.5 20 27 32 27 45.5C27 59 36 69.5 50 69.5C64 69.5 73 59 73 45.5"
                     "C73 32 65.5 20 50 20Z", fell)
@@ -1185,6 +1186,78 @@ def _bild_hund(uid: str) -> str:
               f'C51.8 60.6 54.8 60.8 56.4 58.6" fill="none" stroke="{nase}" stroke-width="1.5" '
               f'stroke-linecap="round"/>'
             + _pfad("M47.4 59.6C47.4 64.4 52.6 64.4 52.6 59.6C51 60.6 49 60.6 47.4 59.6Z", "#ef8a9a"))
+
+
+def _bild_hund_schwarz(uid: str) -> str:
+    """Schwarzer Hund mit grauer Schnauze und blauem Halsband."""
+    return _bild_hund(uid, fell="#2f2c2b", dunkel="#191716", hell="#6e6762", halsband="#2f6fb5")
+
+
+def _bild_hund_beige(uid: str) -> str:
+    """Hell-beiger Hund mit rotem Halsband."""
+    return _bild_hund(uid, fell="#ead9b8", dunkel="#cdb68c", hell="#faf3e2", halsband="#c0392b")
+
+
+def _bild_kuh(uid: str) -> str:
+    """Kuh: weißer Kopf mit schwarzen Flecken, Hörnern, Schlappohren, rosa Maul, Glocke."""
+    weiss, schwarz, rosa, horn = "#f8f5ef", "#262322", "#f2b3b5", "#efe3c4"
+    hals = (_pfad("M14 104C16 84 31 74 50 74C69 74 84 84 86 104Z", weiss)
+            + _pfad("M60 76C70 78 80 85 84 96C76 99 66 95 62 88C59 84 58 79 60 76Z", schwarz, linie=False)
+            + _pfad("M31 75C40 80 60 80 69 75L68.4 80.4C59 85.4 41 85.4 31.6 80.4Z", "#8a4f2a")
+            + _pfad("M44.4 82C44.4 79 55.6 79 55.6 82L57.4 93C57.4 95 42.6 95 42.6 93Z", "#e9b93d")
+            + '<circle cx="50" cy="95.4" r="2" fill="#7a5a20" class="l"/>')
+    hoerner = (_pfad("M36 31C31 29 26.5 24 26.2 16.6C29.6 21.4 34 23.2 39.4 24.4Z", horn)
+               + _pfad("M64 31C69 29 73.5 24 73.8 16.6C70.4 21.4 66 23.2 60.6 24.4Z", horn))
+    ohren = (_pfad("M33 38C25 35 15.5 36.5 12.8 41.6C16.8 46.6 26 47 33.4 44.6Z", weiss)
+             + _pfad("M67 38C75 35 84.5 36.5 87.2 41.6C83.2 46.6 74 47 66.6 44.6Z", schwarz)
+             + _pfad("M30 40C25 39.2 19.6 40 17.4 41.8C20.4 43.8 25.6 44 30.2 43Z", rosa, linie=False))
+    kopf = _pfad("M50 22C38 22 31.5 29 31.5 40C31.5 50 34 56 35 62L65 62C66 56 68.5 50 68.5 40"
+                 "C68.5 29 62 22 50 22Z", weiss)
+    fleck = (_pfad("M54 23C61 23.4 67.6 28 68.4 37C68.6 42 66.6 47.6 63 49.6C58.6 51.6 55.4 47 56.6 42.4"
+                   "C57.6 38.6 53.6 36.4 52.2 32.6C50.8 28.6 51.4 24.4 54 23Z", schwarz, linie=False)
+             + _pfad("M50 22C47 22 44.6 22.4 42.6 23.4C45.4 26.4 49 26.6 52 24.6Z", schwarz, linie=False)
+             + _pfad("M50 22C38 22 31.5 29 31.5 40C31.5 50 34 56 35 62L65 62C66 56 68.5 50 68.5 40"
+                     "C68.5 29 62 22 50 22Z", "none"))
+    augen = ('<ellipse cx="41.4" cy="44" rx="2.6" ry="3" fill="#1d1b18"/>'
+             '<ellipse cx="58.6" cy="44" rx="3.8" ry="4.2" fill="#f8f5ef"/>'
+             '<ellipse cx="58.6" cy="44" rx="2.6" ry="3" fill="#1d1b18"/>'
+             '<circle cx="42.2" cy="43" r=".9" fill="#ffffff"/><circle cx="59.4" cy="43" r=".9" fill="#ffffff"/>')
+    maul = (_pfad("M33 63C33 55.6 40 53.6 50 53.6C60 53.6 67 55.6 67 63C67 71.4 59.6 76 50 76"
+                  "C40.4 76 33 71.4 33 63Z", rosa)
+            + '<ellipse cx="43.4" cy="62.4" rx="2.6" ry="3.6" fill="#a8565c" transform="rotate(-14 43.4 62.4)"/>'
+            + '<ellipse cx="56.6" cy="62.4" rx="2.6" ry="3.6" fill="#a8565c" transform="rotate(14 56.6 62.4)"/>'
+            + '<path d="M43.6 70.4C47.6 72.4 52.4 72.4 56.4 70.4" fill="none" stroke="#a8565c" '
+              'stroke-width="1.4" stroke-linecap="round"/>')
+    schopf = "".join(f'<circle cx="{x}" cy="{y}" r="3.4" fill="{weiss}" class="l"/>'
+                     for x, y in [(44.6, 24.4), (50, 22.6), (55.4, 24.4)])
+    return hals + hoerner + ohren + kopf + fleck + schopf + augen + maul
+
+
+def _bild_schaf(uid: str) -> str:
+    """Schaf: wolliger Körper und Lockenkappe, helles Gesicht mit seitlichen Ohren."""
+    wolle, schatten, gesicht, ohr = "#fbf8f1", "#e4ddcf", "#ecdcc4", "#d9c2a2"
+    koerper = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{wolle}" class="l"/>'
+                      for x, y, r in [(18, 96, 11), (30, 86, 11), (44, 81, 11), (56, 81, 11),
+                                      (70, 86, 11), (82, 96, 11), (50, 96, 14), (32, 100, 11),
+                                      (68, 100, 11)])
+    koerper += _pfad("M22 104C24 92 34 86 50 86C66 86 76 92 78 104Z", wolle, linie=False)
+    ohren = (_pfad("M35 44C28 40.6 19 41.4 15.6 45.4C19.4 50.6 28.4 51.6 35.4 49Z", ohr)
+             + _pfad("M65 44C72 40.6 81 41.4 84.4 45.4C80.6 50.6 71.6 51.6 64.6 49Z", ohr)
+             + _pfad("M32 45.4C27 44.4 21.6 45 19.8 46.2C22.4 48.4 27.4 48.8 32 48Z", "#f0b9b4", linie=False))
+    kopf = _pfad("M50 30C40 30 34.6 37 34.6 47C34.6 59 41 74 50 74C59 74 65.4 59 65.4 47"
+                 "C65.4 37 60 30 50 30Z", gesicht)
+    kappe = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{wolle}" class="l"/>'
+                    for x, y, r in [(36.4, 36, 6.4), (41, 28.4, 6.8), (50, 25, 7.2), (59, 28.4, 6.8),
+                                    (63.6, 36, 6.4), (45.4, 35.4, 5.6), (54.6, 35.4, 5.6)])
+    augen = ('<ellipse cx="43" cy="50" rx="2.4" ry="2.9" fill="#1d1b18"/>'
+             '<ellipse cx="57" cy="50" rx="2.4" ry="2.9" fill="#1d1b18"/>'
+             '<circle cx="43.8" cy="49" r=".9" fill="#ffffff"/><circle cx="57.8" cy="49" r=".9" fill="#ffffff"/>')
+    nase = (_pfad("M46 61C46 59 54 59 54 61C54 63 51.6 64.6 50 64.6C48.4 64.6 46 63 46 61Z", "#8c5a4a")
+            + '<path d="M50 64.6L50 67.4M50 67.4C48.4 69.4 46.2 69.4 45 68M50 67.4C51.6 69.4 53.8 69.4 55 68" '
+              'fill="none" stroke="#8c5a4a" stroke-width="1.4" stroke-linecap="round"/>')
+    flocke = _pfad("M80 22C83 19 88 20 88.6 24C91.4 24.6 91.4 29 88.4 29.6C87.6 32.6 82.6 32.6 82 29.6"
+                   "C78.6 29.4 77.6 24.4 80 22Z", wolle, extra=' transform="translate(-9 5)"')
+    return koerper + ohren + kopf + kappe + augen + nase + flocke
 
 
 def _bild_oregano(uid: str) -> str:
@@ -1611,7 +1684,9 @@ BILDER = {"oliven": _bild_oliven, "objektiv": _bild_objektiv, "ovomaltine": _bil
           "lupe": _bild_lupe, "osterei": _bild_osterei,
           "origami": _bild_origami, "weste": _bild_weste,
           "oachkatzl": _bild_oachkatzl, "opferkerze": _bild_opferkerze,
-          "orangenpunsch": _bild_orangenpunsch, "orangen": _bild_orangen}
+          "orangenpunsch": _bild_orangenpunsch, "orangen": _bild_orangen,
+          "hund_schwarz": _bild_hund_schwarz, "hund_beige": _bild_hund_beige,
+          "kuh": _bild_kuh, "schaf": _bild_schaf}
 
 
 # ---------------------------------------------------------------------------

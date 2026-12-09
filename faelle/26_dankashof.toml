@@ -1,0 +1,107 @@
+# Fall 26: War das so geWOLLt? (aus der Grundriss-Werkstatt)
+# Achtung TOML: alle einfachen Einträge müssen VOR der ersten [Tabelle] stehen.
+
+nummer = 26
+titel = "War das so geWOLLt?"
+ort = "Dankas Hof"
+schwierigkeit = "mittel"
+seed = 1
+
+frage = "Wer hat das Schaf (Ovca) auf den Hof gebracht?"
+tat = "hat das Schaf wohl mitgebracht"
+
+intro = """
+Zu Besuch auf Dankas Hof. Es ist noch früh am Morgen, doch der Hof ist längst wach. Johann und
+Leah (die einzigen Gäste) bereiten sich auf eine Wanderung vor, die Kuh erkundet neugierig, was
+der Hof am heutigen Tag so zu bieten hat, und Budi versucht, Borisa im Zaum zu halten. Rada und
+Danka bereiten derweil alles für den Tag vor. In diesem Treiben fällt auf, dass überall auf dem
+Hof Wolle verteilt liegt. Dabei haben Rada und Danka doch gar kein Schaf! Irgendwer muss im Laufe
+der Nacht ein Schaf (Ovca) auf den Hof gelassen haben.
+"""
+
+plan = """
+FFFAAADD
+FFFAAADD
+FFFAAAAA
+FFFAAAEE
+FFFAAAEE
+AAAAAAAA
+AABACAAA
+AABACAAA
+"""
+
+objekte = """
+St Tiv Ba .. .. .. Km Be
+St Ti^ Ba .. .. Ba Te ..
+Ba Tiv Ba .. .. .. .. ..
+Ba Ti^ St .. .. .. .. Be
+.. .. .. .. .. Ba Te Km
+Su .. .. .. .. .. .. ..
+Ko .. Te .. Te .. .. ..
+.. .. Be .. Be .. .. ..
+"""
+
+[stil]
+akzent = "#6b8f3a"           # Wiesengrün
+tinte = "#231d17"
+titelschrift = "Special Elite"
+textschrift = "Crimson Pro"
+
+[bereiche]
+A = { name = "Hof-Wiese", praep = "auf der Hof-Wiese", farbe = "#97be92" }
+B = { name = "Hütte 1", praep = "in Hütte 1", farbe = "#9a7e72" }
+C = { name = "Hütte 2", praep = "in Hütte 2", farbe = "#997d71" }
+D = { name = "Haus 1", praep = "in Haus 1", farbe = "#b39486" }
+E = { name = "Haus 2", praep = "in Haus 2", farbe = "#b39385" }
+F = { name = "Essbereich", praep = "im Essbereich", farbe = "#daecf6" }
+
+[[personen]]
+name = "Danka"
+kurz = "D"
+bereich = "F"
+aussehen = { haare = "dunkel", frisur = "lang", oberteil = "pullover", oberteil_farbe = "#7a8c5a" }
+
+[[personen]]
+name = "Borisa"
+kurz = "Bo"
+bereich = "E"
+aussehen = { bild = "hund_schwarz" }
+
+[[personen]]
+name = "Budi"
+kurz = "Bu"
+bereich = "A"
+aussehen = { bild = "hund_beige" }
+
+[[personen]]
+name = "Leah"
+kurz = "L"
+bereich = "A"
+aussehen = { oberteil = "jacke", oberteil_farbe = "#3f7d6e" }
+
+[[personen]]
+name = "Johann"
+kurz = "J"
+bereich = "B"
+aussehen = { oberteil = "jacke", oberteil_farbe = "#b5452f" }
+
+[[personen]]
+name = "Rada"
+kurz = "R"
+bereich = "A"
+aussehen = { haare = "dunkel", frisur = "kurz", oberteil = "pullover", oberteil_farbe = "#262426" }
+
+[[personen]]
+name = "Kuh"
+kurz = "K"
+bereich = "A"
+aussehen = { bild = "kuh" }
+
+[opfer]
+name = "Ovca"
+kurz = "O"
+bereich = "E"
+nominativ = "Ovca"
+dativ = "Ovca"
+akkusativ = "Ovca"
+aussehen = { bild = "schaf" }
