@@ -60,6 +60,13 @@ def laenderstempel(text: str, kurz: str, form: str, farbe: str, uid: str) -> str
             f'<text x="27" y="23.4" {schrift} font-size="3.6" fill="{farbe}">20.12.2026</text></svg>')
 
 
+def packpapier_streifen() -> str:
+    """Feine senkrechte Streifen des Aktendeckels als deckende SVG-Rechtecke (druckfest)."""
+    rechtecke = "".join(f'<rect x="{x * 1.852:.3f}" width=".529" height="303"/>' for x in range(117))
+    return (f'<svg class="streifen" viewBox="0 0 216 303" preserveAspectRatio="none">'
+            f'<g fill="#d3b375">{rechtecke}</g></svg>')
+
+
 def seite(name: str, css: str, inhalt: str) -> Path:
     html = (f'<!doctype html><html lang="de"><head><meta charset="utf-8"><title>{TITEL}</title>'
             f"<style>{_font_faces()}{GRUND_CSS}{css}</style></head>"
@@ -120,8 +127,7 @@ def entwurf_a() -> Path:
         faeden.append(f'<line x1="{start[0]}" y1="{start[1]}" x2="{x + br / 2}" y2="{y + 0.5}"/>')
     css = """
 .umschlag { background: #d8b878; font-family: "Crimson Pro", serif; color: #231d17; }
-.umschlag::before { content: ""; position: absolute; inset: 0;
-  background: repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 2px, transparent 2px 7px); }
+.streifen { position: absolute; inset: 0; width: 216mm; height: 303mm; }
 .reiter { position: absolute; left: 22mm; top: -6mm; width: 74mm; height: 22mm; background: #ceac6a;
   border-radius: 0 0 4mm 4mm; box-shadow: 0 .6mm 0 rgba(0,0,0,.12); }
 .reiter span { position: absolute; left: 8mm; bottom: 4.5mm; font: 12pt "Special Elite";
@@ -160,7 +166,7 @@ svg.faden { position: absolute; inset: 0; width: 216mm; height: 303mm; z-index: 
 .fuss { position: absolute; left: 22mm; right: 22mm; bottom: 15mm; display: flex;
   justify-content: space-between; font: 11pt "Special Elite"; letter-spacing: .12em; }
 """
-    inhalt = (f'<div class="reiter"><span>AKTE L. 26</span></div>'
+    inhalt = (packpapier_streifen() + f'<div class="reiter"><span>AKTE L. 26</span></div>'
               f'<div class="schild"><div class="klein">ERMITTLUNGSAKTE</div><h1><span>LEAHS</span><span>WEIHNACHTS-UDOKU</span></h1>'
               f'<div class="unter">26 ungelöste internationale Kriminalfälle</div></div>'
               f'<div class="stempel">STRENG GEHEIM</div>'
@@ -366,8 +372,7 @@ def rueckseite() -> Path:
              f'<g>{"".join(pins)}</g></svg>')
     css = """
 .umschlag { background: #d8b878; font-family: "Crimson Pro", serif; color: #231d17; }
-.umschlag::before { content: ""; position: absolute; inset: 0;
-  background: repeating-linear-gradient(90deg, rgba(0,0,0,.025) 0 2px, transparent 2px 7px); }
+.streifen { position: absolute; inset: 0; width: 216mm; height: 303mm; }
 .reiter { position: absolute; right: 22mm; top: -6mm; width: 74mm; height: 22mm; background: #ceac6a;
   border-radius: 0 0 4mm 4mm; box-shadow: 0 .6mm 0 rgba(0,0,0,.12); }
 .reiter span { position: absolute; left: 8mm; bottom: 4.5mm; font: 12pt "Special Elite"; letter-spacing: .14em; }
@@ -396,7 +401,7 @@ def rueckseite() -> Path:
   border: 1.2mm solid #b3261e; color: #b3261e; padding: 1.5mm 4mm; font: 17pt "Special Elite";
   letter-spacing: .14em; border-radius: 1.5mm; white-space: nowrap; }
 """
-    inhalt = ('<div class="reiter"><span>AKTE L. 26</span></div>'
+    inhalt = (packpapier_streifen() + '<div class="reiter"><span>AKTE L. 26</span></div>'
               '<div class="blatt"><div class="klammer"></div>'
               '<div class="kopf"><span>ANLAGE 1</span><b>LAGEKARTE</b><span>BLATT 1/1</span></div>'
               f'<div class="kartenrahmen">{karte}{"".join(schilder)}</div></div>'
