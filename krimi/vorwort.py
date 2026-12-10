@@ -23,7 +23,7 @@ WIDMUNG = [
 WIDMUNG_SCHLUSS = "So, jetzt aber genug gelesen. Ran ans Rätseln!"
 
 NOTIZ_KOPF = [("An", "Frau Mager"),
-              ("Von", "Kommissar K., Direktion Sudoku"),
+              ("Von", "Kommissar K., Direktion Direkt"),
               ("Betreff", "Übergabe AZ 26/2026"),
               ("Datum", "20.12.2026")]
 
