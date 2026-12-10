@@ -17,6 +17,7 @@ import math
 import re
 from pathlib import Path
 
+from . import vorwort
 from .fall import Fall
 from .generator import Raetsel
 from .katalog import Objekt
@@ -504,8 +505,45 @@ def _font_faces() -> str:
     return "\n".join(regeln)
 
 
-def buch_html(raetsel: list[Raetsel], mit_regeln: bool = True) -> str:
+def _seite_widmung() -> str:
+    absaetze = "".join(f"<p>{t}</p>" for t in vorwort.WIDMUNG)
+    return f"""
+<section class="seite widmung">
+  <div class="rahmen">
+    <svg class="zweig" viewBox="0 0 120 24"><g fill="none" stroke="#b3261e" stroke-width="1.4"
+      stroke-linecap="round"><path d="M4 12H50M70 12H116"/>
+      <path d="M60 3l2.6 6.4L69 12l-6.4 2.6L60 21l-2.6-6.4L51 12l6.4-2.6z" fill="#b3261e"/></g></svg>
+    <h1>{vorwort.WIDMUNG_TITEL}</h1>
+    {absaetze}
+    <p class="schluss">{vorwort.WIDMUNG_SCHLUSS}</p>
+  </div>
+</section>"""
+
+
+def _seite_uebergabe() -> str:
+    kopf = "".join(f"<dt>{k}:</dt><dd>{v}</dd>" for k, v in vorwort.NOTIZ_KOPF)
+    absaetze = "".join(f"<p>{t}</p>" for t in vorwort.NOTIZ)
+    return f"""
+<section class="seite uebergabe">
+  <div class="notiz">
+    <div class="klammer"></div>
+    <div class="behoerde"><span>DIREKTION SUDOKU</span><span>SOKO SUDOKU</span></div>
+    <h1>Übergabenotiz</h1>
+    <dl>{kopf}</dl>
+    <p class="anrede">{vorwort.NOTIZ_ANREDE}</p>
+    {absaetze}
+    <p class="gruss">{vorwort.NOTIZ_GRUSS}</p>
+    <div class="stempel">STRENG GEHEIM</div>
+  </div>
+</section>"""
+
+
+def buch_html(raetsel: list[Raetsel], mit_regeln: bool = True, mit_vorwort: bool | None = None) -> str:
     seiten = []
+    if mit_vorwort is None:            # nur im ganzen Buch, nicht in Einzelfällen
+        mit_vorwort = len(raetsel) > 1
+    if mit_vorwort:
+        seiten += [_seite_widmung(), _seite_uebergabe()]
     if mit_regeln:
         seiten.append(_seite_regeln(raetsel[0].fall if raetsel else None))
     feld, probier, loesung = feldgroessen(max((r.fall.n for r in raetsel), default=5))
@@ -652,6 +690,40 @@ h3 { font-family: var(--titel), monospace; font-weight: 400; font-size: 11pt;
 .woerter { display: grid; grid-template-columns: 42mm 1fr; gap: .8mm 4mm; margin: 0; font-size: 11pt; }
 .woerter dt { font-weight: 600; }
 .woerter dd { margin: 0; }
+
+/* Seite 1: Widmung */
+.widmung { display: flex; align-items: center; justify-content: center; font-family: "Crimson Pro", serif; }
+.widmung .rahmen { width: 138mm; text-align: center; }
+.widmung .zweig { width: 46mm; display: block; margin: 0 auto 7mm; }
+.widmung h1 { font-family: "Crimson Pro", serif; font-style: italic; font-size: 30pt; margin: 0 0 10mm;
+              color: #231d17; }
+.widmung p { font-size: 14pt; line-height: 1.55; margin: 0 0 5mm; text-align: left; hyphens: auto; }
+.widmung .schluss { text-align: center; font-style: italic; font-size: 15pt; margin-top: 9mm; }
+
+/* Seite 2: Übergabenotiz von Kommissar K. */
+.uebergabe { display: flex; align-items: center; justify-content: center; }
+.notiz { position: relative; width: 168mm; background: #fbf7ee; border: .4mm solid #231d17;
+         padding: 11mm 13mm 12mm; transform: rotate(-.8deg); box-shadow: 1.2mm 1.4mm 0 rgba(35,29,23,.18);
+         font-family: "Special Elite", monospace; color: #231d17; font-size: 11.5pt; line-height: 1.55; }
+.notiz .behoerde { display: flex; justify-content: space-between; font-size: 10pt; letter-spacing: .22em;
+                   color: #b3261e; border-bottom: .5mm solid #b3261e; padding-bottom: 2mm; }
+.notiz h1 { font-family: "Special Elite", monospace; font-weight: 400; font-size: 25pt; letter-spacing: .06em;
+            text-transform: uppercase; margin: 7mm 0 4mm; }
+.notiz dl { display: grid; grid-template-columns: 24mm 1fr; margin: 0 0 6mm; padding-bottom: 4mm;
+            border-bottom: .3mm dashed #231d17; letter-spacing: .04em; }
+.notiz dt { text-transform: uppercase; }
+.notiz dd { margin: 0; }
+.notiz p { margin: 0 0 3.6mm; }
+.notiz .anrede { margin-bottom: 2mm; }
+.notiz .gruss { font-family: "Crimson Pro", serif; font-style: italic; font-size: 22pt; margin: 6mm 0 0 4mm;
+                transform: rotate(-4deg); transform-origin: left; }
+.notiz .stempel { position: absolute; right: 12mm; bottom: 14mm; transform: rotate(-10deg);
+                  border: 1.2mm solid #b3261e; color: #b3261e; padding: 1.5mm 4.5mm; font-size: 17pt;
+                  letter-spacing: .14em; border-radius: 1.5mm; opacity: .85; }
+.notiz .klammer { position: absolute; left: 78mm; top: -8mm; width: 8mm; height: 24mm;
+                  border: 1mm solid #8d8f93; border-radius: 4mm; }
+.notiz .klammer::after { content: ""; position: absolute; left: 1mm; right: 1mm; top: 3mm; height: 13mm;
+                         border: 1mm solid #a9abaf; border-top: none; border-radius: 0 0 3mm 3mm; }
 
 .loesungsblock { margin-bottom: 6mm; }
 .loesungsblock h2 { margin-top: 2mm; }
