@@ -527,7 +527,7 @@ def _seite_uebergabe() -> str:
 <section class="seite uebergabe">
   <div class="notiz">
     <div class="klammer"></div>
-    <div class="behoerde"><span>DIREKTION DIREKT</span><span>SOKO SUDOKU</span></div>
+    <div class="behoerde"><span>DIREKTION DENKSPORT</span><span>SOKO SUDOKU</span></div>
     <h1>Übergabenotiz</h1>
     <dl>{kopf}</dl>
     <p class="anrede">{vorwort.NOTIZ_ANREDE}</p>
