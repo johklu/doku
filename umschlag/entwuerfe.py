@@ -415,7 +415,7 @@ def rueckseite() -> Path:
 
 # Rückenbreite in mm: hängt von Seitenzahl, Papier und Bindung ab. Die Druckerei
 # nennt den genauen Wert, dann hier eintragen und neu erzeugen.
-RUECKEN_MM = 6.0
+RUECKEN_MM = 6.1   # 40 Blatt IQ Premium 120 g (15,25 mm je 100 Blatt)
 
 
 def umschlag_komplett() -> Path:
